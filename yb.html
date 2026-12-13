@@ -213,500 +213,9 @@ const QUIZ_CONFIG = {
   questionCountLabel: "questions"
 };
 
-let questions = [
+let questions = let questions = [
   {
     "number": "1.",
-    "question": "Bunlardan hansı tez-tez \"insan bacarıqları\" deyilir və onlar sizin başqaları ilə ünsiyyət və qarşılıqlı münasibətinizə təsir göstərir?",
-    "options": [
-      "Şəxslərarası ünsiyyət bacarıqları",
-      "Sözsüz bağlantı",
-      "Empatiya",
-      "Pozitivlik",
-      "Aktiv dinləmə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "2.",
-    "question": "“Başqa bir insanın hiss etdiklərini hiss etmək qabiliyyəti”. Verilən fikir aiddir:",
-    "options": [
-      "Empatiya",
-      "Pozitivlik",
-      "Sözsüz bağlantı",
-      "Ünsiyyət",
-      "Fokus"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "3.",
-    "question": "Başqa bir vacib şəbəkə bacarığı müsbət münasibətdir. Buna daxildir:",
-    "options": [
-      "Pozitivlik",
-      "Ünsiyyət",
-      "Empatiya",
-      "Sözsüz bağlantı",
-      "Aktiv dinləmə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "4.",
-    "question": "Rosenberg Qeyri-zorakı Ünsiyyət metodlarına hansı ideya daxildir?",
-    "options": [
-      "Tələblər",
-      "Sözsüz bağlantılar",
-      "Konflikt",
-      "Məqsədlər",
-      "Empatiya"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "5.",
-    "question": "Hansı üsul əvvəlcə Richard Paul və Linda Elder tərəfindən yaradılmış və Cerald Nosich tərəfindən inkişaf etdirilmişdir?",
-    "options": [
-      "SEE-I",
-      "Rosenberg Ünsiyyət metodları",
-      "Effektiv rəy",
-      "Ünsiyyət bacarıqları",
-      "Tənqidi düşünmə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "6.",
-    "question": "Bunlardan hansı insanlara öz fikirlərini aydınlaşdırmaqda kömək edən istifadəsi asan və metodoloji tənqidi düşünmə texnikasıdır?",
-    "options": [
-      "SEE-I",
-      "Effektiv rəy",
-      "Geribildirim",
-      "Əməkdaşlıq",
-      "Özünüifadə texnikası"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "7.",
-    "question": "SEE-I-in elementləri hansılardır?",
-    "options": [
-      "Bəyan et, İşlət, Nümunə ver, Göstər",
-      "Ünsiyyət saxla, Geribildirim ver.",
-      "Effektiv rəy ver, Əməkdaşlıq et.",
-      "Ünsiyyət saxla, Effektiv rəy ver",
-      "Aktiv dinləmə, Effektiv rəy"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "8.",
-    "question": "Bunlar başqaları ilə qarşılıqlı əlaqədə olmaq üçün istifadə etdiyiniz şifahi və şifahi olmayan bacarıqlardır?",
-    "options": [
-      "Sosial bacarıqlar",
-      "Empatiya",
-      "Pozitivlik",
-      "Fokus",
-      "Yumor"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "9.",
-    "question": "Əgər özünüzü bir qrup insanla, xüsusən də şəbəkələşmə tədbirində danışarkən taparsanız, hansı bacarıqları sizə daha rahat olmağa kömək edə bilər?",
-    "options": [
-      "İctimai nitq bacarıqları",
-      "Empatiya",
-      "Yumor",
-      "Sözsüz bağlantı",
-      "Pozitivlik"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "10.",
-    "question": "Şəbəkə qurarkən şifahi olmayan ünsiyyət son dərəcə vacibdir.Buna aiddir:",
-    "options": [
-      "Sözsüz bağlantı",
-      "Şəxslərarası ünsiyyət bacarıqları",
-      "Ünsiyyət",
-      "Empatiya",
-      "Fokus"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "11.",
-    "question": "İş yerində insanlara vacib etdiklərini xatırladaraq, insanların özlərini faydalı və dəyərli hiss etmələrinə kömək edir:",
-    "options": [
-      "Geribildirim",
-      "Ünsiyyət",
-      "Konflikt",
-      "Aktiv dinləmə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "12.",
-    "question": "Effektiv rəyi necə təqdim etmək olar:",
-    "options": [
-      "Məqsədinizi bilin, suallar verin, vaxtında olun, aydın olun.",
-      "Sözsüz bağlantı yaradın",
-      "Kompromisə gedin",
-      "Konflikt yaradın",
-      "Yumor hissindən istifadə edin"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "13.",
-    "question": "İş yerində geribilim necə əldə olunur ?",
-    "options": [
-      "Tez-tez rəy soruşun",
-      "Məqsədinizi bilin",
-      "Vaxtında olun",
-      "Aydın olun",
-      "Suallar verin"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "14.",
-    "question": "Rosenberg Qeyri-zorakı Ünsiyyət metodlarına hansı ideya daxildir?",
-    "options": [
-      "Müşahidələr",
-      "Məqsədlər",
-      "Konfliktlər",
-      "Sözsüz bağlantılar",
-      "Empatiya"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "15.",
-    "question": "Rosenberg Qeyri-zorakı Ünsiyyət metodlarına hansı ideya daxildir?",
-    "options": [
-      "Duyğular",
-      "Sözsüz bağlantılar",
-      "Məqsədlər",
-      "Konflikt",
-      "Empatiya"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "16.",
-    "question": "Rosenberg Qeyri-zorakı Ünsiyyət metodlarına hansı ideya daxildir?",
-    "options": [
-      "Ehtiyaclar",
-      "Konflikt",
-      "Məqsədlər",
-      "Sözsüz bağlantılar",
-      "Effektiv rəy"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "17.",
-    "question": "Ünsiyyət bacarıqları peşəkar səriştədə hansı rol oynayır?",
-    "options": [
-      "əsas",
-      "lazımsız",
-      "könüllü",
-      "ikinci dərəcəli",
-      "Adi"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "18.",
-    "question": "Bir şəxsdən digərinə məlumat mübadiləsi aktı necə adlanır?",
-    "options": [
-      "Ünsiyyət",
-      "Empatiya",
-      "Yumor",
-      "Pozitivlik",
-      "Fokus"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "19.",
-    "question": "Ən vacib şəbəkə bacarıqlarına daxil deyil:",
-    "options": [
-      "Tənqidi düşüncə",
-      "Empatiya",
-      "Fokus",
-      "Ünsiyyət",
-      "Yumor"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "20.",
-    "question": "Başqa bir insanın hiss etdiklərini hiss etmək qabiliyyətinə nə deyilir?",
-    "options": [
-      "Empatiya",
-      "Yumor",
-      "Sözsüz bağlantı",
-      "Fokus",
-      "Pozitivlik"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "21.",
-    "question": "Uğurlu ünsiyyətin sirri nədir?",
-    "options": [
-      "Qarşı tərəfi diqqətlə dinləmək, empatiya quraraq onun danışdıqlarını özümüzdə hiss etmək, qarşı tərəfin bədən dilinə fikir vermək",
-      "Yalnız qarşı tərəfi diqqətlə dinləmək",
-      "Yalnız qarşı bədən dilinə fikir vermək",
-      "Empatiya quraraq onun danışdıqlarını özümüzdə hiss etmək.",
-      "Yalnız göz təması qurmaq"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "22.",
-    "question": "Səmimi ünsiyyət necə olmalıdır?",
-    "options": [
-      "Söhbət əsasən söhbət edən 2 insanın marağı əsasında qurulmalıdır.",
-      "Söhbət əsasən söhbət edənlərdən birinin marağı əsasında qurulmalıdır.",
-      "Söhbət əsasən söhbət edən 2 insanın marağından kənar mövzuya həsr olunmalıdır.",
-      "Söhbət başqalarının problemləri əsasında qurulmalıdır.",
-      "Söhbət yalnız birtərəfli olmalıdır."
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "23.",
-    "question": "Şəbəkələşmədə daha effektiv olmaq üçün tətbiq edə biləcəyiniz müxtəlif bacarıqlar var. Onlara daxildir:",
-    "options": [
-      "Ünsiyyət",
-      "Duyğu",
-      "Ehtiyac",
-      "Müşahidə",
-      "Empatiya"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "24.",
-    "question": "Hansı şəbəkə bacarığı göz təması qurmaq, onların dediklərini başa düşməyinizi göstərmək üçün başını tərpətmək və müvafiq cavab verməkdən ibarətdir?",
-    "options": [
-      "Aktiv dinləmə",
-      "Sosial bacarıqlar",
-      "Empatiya",
-      "Pozitivlik",
-      "İctimai nitq bacarıqları"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "25.",
-    "question": "Hansı şəbəkə bacarığı digər şəxsin göndərdiyi mesajı dəqiq qəbul etmək və buna uyğun cavab vermək üçün başqaları ilə danışmaq və empatiya qurmaqdan ibarətdir?",
-    "options": [
-      "Ünsiyyət",
-      "Pozitivlik",
-      "Yumor",
-      "Fokus",
-      "Sözsüz bağlantı"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "26.",
-    "question": "Hansı bacarıq vasitəsi ilə insanları özünüzə cəlb edə və gərginliyi aradan qaldıraraq insanları dərhal rahatlaşdıra bilərik?",
-    "options": [
-      "Yumor",
-      "Şəxslərarası ünsiyyət bacarıqları",
-      "Fokus",
-      "İctimai nitq bacarıqları",
-      "Sözsüz bağlantı"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "27.",
-    "question": "Bu bacarıq bütün diqqətinizi danışdığınız şəxsə yönəltməyə imkan verir:",
-    "options": [
-      "Fokus",
-      "Şəxslərarası ünsiyyət bacarıqları",
-      "Yumor",
-      "Empatiya",
-      "Ünsiyyət"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "28.",
-    "question": "Bir insanın düşüncələrinə, davranışlarına və hisslərinə diqqət yetirmək bacarığınızı nümayiş etdirir?",
-    "options": [
-      "Dinləmə bacarıqları",
-      "Ünsiyyət bacarıqları",
-      "Yumor hissi",
-      "Sözsüz bağlantı",
-      "Fokus"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "29.",
-    "question": "Satış, Mentorluq, Marketinq tədqiqatında hansı daha vacibdir?",
-    "options": [
-      "Dinləmə bacarıqları",
-      "Sözsüz bağlantı",
-      "Empatiya",
-      "Yumor hissi",
-      "Ünsiyyət"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "30.",
-    "question": "Müsbət (tərif kimi), mənfi (düzəldici fəaliyyət kimi) və ya neytral (ümumi müşahidə kimi) ola bilən, lakin həmişə alıcı üçün faydalı olan girişin verilməsi üsuludur:",
-    "options": [
-      "Effektiv rəy",
-      "Ünsiyyət bacarıqları",
-      "Kompromis",
-      "Harmoniya",
-      "Empatiya"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "31.",
-    "question": "İki və ya daha çox tərəf arasında müxalifət və ya müqaviməti əhatə edən hər hansı qarşılıqlı əlaqə də münaqişə kimi müəyyən edilir:",
-    "options": [
-      "Konflikt",
-      "Kompromis",
-      "Harmoniya",
-      "Əməkdaşlıq",
-      "Güzəşt"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "32.",
-    "question": "Mülayim səviyyədə həm iddialı, həm də əməkdaşlıq edən bu üslubda hər iki tərəf münaqişəni həll etmək üçün bəzi fədakarlıqlar edir:",
-    "options": [
-      "Kompromis",
-      "Harmoniya",
-      "Əməkdaşlıq",
-      "Konflikt",
-      "Qarşılıqlı anlaşma"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "33.",
-    "question": "Münaqişədə olan tərəf qarşı tərəfə təsirini nəzərə almadan yalnız öz maraq və istəklərinə nail olmağa çalışır:",
-    "options": [
-      "Rəqabət",
-      "Harmoniya",
-      "Əməkdaşlıq",
-      "Kompromis",
-      "Uyğunlaşma"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "34.",
-    "question": "Yüksək dərəcədə iddialı və əməkdaşlıq edən bu üslub qazan-qazan yanaşmasını tətbiq edir:",
-    "options": [
-      "Əməkdaşlıq",
-      "Rəqabət",
-      "Konflikt",
-      "Kompromis",
-      "Qaçınmaq"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "35.",
-    "question": "İşbirlikçi, lakin iddialı olmayan bu üslub qarşı tərəfə öz maraq və istəklərindən imtina edərək məqsədlərinə çatmağa imkan verir:",
-    "options": [
-      "Uyğunlaşma",
-      "Konflikt",
-      "Kompromis",
-      "Rəqabət",
-      "Qarşıdurma"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "36.",
-    "question": "Aşağı iddialı və işbirlikçi olan bu üslubda fərd münaqişə qarşısında neytral qalmağa, heç bir münaqişə yoxmuş kimi davranmağa və münaqişəni görməməzliyə vurmağa üstünlük verir:",
-    "options": [
-      "Qaçınmaq",
-      "Konflikt",
-      "Harmoniya",
-      "Rəqabət",
-      "Problemin həlli"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "37.",
-    "question": "Yubiley nitqi, masa ətrafındakı nitq (tost), xatirə nitqi (dəfn zamanı nitq) aid edilir:",
-    "options": [
-      "Sosial-məişət natiqliyinə",
-      "Akademik natiqliyə",
-      "Dini-məscid(kilsə) nitqinə",
-      "Məhkəmə natiqliyinə",
-      "Sosial-siyasi natiqliyə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "38.",
-    "question": "Moizə, dini müəssisədəki nitq aid edilir:",
-    "options": [
-      "Dini-məscid(kilsə) nitqinə -",
-      "Sosial-siyasi natiqliyə",
-      "Məhkəmə natiqliyinə",
-      "Sosial-məişət natiqliyinə",
-      "Akademik natiqliyə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "39.",
-    "question": "Deyilən sözlər, mətnin məzmunu nitqimizin neçə %-ə qədərini təşkil edir?",
-    "options": [
-      "5",
-      "60",
-      "20",
-      "35",
-      "10"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "40.",
-    "question": "Səs tonumuz nitqimizin neçə %-ə qədərini təşkil edir?",
-    "options": [
-      "35",
-      "60",
-      "5",
-      "20",
-      "15"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "41.",
-    "question": "Verilənlərdən biri natiqlik sənətinin xüsusiyyətlərinə aid deyil:",
-    "options": [
-      "auditoriya qarşısında çıxış edərkən jest və mimikadan istifadə edilməməsi",
-      "ictimaiyyət qarşısında çıxışların ən yüksək səviyyəsi, natiq nitqinin keyfiyyət özəlliyi",
-      "canlı sözü söyləyə bilmə ustalığına malik olması",
-      "nitqin auditoriyaya arzu olunan təsiri göstərmək məqsədilə gözəl qurulması",
-      "mövzunun planının hazırlanması"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "42.",
     "question": "Natiqlik sənəti termini (.... dilində oratio -nitq, gözəl danışıq) antik mənşəlidir. Nöqtələrin yerinə uyğun gələn variantı müəyyən edin:",
     "options": [
       "latın",
@@ -718,7 +227,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "43.",
+    "number": "2.",
     "question": "Göstərilən variantlardan biri sosial-siyasi natiqliyə aiddir:",
     "options": [
       "diplomatik nitq, siyasi icmal, mitinq nitqi, təşviqatçı nitqi və s.",
@@ -730,7 +239,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "44.",
+    "number": "3.",
     "question": "Natiqlik sənətinin növlərinə aid olmayan variantı göstərin:",
     "options": [
       "Formal natiqlik",
@@ -742,43 +251,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "45.",
-    "question": "“İntonasiya, sual vermə, vurğu”. Verilənlər aiddir:",
-    "options": [
-      "Verbal bacarıqlar",
-      "İctimaiyyət qarşısında çıxış",
-      "Bədən dili",
-      "Auditoriyanı söhbətə cəlb etmək",
-      "Qeyri-verbal bacarıqlar"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "46.",
-    "question": "Sosial-siyasi və siyasi-iqtisadi mövzularda məruzələr, siyasi nitq, diplomatik nitq, siyasi icmal, mitinq nitqi, təşviqatçı nitqi aid edilir:",
-    "options": [
-      "Sosial-siyasi natiqliyə",
-      "Məhkəmə natiqliyinə",
-      "Dini-məscid(kilsə) nitqinə",
-      "Akademik natiqliyə",
-      "Sosial-məişət natiqliyə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "47.",
-    "question": "Prokurorun, yaxud ittihamçının nitqi; ictimai- ittiham nitqi; vəkil, yaxud müdafiəçi nitqi; ictimai- müdafiə nitqi; müttəhimin özünümüdafiə nitqi aid edilir:",
-    "options": [
-      "Məhkəmə natiqliyinə",
-      "Sosial-məişət natiqliyinə",
-      "Akademik natiqliyə",
-      "Sosial-siyasi natiqliyə",
-      "Dini-məscid(kilsə) nitqinə"
-    ],
-    "answer": "A"
-  },
-  {
-    "number": "48.",
+    "number": "4.",
     "question": "“Prokurorun, yaxud ittihamçının nitqi; ictimai- ittiham nitqi; vəkil, yaxud müdafiəçi nitqi və s.” Verilən fikir natiqlik sənətinin hansı növünə aiddir?",
     "options": [
       "Məhkəmə natiqliyinə",
@@ -790,7 +263,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "49.",
+    "number": "5.",
     "question": "Verilən fikrin aid olduğu natiqlik növünü göstərin: “ali məktəb mühazirələri, elmi məruzə, elmi icmal, elmi məlumat”",
     "options": [
       "Akademik natiqlik",
@@ -802,14 +275,542 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "50.",
-    "question": "Akademik natiqliyə aid olmayan variantı göstərin:",
+    "number": "6.",
+    "question": "“İntonasiya, sual vermə, vurğu”. Verilənlər aiddir:",
     "options": [
-      "diplomatik nitq",
-      "ali məktəb mühazirələri",
-      "elmi məruzə",
-      "elmi məlumat",
-      "elmi icmal"
+      "Verbal bacarıqlar",
+      "İctimaiyyət qarşısında çıxış",
+      "Bədən dili",
+      "Auditoriyanı söhbətə cəlb etmək",
+      "Qeyri-verbal bacarıqlar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "7.",
+    "question": "Deyilən sözlər, mətnin məzmunu nitqimizin neçə %-ə qədərini təşkil edir?",
+    "options": [
+      "5",
+      "60",
+      "20",
+      "35",
+      "10"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "8.",
+    "question": "“Nitq formasının ünvanlandığı şəxs üçün anlaşılan olması, onu maraqlandıra bilməsi deməkdir. Məsələn, auditoriyada hamının başa düşəcəyi formada izah etmək”. Göstərilən xüsusiyyət nitq mədəniyyətinin hansı meyarına aiddir?",
+    "options": [
+      "Fikrin aydınlığı və anlaşıqlıqlığı",
+      "Düzgünlük",
+      "Nitqin təmizliyi",
+      "Kommunikativ məqsədyönlülük",
+      "Nitqin ifadəliliyi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "9.",
+    "question": "“Təkcə düzgün damşmaq və yazmaq kifayət deyil, həm də müvafiq kommunikativ vəziyyətlərdə onlardan düzgün istifadə edə bilmək üçün söz və ifadələrin üslub ənənələri haqqında anlayışa malik olmaq lazımdır”. Verilən fikrin aid olduğu veriantı müəyyən edin:",
+    "options": [
+      "Kommunikativ məqsədyönlülük",
+      "Nitqin təmizliyi",
+      "Fikrin aydınlığı və anlaşıqlıqlığı",
+      "Nitqin ifadəliliyi",
+      "Düzgünlük"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "10.",
+    "question": "Verilənlərdən biri nitq mədəniyyətinin meyarlarına aid deyil:",
+    "options": [
+      "Kommunikativ estetika",
+      "Nitqin ifadəliliyi",
+      "Düzgünlük",
+      "Fikrin aydınlığı və anlaşıqlıqlığı",
+      "Nitqin təmizliyi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "11.",
+    "question": "Nitqin ifadəliliyinə aid olan variantı müəyyən edin:",
+    "options": [
+      "Nitqin strukturunun elə xüsusiyyətləri nəzərdə tutulur ki, onlar dinləyici və oxucunun diqqətini cəlb edə bilir.",
+      "Nitq formasının ünvanlandığı şəxs üçün anlaşılan olmasıdır.",
+      "Nitq normalarına əməl edilməsidir.",
+      "Əxlaq normaları tərəfindən qəbul edilməyən ünsürlər olmur.",
+      "öz mövzunuzu gözəl bilməlisiniz"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "12.",
+    "question": "“Nitqin strukturunun elə xüsusiyyətləri nəzərdə tutulur ki, onlar dinləyici və oxucunun diqqətini cəlb edə bilir”. Verilən fikir nitq mədəniyyətinin hansı meyarına aiddir?",
+    "options": [
+      "Nitqin ifadəliliyi",
+      "Nitqin təmizliyi",
+      "Düzgünlük",
+      "Kommunikativ məqsədyönlülük",
+      "Fikrin aydınlığı və anlaşıqlıqlığı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "13.",
+    "question": "Təqdimat hazırlamaq zamanı natiq iştirakçıların reaksiyalarına necə yanaşmalıdır?",
+    "options": [
+      "İştirakçıların bədən dilini izləməli və onların diqqətini cəlb etməlidir.",
+      "Təqdimatın vaxtını qorumağa diqqət etməlidir.",
+      "İştirakçılara sadəcə məlumat verməlidir.",
+      "Təqdimat yalnız öz üzərində fokuslanmalıdır, iştirakçıların reaksiyası vacib deyil.",
+      "İştirakçıların reaksiyalarını nəzərə almamalıdır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "14.",
+    "question": "Təqdimat hazırlığı üçün ilk addım nədir?",
+    "options": [
+      "Planlaşdırma.",
+      "Təqdimat materiallarını hazırlamaq.",
+      "İştirakçıların diqqətini cəlb etmək.",
+      "Təqdimatın məqsədini müəyyənləşdirmək.",
+      "Yalnız sualları cavablansırmaq."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "15.",
+    "question": "Təqdimatın mövzusu və quruluşu üçün hansı suallar cavablandırılmalıdır?",
+    "options": [
+      "Təqdimatın harada keçiriləcəyi, kimlər üçün olacağı, məqsədi və nə qədər vaxt ayrılacağı.",
+      "Yalnız hansı məlumatların təqdim ediləcəyi",
+      "Təqdimatın nə qədər əyləncəli olacağı.",
+      "Təqdimatın hər hansı bir yazılı materialla dəstəklənib-dəstəklənməyəcəyi.",
+      "Yalnız auditoriyanın səviyyəsinin nəzərə alınması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "16.",
+    "question": "İştirakçıların təqdimata qatılma səbəbləri nədir?",
+    "options": [
+      "Mövzuya maraq, məlumat əldə etmək, əylənmək, məcburi iştirak və vaxt keçirmək.",
+      "Sadəcə məlumat əldə etmək.",
+      "Yalnız mövzunun əyləncəli tərəfini görmək istəyirlər.",
+      "Təqdimatı təşkil edənlərin məqsədi.",
+      "Yalnız natiqə sual vermək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "17.",
+    "question": "Təqdimatın məqsədini necə müəyyənləşdirmək lazımdır?",
+    "options": [
+      "Məlumatlandırıcı, inandırıcı, münasibəti dəyişdirən və ya əyləncəli olaraq təsnif edərək.",
+      "Sadəcə iştirakçıların məlumat əldə etməsi məqsədinə nail olmaq",
+      "Auditoriyanın çox məlumat almasını təmin etmək.",
+      "Təqdimat materiallarının necə hazırlanacağına qərar vermək.",
+      "Sadəcə verilən sualları əvəlcədən müəyyənləşdirmək."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "18.",
+    "question": "İnandırıcı təqdimatların məqsədi nədir?",
+    "options": [
+      "Tamaşaçıları fərqli düşüncə və ya davranışa yönləndirmək.",
+      "Sadəcə məlumat vermək və auditoriyanı əyləndirmək.",
+      "Mövzu haqqında çox ətraflı məlumat vermək.",
+      "Tamaşaçıların sadəcə mövzu haqqında düşünməsini təmin etmək.",
+      "Çıxışın sonunda verilən sualları cavablandırmaq."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "19.",
+    "question": "Təqdimatın ilk addımında hansı suallar cavablandırılmalıdır?",
+    "options": [
+      "Təqdimatın harada keçiriləcəyi, iştirakçıların kimlər olduğu, məqsəd və vaxt məsələləri.",
+      "Sadəcə təqdimatın mövzusu.",
+      "Təqdimatın vizual materialları nə olmalıdır?",
+      "Təqdimatın sonunda hansı suallar veriləcək?",
+      "Yalnzı vaxtın müəyyən edilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "20.",
+    "question": "Təqdimatın uğurlu olması üçün iştirakçılar haqqında hansı məlumatlar vacibdir?",
+    "options": [
+      "İştirakçıların mövzuya marağını, ehtiyaclarını, məqsədlərini və bilik səviyyələrini bilmək.",
+      "Sadəcə iştirakçıların iş saatlarını və təcrübələrini bilmək.",
+      "Təqdimatın uzunluğu və necə bir formatda olması vacibdir.",
+      "Sadəcə iştirakçıların iş rolları və bacarıqları haqqında məlumat toplamaq.",
+      "Yalnız çıxış üçün verilən vaxtı nəzərə almaq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "21.",
+    "question": "Hansı məqsəd təqdimatın informativ olmasını tələb edir?",
+    "options": [
+      "Auditoriyanı məlumatlandırmaq və onları mövzu haqqında bilgiləndirmək.",
+      "Auditoriyanı əyləndirmək və onlara zarafatlar etmək.",
+      "Auditoriyanı yeni bir mövzu ilə tanış etmək.",
+      "Auditoriyanı bir məhsul almağa inandırmaq.",
+      "Yalnız auditoriyanın verdiyi sualları cavablandırmaq."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "22.",
+    "question": "Təqdimat zamanı iştirakçıların marağını necə saxlamaq olar?",
+    "options": [
+      "Maraq doğuran, müxtəlif tonlarla və bədən dili ilə təqdimatlar etmək.",
+      "Təqdimatın sonunda suallar verməklə diqqəti saxlamaq.",
+      "Yalnız nəzəri məlumatları sadalamaq.",
+      "Bütün təqdimatı eyni tonla və monoton şəkildə aparmaq.",
+      "Yalnız jestlətdən istifadə etmək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "23.",
+    "question": "Təqdimat zamanı mətndən oxumaq hansı nəticələrə gətirə bilər?",
+    "options": [
+      "Auditoriya ilə əlaqəni qurmaq çətinləşir və təqdimat qeyri-təbii olur.",
+      "Mətndən oxumaq auditoriyanı daha çox cəlb edir.",
+      "Mətndən oxumaq təqdimatı daha maraqlı edir.",
+      "Mətndən oxumaq heç bir problem yaratmır.",
+      "Mətndən ozumaq natiq haqqlnda müsbət fikir formalaşdırır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "24.",
+    "question": "Təqdimatın qeydləri necə hazırlanmalıdır?",
+    "options": [
+      "Qeydlər qısa, aydın və başlıca mesajları təkrarlayacaq şəkildə olmalıdır.",
+      "Qeydlər mümkün qədər uzun olmalı və bütün mövzuları əhatə etməlidir.",
+      "Qeydlər yalnız təqdimatın başlıq hissəsini əhatə etməlidir.",
+      "Qeydlər sadəcə anekdotlardan ibarət olmalıdır.",
+      "Qeydlər sadəcə cədvəl formasında olmalıdır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "25.",
+    "question": "Vaxtın idarə edilməsinin I mərhələsi hansıdır?",
+    "options": [
+      "məqsədlərin müəyyən edilməsi",
+      "vaxtdan rasional istifadə edilməsi",
+      "sərf edilən vaxtın təhlili",
+      "vaxtdan istifadə edilməsi",
+      "prioritetlərin müəyyən edilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "26.",
+    "question": "Vaxtın idarə edilməsinin II mərhələsi hansıdır?",
+    "options": [
+      "prioritetlərin müəyyən edilməsi",
+      "sərf edilən vaxtın təhlili",
+      "vaxtdan rasional istifadə edilməsi",
+      "Təcili işlərin öncəlikli olması",
+      "məqsədlərin müəyyən edilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "27.",
+    "question": "Vaxtın idarə edilməsinin III mərhələsi hansıdır?",
+    "options": [
+      "işlərin planlaşdırılması",
+      "məqsədlərin müəyyən edilməsi",
+      "vaxtdan rasional istifadə edilməsi",
+      "prioritetlərin müəyyən edilməsi",
+      "sərf edilən vaxtın təhlili"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "28.",
+    "question": "Məqsədlərin neçə növü var?",
+    "options": [
+      "Kritik məqsədlər, əlçatan məqsədlər, arzuolunan məqsədlər",
+      "əlçatmayan məqsədlər, arzuolunmayan məqsədlər",
+      "Müddətsiz məqsədlər",
+      "orta müddətli və qısa müddətli məqsədlər",
+      "Uzunmüddətli məqsədlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "29.",
+    "question": "Vaxt baxımından məqsədlərin bölgüsü necə aparılır?",
+    "options": [
+      "Üzunmüddətli, orta müddətli və qısa müddətli məqsədlər",
+      "Müddətsiz məqsədlər",
+      "Müddətli məqsədlər",
+      "Vaxt baxımından məqsədlərin bölgüsü aparılmır",
+      "Arzuolunmayan məqsədlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "30.",
+    "question": "SMART məqsədlər əsasən neçə tələbə cavab verməlidir?",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "1",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "31.",
+    "question": "Bunlardan hansı SMART məqsədlərin S meyarına uyğundur?",
+    "options": [
+      "Dəqiq",
+      "Dəqiq olmayan",
+      "Müddətsiz",
+      "Məqsədli",
+      "Ölçüləbilən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "32.",
+    "question": "Bunlardan hansı SMART məqsədlərin M meyarına uyğundur?",
+    "options": [
+      "Ölçüləbilən",
+      "Müddətsiz",
+      "Dəqiq olmayan",
+      "Məqsədli",
+      "Əlçatan"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "33.",
+    "question": "Bunlardan hansı SMART məqsədlərin A meyarına uyğundur?",
+    "options": [
+      "Əlçatan",
+      "Uyğunsuz",
+      "Məqsədli",
+      "Müddətsiz",
+      "Ölçüləbilən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "34.",
+    "question": "Bunlardan hansı SMART məqsədlərin R meyarına uyğundur?",
+    "options": [
+      "Uyğunluq",
+      "Dəqiq olmayan",
+      "Uyğunsuz",
+      "Müddətsiz",
+      "Əlçatan"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "35.",
+    "question": "Bunlardan hansı SMART məqsədlərin T meyarına uyğundur?",
+    "options": [
+      "Müddətlilik",
+      "Məqsədli",
+      "Müddətsiz",
+      "Dəqiq olmayan",
+      "Ölçüləbilən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "36.",
+    "question": "Vaxtın idarəedilməsinin neçə prinsipi var?",
+    "options": [
+      "7",
+      "4",
+      "3",
+      "2",
+      "8"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "37.",
+    "question": "Eyzenhauera görə vaxtımızı düzgün idarəetməyimiz və onu daha faydalı olan işlərə xərcləməyimiz üçün görməli olduğumuz işləri hansı kriteriya üzrə qiymətləndirməliyik?",
+    "options": [
+      "Vacib, vacib olmayan, təcili, təcili olmayan",
+      "Üzunmüddətli, orta müddətli və qısa müddətli",
+      "Kritik, əlçatan, arzuolunan",
+      "Məqsədli, məqsədli olmayan",
+      "Təcili, arzuolunan"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "38.",
+    "question": "Eyzenhauera görə vaxtımızı düzgün idarəetməyimiz və onu daha faydalı olan işlərə xərcləməyimiz üçün görməli olduğumuz işləri neçə kriteriya üzrə qiymətləndirməliyik?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "39.",
+    "question": "Verilənlərdən biri stresə aid deyil:",
+    "options": [
+      "Stresli vəziyyət keçib-getdikdə orqanizmin fəaliyyəti normallaşmır.",
+      "Stres orqanizmin gərgin vəziyyətə reaksiyasıdır.",
+      "Orqanizmin tarazlığında müəyyən qədər pozuntu yaranmış olur.",
+      "Tənəffüs tezləşir.",
+      "Əzələlərdə gərginlik yaranır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "40.",
+    "question": "“Stres” sözü mənşəcə hansı dilə məxsusdur?",
+    "options": [
+      "ingilis",
+      "yunan",
+      "ərəb",
+      "latın",
+      "fars"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "41.",
+    "question": "İlk dəfə elmdə “stres” terminini kim istifadə etmişdir?",
+    "options": [
+      "Uolter Kennon",
+      "Uolt Disney",
+      "Milton Erickson",
+      "Daniel Kahneman",
+      "Lilian Eyxler Vatson"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "42.",
+    "question": "Reptil beyin nədir?",
+    "options": [
+      "İnsanın təhlükəsizliyinə cavabdeh olan hissədir.",
+      "Daha sonra formalaşmış bir mexanizmdir.",
+      "İnsanın gələcək vizuallaşdırılmasının əsasını təşkil edir.",
+      "Yaranmış illüziya nəticəsində fiziki bədəndə formalaşır.",
+      "Emosiyalara cavabdehdir."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "43.",
+    "question": "“….. daha sonra formalaşmış bir mexanizm olub emosiyalara cavabdehdir”. Nöqtələrin yerinə uyğun gələn variantı müəyyən edin:",
+    "options": [
+      "limbik sistem",
+      "reptil beyin",
+      "neokorteks",
+      "elektrik siqnalları",
+      "reptil və neokorteks beyin"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "44.",
+    "question": "\"Bəzi mütəfəkkirlərin ‘insan xəyaldır, əslində bütün yaşananlar ötəri və aldadıcıdır, bu kainat kölgədir’ kimi sözləri artıq elmi cəhətdən öz sübutunu tapır\". Verilən fikir kimə məxsusdur?",
+    "options": [
+      "Fridrix Vester",
+      "Uolter Kennon",
+      "Hans Selye",
+      "Corc Berklinin",
+      "Samuel Slims"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "45.",
+    "question": "Yetkin şəxslərdə beyin bədən çəkisinin cəmi neçə faizini təşkil edir?",
+    "options": [
+      "2%-ni",
+      "5%-ni",
+      "7%-ni",
+      "9%-ni",
+      "6%-ni"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "46.",
+    "question": "“İngiliscə .....yük, gərginlik, aşırı gərginlik mənalarını bildirir”. Nöqtələrin yerinə uyğun gələn variantı müəyyən edin:",
+    "options": [
+      "stres",
+      "enerji",
+      "emosiya",
+      "reaksiya",
+      "zaman"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "47.",
+    "question": "Verilənlərdən biri stresə aid deyil:",
+    "options": [
+      "Toxunma hissi beynimizdə meydana gəlir.",
+      "Stres orqanizmin çətin, yaxud təhlükəli vəziyyətlərə qarşı durmaq üçün təbii reaksiyasıdır.",
+      "Müəyyən dərəcədə stres insana məqsədlərinə çatmağa kömək edə bilər.",
+      "Müsbət stres insanı dərhal hərəkətə keçməyə təşviq edir.",
+      "Reaksiya beyində başlayır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "48.",
+    "question": "Stres fiziki bədəndə necə formalaşır?",
+    "options": [
+      "neokortekstdə yaranmış illüziya nəticəsində",
+      "beyin sisteminin aktivləşməsi",
+      "limbik sistemin formalaşmaşı",
+      "təhlükə yarandığı zaman",
+      "nəfəs çatışmazlığı zamanı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "49.",
+    "question": "\"Onları gördüyümüz, toxunduğumuz və hiss etdiyimiz üçün həmin obyektlərin varlığına inanırıq”. Verilən fikir hansı filosofa aiddir?",
+    "options": [
+      "Corc Berklinin",
+      "Milton Erickson",
+      "Uolter Kennon",
+      "Fridrix Vester",
+      "Daniel Kahneman"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "50.",
+    "question": "Stres nədir?",
+    "options": [
+      "Orqanizmin çətin, yaxud təhlükəli vəziyyətlərə qarşı durmaq üçün təbii reaksiyasıdır.",
+      "Ümumilikdə beynin adi reaksiyasıdır.",
+      "İnsanın təhlükəsizliyinə cavabdeh olan hissədir.",
+      "İnsan beyninin strukturudur.",
+      "Formalaşmış bir mexanizm olub emosiyalara cavabdehdirş"
     ],
     "answer": "A"
   }
