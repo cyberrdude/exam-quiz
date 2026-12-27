@@ -1,0 +1,4381 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --ink: #162033;
+    --muted: #647084;
+    --panel: #ffffff;
+    --line: #dfe5ef;
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --good: #16a34a;
+    --good-soft: #dcfce7;
+    --bad: #dc2626;
+    --bad-soft: #fee2e2;
+    --amber: #f59e0b;
+    --shadow: 0 22px 70px rgba(25, 35, 55, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.16), transparent 28%),
+      radial-gradient(circle at 84% 18%, rgba(245, 158, 11, 0.16), transparent 24%),
+      linear-gradient(180deg, #f8fbff 0%, var(--bg) 48%, #eef3f8 100%);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+  button, a { font: inherit; }
+  button { border: 0; }
+  .hidden { display: none !important; }
+
+  .app-topbar {
+    align-items: center; display: flex; gap: 14px; justify-content: space-between;
+    left: 50%; max-width: 980px; padding: 18px 20px; position: fixed; top: 0;
+    transform: translateX(-50%); width: min(100%, 980px); z-index: 10;
+  }
+  .back-btn, .ghost-btn, .primary-btn {
+    align-items: center; border-radius: 8px; cursor: pointer; display: inline-flex;
+    font-size: 14px; font-weight: 800; gap: 8px; min-height: 42px; padding: 10px 14px;
+    text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .back-btn, .ghost-btn {
+    background: rgba(255,255,255,0.88); border: 1px solid var(--line); color: var(--ink);
+    box-shadow: 0 10px 28px rgba(26,38,62,0.08);
+  }
+  .primary-btn { background: var(--brand); color: #fff; box-shadow: 0 14px 30px rgba(37,99,235,0.24); }
+  .back-btn:hover, .ghost-btn:hover, .primary-btn:hover { transform: translateY(-2px); }
+  .quiz-title {
+    background: rgba(255,255,255,0.88); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(26,38,62,0.08); color: var(--muted); font-size: 13px;
+    font-weight: 900; letter-spacing: 0.08em; padding: 11px 14px; text-transform: uppercase;
+  }
+  .portion-screen { align-items: center; display: flex; min-height: 100svh; padding: 96px 20px 34px; }
+  .portion-card {
+    background: rgba(255,255,255,0.92); border: 1px solid rgba(223,229,239,0.9); border-radius: 8px;
+    box-shadow: var(--shadow); margin: 0 auto; max-width: 980px; padding: clamp(22px,5vw,42px); width: 100%;
+  }
+  .eyebrow { color: var(--brand); font-size: 13px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-size: clamp(34px,7vw,72px); letter-spacing: 0; line-height: 0.95; margin-top: 12px; max-width: 760px; }
+  .portion-copy { color: var(--muted); font-size: clamp(16px,2.4vw,20px); line-height: 1.55; margin-top: 16px; max-width: 680px; }
+  .portion-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 30px; }
+  .portion-btn {
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 14px 34px rgba(22,32,51,0.08); color: var(--ink); cursor: pointer;
+    min-height: 98px; padding: 18px; text-align: left;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .portion-btn:hover { border-color: var(--brand); box-shadow: 0 18px 40px rgba(37,99,235,0.16); transform: translateY(-4px); }
+  .portion-range { display: block; font-size: 22px; font-weight: 900; }
+  .portion-meta { color: var(--muted); display: block; font-size: 13px; font-weight: 700; margin-top: 8px; }
+  .quiz-screen { height: 100svh; overflow: hidden; }
+  .quiz-hud {
+    left: 50%; max-width: 980px; padding: 70px 20px 0; pointer-events: none;
+    position: fixed; top: 0; transform: translateX(-50%); width: min(100%, 980px); z-index: 9;
+  }
+  .hud-row {
+    align-items: center; background: rgba(255,255,255,0.9); border: 1px solid var(--line);
+    border-radius: 8px; box-shadow: 0 12px 30px rgba(26,38,62,0.08); display: grid;
+    gap: 12px; grid-template-columns: 1fr auto; padding: 10px 12px;
+  }
+  .progress-track { background: #e6edf6; border-radius: 999px; height: 10px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, var(--brand), var(--good)); height: 100%; transition: width 0.25s ease; width: 0; }
+  .score-pill { color: var(--ink); font-size: 13px; font-weight: 900; min-width: 92px; text-align: right; }
+  .question-feed { height: 100svh; overflow-y: auto; scroll-behavior: smooth; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; }
+  .question-slide {
+    align-items: center; display: flex; min-height: 100svh; padding: 132px 20px 34px;
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  .question-card, .result-card {
+    background: rgba(255,255,255,0.96); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: var(--shadow); margin: 0 auto; max-width: 860px; overflow: hidden;
+    padding: clamp(20px,4vw,34px); position: relative; width: 100%;
+  }
+  .question-card.correct-answer { animation: cardCorrectImpact 0.72s cubic-bezier(0.2,1.4,0.32,1) both; box-shadow: 0 26px 86px rgba(22,163,74,0.34); }
+  .question-card.wrong-answer { animation: cardWrongImpact 0.62s ease both; box-shadow: 0 26px 86px rgba(220,38,38,0.3); }
+  .question-meta { align-items: center; color: var(--muted); display: flex; font-size: 13px; font-weight: 900; justify-content: space-between; margin-bottom: 18px; text-transform: uppercase; }
+  .question-text { font-size: clamp(18px,2.7vw,26px); font-weight: 800; letter-spacing: 0; line-height: 1.35; }
+  .options-grid { display: grid; gap: 12px; margin-top: 24px; }
+  .option-btn {
+    align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 8px;
+    color: var(--ink); cursor: pointer; display: grid; font-size: clamp(14px,2vw,17px);
+    font-weight: 700; gap: 12px; grid-template-columns: 36px 1fr; line-height: 1.45;
+    min-height: 62px; overflow: hidden; padding: 12px 14px; position: relative;
+    text-align: left; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-2px); }
+  .option-letter {
+    align-items: center; background: #eef4ff; border-radius: 8px; color: var(--brand-dark);
+    display: inline-flex; font-weight: 900; height: 36px; justify-content: center; width: 36px;
+  }
+  .option-btn.correct { animation: correctPulse 0.72s cubic-bezier(0.2,1.4,0.32,1) both; background: var(--good-soft); border-color: var(--good); color: #14532d; box-shadow: 0 0 0 7px rgba(22,163,74,0.16), 0 16px 34px rgba(22,163,74,0.24); }
+  .option-btn.incorrect { animation: wrongShake 0.58s ease both; background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; box-shadow: 0 0 0 7px rgba(220,38,38,0.14), 0 16px 34px rgba(220,38,38,0.2); }
+  .option-btn.dimmed { opacity: 0.55; }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.locked-ahead { cursor: not-allowed; opacity: 0.4; }
+  .scroll-hint { color: var(--muted); font-size: 13px; font-weight: 800; margin-top: 12px; }
+  .confetti { inset: 0; overflow: hidden; pointer-events: none; position: absolute; }
+  .confetti i { animation: confettiDrop 1200ms ease-out forwards; background: var(--brand); border-radius: 2px; height: 18px; left: 50%; opacity: 0; position: absolute; top: 38%; width: 9px; }
+  .confetti .x-particle { animation: xBurst 900ms cubic-bezier(0.12,0.72,0.2,1) forwards; color: var(--bad); font-size: 34px; font-weight: 950; left: 50%; line-height: 1; opacity: 0; position: absolute; text-shadow: 0 8px 24px rgba(127,29,29,0.38); top: 42%; }
+  .answer-flash { inset: 0; opacity: 0; pointer-events: none; position: fixed; z-index: 40; }
+  .answer-flash.correct { animation: flashCorrect 620ms ease-out both; background: radial-gradient(circle at center, rgba(34,197,94,0.34), rgba(34,197,94,0.12) 34%, transparent 72%); }
+  .answer-flash.incorrect { animation: flashWrong 620ms ease-out both; background: radial-gradient(circle at center, rgba(239,68,68,0.34), rgba(239,68,68,0.12) 34%, transparent 72%); }
+  .answer-flash.locked { animation: flashLocked 760ms ease-out both; background: radial-gradient(circle at center, rgba(245,158,11,0.36), rgba(245,158,11,0.14) 34%, transparent 72%); }
+  .skip-toast {
+    align-items: center; background: rgba(255,251,235,0.96); border: 1px solid rgba(245,158,11,0.42);
+    border-radius: 8px; box-shadow: 0 18px 42px rgba(146,64,14,0.18); color: #92400e;
+    display: flex; font-size: 15px; font-weight: 950; gap: 10px; left: 50%; opacity: 0;
+    padding: 13px 16px; pointer-events: none; position: fixed; top: 128px;
+    transform: translate(-50%, -12px) scale(0.96); z-index: 50;
+  }
+  .skip-toast.show { animation: toastPop 1050ms ease both; }
+  .question-card.lock-bounce { animation: lockBounce 720ms ease both; box-shadow: 0 26px 86px rgba(245,158,11,0.34); }
+  .result-card { text-align: center; }
+  .result-card.finished { animation: resultPop 900ms cubic-bezier(0.2,1.35,0.34,1) both; box-shadow: 0 30px 96px rgba(37,99,235,0.28); }
+  .score-display { color: var(--brand); font-size: clamp(54px,12vw,110px); font-weight: 950; line-height: 1; margin-top: 16px; }
+  .score-percentage { color: var(--muted); font-size: 20px; font-weight: 800; margin-top: 8px; }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+  .mistakes-section { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; margin-top: 24px; max-height: 34vh; overflow-y: auto; padding: 16px; text-align: left; }
+  .mistake-item { background: #fff; border-left: 4px solid var(--bad); border-radius: 8px; margin-top: 12px; padding: 12px; }
+  .mistake-question { font-weight: 800; line-height: 1.45; }
+  .your-answer { color: var(--bad); font-weight: 800; margin-top: 8px; }
+  .correct-answer { color: var(--good); font-weight: 800; margin-top: 4px; }
+
+  @keyframes correctPulse { 0% { transform: scale(1); } 35% { transform: scale(1.055); } 70% { transform: scale(0.992); } 100% { transform: scale(1); } }
+  @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-11px) rotate(-0.8deg); } 30% { transform: translateX(10px) rotate(0.8deg); } 45% { transform: translateX(-8px) rotate(-0.6deg); } 60% { transform: translateX(6px) rotate(0.4deg); } 75% { transform: translateX(-3px); } }
+  @keyframes cardCorrectImpact { 0% { transform: scale(1); } 38% { transform: scale(1.018); } 100% { transform: scale(1); } }
+  @keyframes cardWrongImpact { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-8px); } 36% { transform: translateX(8px); } 54% { transform: translateX(-5px); } 72% { transform: translateX(3px); } }
+  @keyframes confettiDrop { 0% { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(520deg); } }
+  @keyframes xBurst { 0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(0.5); } 16% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.25); } }
+  @keyframes flashCorrect { 0% { opacity: 0; transform: scale(0.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.18); } }
+  @keyframes flashWrong { 0% { opacity: 0; transform: scale(0.92); } 18% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
+  @keyframes flashLocked { 0% { opacity: 0; transform: scale(0.92); } 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1.16); } }
+  @keyframes toastPop { 0% { opacity: 0; transform: translate(-50%,-12px) scale(0.96); } 16% { opacity: 1; transform: translate(-50%,0) scale(1.02); } 78% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-10px) scale(0.98); } }
+  @keyframes lockBounce { 0%, 100% { transform: translateY(0) scale(1); } 18% { transform: translateY(-12px) scale(1.012); } 38% { transform: translateY(8px) scale(0.996); } 58% { transform: translateY(-5px); } 78% { transform: translateY(2px); } }
+  @keyframes resultPop { 0% { opacity: 0; transform: translateY(34px) scale(0.92); } 54% { opacity: 1; transform: translateY(-8px) scale(1.025); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+
+  @media (max-width: 680px) {
+    .app-topbar { padding: 12px; }
+    .quiz-title { display: none; }
+    .quiz-hud { padding: 60px 12px 0; }
+    .question-slide { padding: 118px 12px 24px; }
+    .question-card, .result-card, .portion-card { padding: 18px; }
+    .option-btn { grid-template-columns: 32px 1fr; min-height: 58px; padding: 10px; }
+    .option-letter { height: 32px; width: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header class="app-topbar">
+  <a href="index.html" class="back-btn" id="main-menu-link"></a>
+  <div class="quiz-title" id="quiz-title"></div>
+</header>
+
+<main>
+  <section class="portion-screen" id="portion-screen">
+    <div class="portion-card">
+      <div class="eyebrow" id="portion-eyebrow"></div>
+      <h1 id="portion-heading"></h1>
+      <p class="portion-copy" id="portion-copy"></p>
+      <div class="portion-grid" id="portion-grid"></div>
+    </div>
+  </section>
+
+  <section class="quiz-screen hidden" id="quiz-screen">
+    <div class="quiz-hud">
+      <div class="hud-row">
+        <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+        <div class="score-pill" id="score-counter">0 / 0</div>
+      </div>
+    </div>
+    <div class="question-feed" id="question-feed" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+const QUIZ_CONFIG = {
+  quizName: "Maliyye",
+  pageTitle: "Maliyye Quiz",
+  homeUrl: "index.html",
+  homeLabel: "Main Menu",
+  portionEyebrow: "Choose your run",
+  portionHeading: "Which part do you want to start?",
+  questionCountLabel: "questions"
+};
+
+let questions = [
+  {
+    "number": "1.",
+    "question": "Transmilli şirkətlərin (TMŞ) dünya sənaye istehsalındakı payı təqribən neçə faiz təşkil edir?",
+    "options": [
+      "50%",
+      "30%",
+      "40%",
+      "70%",
+      "80%"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "2.",
+    "question": "MHBS Komitəsi (IASC) hansı tarixdə yaradılmışdır?",
+    "options": [
+      "29 iyun 1973-cü il",
+      "15 sentyabr 1972-ci il",
+      "20 mart 1973-cü il",
+      "1 aprel 2001-ci il",
+      "12 dekabr 2001-ci il"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "3.",
+    "question": "MHBS Komitəsinin (IASC) mənzil-qərargahı harada yerləşir?",
+    "options": [
+      "London, Böyük Britaniya",
+      "Vaşinqton, ABŞ",
+      "Sidney, Avstraliya",
+      "Paris, Fransa",
+      "Cenevrə, İsveçrə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "4.",
+    "question": "2002-ci ilə qədər buraxılmış beynəlxalq standartlar hansı abbreviatura ilə dərc olunmuşdur?",
+    "options": [
+      "IAS",
+      "IFRS",
+      "GAAP",
+      "SIC",
+      "IFRIC"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "5.",
+    "question": "Ədalətli dəyərin qiymətləndirilməsini tənzimləyən standart hansıdır?",
+    "options": [
+      "MHBS (IFRS) 13",
+      "MHBS (IFRS) 9",
+      "MHBS (IFRS) 11",
+      "MHBS (IFRS) 15",
+      "MHBS (IAS) 16"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "6.",
+    "question": "ABŞ-da uçotun ümumqəbulolunmuş prinsipləri sistemi necə adlanır?",
+    "options": [
+      "US GAAP",
+      "UK GAAP",
+      "FASB GAAP",
+      "SFAC GAAP",
+      "IAS GAAP"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "7.",
+    "question": "MHBS Şurasının tərkibi ümumilikdə neçə nəfərdən ibarətdir?",
+    "options": [
+      "14 nəfər",
+      "10 nəfər",
+      "12 nəfər",
+      "22 nəfər",
+      "48 nəfər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "8.",
+    "question": "\"Torpaq, tikili və avadanlıqlar\" üzrə beynəlxalq standart hansıdır?",
+    "options": [
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 2",
+      "MHBS (IAS) 8",
+      "MHBS (IAS) 38",
+      "MHBS (IAS) 40"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "9.",
+    "question": "XX əsrin ikinci yarısında milli uçot-hesabat sistemlərinin fərqlənməsi nəticəsində yaranmış modellər aşağıdakılardan hansılardır?",
+    "options": [
+      "İngilis-amerikan modeli, kontinental model, cənubi-amerika modeli və islam modeli",
+      "Avropa modeli, Asiya modeli, Afrika modeli və Şimali Amerika modeli",
+      "Şərq modeli, Qərb modeli, Skandinaviya modeli və Aralıq dənizi modeli",
+      "Beynəlxalq model, milli model, regional model və transmilli model",
+      "Burjua modeli, sosialist modeli, bazar modeli və dövlət modeli"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "10.",
+    "question": "MHBS Komitəsinin bazasında 2001-ci ilin aprel ayında yaradılmış qurum necə adlanır?",
+    "options": [
+      "MHBS üzrə Şura (IFRSB)",
+      "Beynəlxalq Mühasiblər Federasiyası (IFAC)",
+      "Şərhlər üzrə Daimi Komitə (SIC)",
+      "Mühasibat Uçotu Standartları Şurası (ASB)",
+      "Maliyyə Uçotunun İşlənib Hazırlanması üzrə Şura (FASB)"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "11.",
+    "question": "MHBS Fondunun qəyyumçularının ümumi sayı neçə nəfərdir və Avropa regionundan neçə qəyyumçu təmsil olunur?",
+    "options": [
+      "22 nəfər; 6 qəyyumçu",
+      "14 nəfər; 4 qəyyumçu",
+      "22 nəfər; 4 qəyyumçu",
+      "48 nəfər; 12 qəyyumçu",
+      "14 nəfər; 6 qəyyumçu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "12.",
+    "question": "MHBS Şurasında üzvlərin seçilməsi və səlahiyyət müddəti ilə bağlı aşağıdakı fikirlərdən hansı doğrudur?",
+    "options": [
+      "Üzvlər 5 il müddətinə seçilir, ümumi işləmə müddəti on ildən yuxarı ola bilməz.",
+      "Üzvlər ömürlük seçilir və dəyişdirilmir.",
+      "Üzvlər 3 il müddətinə seçilir və müddət uzadıla bilməz.",
+      "Üzvlər yalnız 1 il müddətinə təyin olunurlar.",
+      "Üzvlərin seçki müddəti qəyyumçular tərəfindən hər il yenilənir."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "13.",
+    "question": "Standartın təsdiq edilməsi və qəbul olunması üçün MHBS Şurasının neçə üzvünün səsi tələb olunur?",
+    "options": [
+      "Ən azı 9 üzvün",
+      "Ən azı 6 üzvün",
+      "Ən azı 8 üzvün",
+      "Bütün 14 üzvün yekdilliklə səsi",
+      "Ən azı 12 üzvün"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "14.",
+    "question": "2002-ci ilə qədər mövcud olmuş Şərhlər üzrə Daimi Komitənin (SIC) bazasında 2001-ci ilin dekabr ayında yaradılmış və onun funksiyalarını yerinə yetirən qurum necə adlanır?",
+    "options": [
+      "MHBS Şərhləri üzrə Komitə (IFRIC / IFRIC şərhləri)",
+      "MHBS üzrə Məsləhət Şurası (SAC)",
+      "Monitorinq üzrə Komissiya",
+      "Maliyyə Hesabatlılığı Fondu",
+      "Beynəlxalq Uçot Standartları Bürosu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "15.",
+    "question": "Aşağıdakı standartlardan hansı məhz IFRS (2002-ci ildən sonra yaradılanlar) kateqoriyasına aiddir?",
+    "options": [
+      "MHBS (IFRS) 15 “Alıcılarla müqavilələr üzrə satışdan gəlir”",
+      "MHBS (IAS) 37 “Qiymətləndirilmiş öhdəliklər, şərti öhdəliklər və şərti aktivlər”",
+      "MHBS (IAS) 32 “Maliyyə alətləri: informasiyanın açıqlanması”",
+      "MHBS (IAS) 39 “Maliyyə alətləri: tanınma və qiymətləndirilmə”",
+      "MHBS (IAS) 21 “Valyuta məzənnələrinin dəyişmələrinin təsiri”"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "16.",
+    "question": "GAAP sisteminin xüsusiyyətlərinə aid deyil:",
+    "options": [
+      "Beynəlxalq miqyasda bütün qlobal kapital bazarlarında tətbiq olunan yeganə məcburi standartlar toplusudur.",
+      "Bazar iqtisadiyyatı infrastrukturunun mühüm elementidir.",
+      "Şirkətlərin fəaliyyətindən asılı olmayaraq eyni prinsiplər üzrə vahid informasiya formalaşdırır.",
+      "Bilavasitə sərt normativ-hüquqi qüvvəyə malik deyil.",
+      "Praktikada tətbiq olunacaq standartların işlənib hazırlanmasında istifadə edilən razılaşdırılmış qaydalar və prosedurlardır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "17.",
+    "question": "MHBS Fondunun tərkibində yaradılmış Monitorinq üzrə Komissiyanın əsas məqsədi və funksiyası aşağıdakılardan hansıdır?",
+    "options": [
+      "Kapital bazarlarını tənzimləyən orqanları birləşdirmək və MHBS Fondunun operativ müstəqilliyini təmin etməklə cəmiyyət qarşısında hesabatlılığını qorumaq.",
+      "Yalnız ticarət təşkilatlarının illik dövriyyəsini audit etmək və vergi yoxlamaları aparmaq.",
+      "Mühasibat uçotu üzrə təhsil proqramlarını hazırlamaq və universitetlərdə dərsliklər çap etdirmək.",
+      "Yalnız kiçik və orta müəssisələr üçün lisenziyalar vermək.",
+      "Bütün dünya ölkələrində vergi dərəcələrini vahid rəqəmdə tənzimləmək."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "18.",
+    "question": "MHBS standartlarının işlənib hazırlanması və qəbul edilməsi prosesinin ardıcıllığında \"Diskussiya sənədinin (Discussion paper)\" və \"Standart layihəsinin (Exposure draft)\" dərc edilməsi hansı mərhələdə həyata keçirilir?",
+    "options": [
+      "Problemin hərtərəfli təhlili, işçi qrupunun yaradılmasından sonra, geniş ictimaiyyət və mütəxəssislərdən rəy/şərhlər toplamaq məqsədilə müzakirə mərhələsində.",
+      "Yalnız standart qüvvəyə mindikdən illər sonra tətbiq nəticələrini yoxlamaq üçün.",
+      "Yalnız ölkədaxili vergi orqanlarının tələbi ilə qapalı şəkildə.",
+      "Yalnız qəyyumçular institutunun daxili iclasında heç bir açıqlama verilmədən.",
+      "Standart artıq qəbul olunub dərc edildikdən sonra onun ləğvi üçün prosedur kimi."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "19.",
+    "question": "MHBS ilə milli GAAP-lar (xüsusilə ABŞ GAAP) arasındakı oxşarlıq və fərqlər nəzərə alınarsa, aşağıdakı mühakimələrdən hansı tamamilə düzgündür?",
+    "options": [
+      "Standartların milli və ya beynəlxalq olmasından asılı olmayaraq nəzəri-metodoloji baza (ikili yazılış, keyfiyyətli informasiya məqsədi, elementlərin tərifləri və tanınma kriteriyaları) çox oxşardır, lakin ABŞ GAAP-ı daha detallaşdırılmış uçot metodologiyasına malikdir və onların konvergensiyası üçün birgə layihələr həyata keçirilir.",
+      "MHBS ilə milli GAAP-lar tamamilə fərqli nəzəri bazaya malikdir və onların ikili yazılış prinsipləri belə bir-birindən fərqlənir.",
+      "ABŞ GAAP-ı heç vaxt MHBS-in formalaşmasına təsir göstərməmişdir və onlar arasında heç bir yaxınlaşma layihəsi mövcud deyil.",
+      "Milli GAAP-lar yalnız qeyri-kommersiya təşkilatları üçün, MHBS isə yalnız dövlət qurumları üçün nəzərdə tutulmuşdur.",
+      "MHBS milli GAAP-lardan tamamilə imtina edilməsi nəticəsində yaranmışdır və onların heç bir ortaq cəhəti yoxdur."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "20.",
+    "question": "MHBS Fondunun nizamnaməsinə və strukturuna əsasən, MHBS Şurasının 14 üzvünün coğrafi təmsilçilik balansı necə tənzimlənir?",
+    "options": [
+      "Avropadan 4, Şimali və Cənubi Amerikadan 4, Asiya və Okeaniyadan 4, Afrikadan 1 və ümumi nümayəndəlik balansını qorumaqla istənilən digər regiondan 1 üzv olmaqla müəyyən edilir.",
+      "Hər qitədən bərabər sayda - hər birindən məhz 2 üzv seçilir.",
+      "Yalnız Avropa və Şimali Amerikadan hər birindən 7 üzv olmaqla cəmi 2 region təmsil olunur.",
+      "Bütün 14 üzv yalnız inkişaf etmiş G7 ölkələrinin nümayəndələrindən təyin edilir.",
+      "Coğrafi prinsip nəzərə alınmır, üzvlər yalnız maliyyə nazirliklərinin təklifi ilə seçilir."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "21.",
+    "question": "Maliyyə hesabatlarının konseptual prinsiplərini tənzimləyən mövcud çərçivə sənədi MHBS Şurası tərəfindən hansı tarixdə təsdiq edilmişdir?",
+    "options": [
+      "2018-ci ilin Mart ayında",
+      "2015-ci ilin Yanvar ayında",
+      "2020-ci ilin Dekabr ayında",
+      "2012-ci ilin Sentyabr ayında",
+      "2016-cı ilin İyun ayında"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "22.",
+    "question": "Konseptual əsaslara görə aşağıdakılardan hansı maliyyə hesabatlılığının elementlərinə aid deyil?",
+    "options": [
+      "Vergilər",
+      "Aktivlər",
+      "Öhdəliklər",
+      "Gəlirlər",
+      "Xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "23.",
+    "question": "Aşağıdakılardan hansı aktivin düzgün tərifidir?",
+    "options": [
+      "Keçmiş hadisələr nəticəsində təşkilat tərəfindən nəzarət olunan mövcud iqtisadi resursdur",
+      "Gələcəkdə əldə olunacaq pul vəsaitləridir",
+      "Təşkilatın yalnız mülkiyyət hüququna malik olduğu fiziki obyektlərdir",
+      "Təşkilatın gələcəkdə ödəməli olduğu borc məbləğidir",
+      "Təşkilatın xüsusi kapitalından çıxılan məbləğdir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "24.",
+    "question": "Öhdəliyin mövcud olması üçün aşağıdakı şərtlərdən hansı tələb olunur?",
+    "options": [
+      "Təşkilatın iqtisadi resursu vermək üzrə keçmiş hadisələr nəticəsində yaranmış vəzifəsi olmalıdır",
+      "Təşkilatın gələcəkdə mənfəət əldə etmək ehtimalı yüksək olmalıdır",
+      "Aktivlərin dəyəri öhdəliklərdən az olmalıdır",
+      "Müqavilə dövlət qeydiyyatından keçməlidir",
+      "Öhdəlik yalnız pul vəsaiti şəklində ödənilməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "25.",
+    "question": "Maliyyə hesabatlarında informasiyanın əsas keyfiyyət xarakteristikaları hansılardır?",
+    "options": [
+      "Münasiblik (relevantlıq) və düzgün (dürüst) təqdim edilmə",
+      "Müqayisəlilik və aydınolma",
+      "Vaxtında təqdim edilmə və yoxlanıla bilmə",
+      "Tarixi dəyər və ədalətli dəyər",
+      "Tamlıq və qərəzsizlik"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "26.",
+    "question": "Xüsusi kapitalın ümumi balans dəyəri necə müəyyən edilir?",
+    "options": [
+      "Bütün tanınmış aktivlərin ümumi balans dəyərindən bütün tanınmış öhdəliklərin ümumi balans dəyəri çıxılmaqla",
+      "Aktivlərin üzərinə gəlirlərin əlavə edilməsi ilə",
+      "Öhdəliklərin üzərinə xərclərin gəlinməsi ilə",
+      "Yalnız ilkin tanınma anındakı tarixi dəyərlə",
+      "Gəlirlərdən xərclərin çıxılması yolu ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "27.",
+    "question": "Tarixi dəyərlə qiymətləndirilmənin əsas xüsusiyyəti nədir?",
+    "options": [
+      "Aktivlər və öhdəliklər haqqında onların yaranmış olduğu əməliyyatın qiyməti əsasında informasiya verməsi və bir sıra hallar istisna olmaqla dəyişməməsidir",
+      "Qiymətləndirilmə tarixinə mövcud olan şərtləri əks etdirməsidir",
+      "Bazar iştirakçıları arasında adi sövdələşmə qiymətinə əsaslanmasıdır",
+      "Diskontlaşdırılmış gələcək pul axınlarına əsaslanmasıdır",
+      "Cari bazar qiymətləri ilə mütəmadi yenilənməsidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "28.",
+    "question": "Ana şirkət və törəmə şirkətdən ibarət hesabat verən təşkilatın maliyyə hesabatı necə adlanır?",
+    "options": [
+      "Konsolidə olunmuş maliyyə hesabatı",
+      "Konsolidə olunmamış maliyyə hesabatı",
+      "Kombinələşmiş maliyyə hesabatı",
+      "Aralıq maliyyə hesabatı",
+      "Xüsusi təyinatlı maliyyə hesabatı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "29.",
+    "question": "Konseptual əsasların məqsədlərinə aid olmayan bəndi müəyyən edin:",
+    "options": [
+      "Şirkətlərin vergi bəyannamələrinin doldurulması qaydalarını tənzimləmək",
+      "MHBS Şurasına ziddiyyətsiz prinsiplər əsasında standartların işlənib hazırlanmasında köməklik göstərmək",
+      "Standartların tənzimləmədiyi halda uçot siyasətini işləyib hazırlamaqda yardım göstərmək",
+      "Standartların başa düşülməsində və interpretasiyasında bütün tərəflərə kömək etmək",
+      "Maliyyə bazarlarının şəffaflığını və səmərəliliyini təmin edən standartların əsasını təşkil etmək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "30.",
+    "question": "Ümumi təyinatlı maliyyə hesabatlarının təqdim edilməsinin əsas hədəf auditoriyası kimlərdir?",
+    "options": [
+      "Mövcud və potensial investorlar, borcverənlər və digər kreditorlar",
+      "Yalnız dövlət tənzimləyici və vergi orqanları",
+      "Təşkilatın daxili işçiləri və menecmenti",
+      "Ətraf mühitin mühafizəsi ilə məşğul olan ictimai təşkilatlar",
+      "Kütləvi informasiya vasitələri və analitiklər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "31.",
+    "question": "İnformasiyanın düzgün (dürüst) təqdim olunması hansı xüsusiyyətləri əhatə edir?",
+    "options": [
+      "Tamlıq, neytrallıq və səhvlərə malik olmamaq",
+      "Münasiblik, əhəmiyyətlilik və vaxtında təqdim olunma",
+      "Müqayisəlilik, aydınolma və yoxlanıla bilmə",
+      "Tarixi dəyər, ədalətli dəyər və cari dəyər",
+      "Proqnoz əhəmiyyətliliyi və təsdiqetmə xüsusiyyəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "32.",
+    "question": "Yoxlanıla bilmə xarakteristikası ilə bağlı aşağıdakılardan hansı doğrudur?",
+    "options": [
+      "İnformasiyanın düzgün təqdim edildiyinə istifadəçiləri inandırmağa kömək edir və birbaşa ya da dolayı ola bilər",
+      "İnformasiyanın yalnız şifahi şəkildə təsdiqlənməsini nəzərdə tutur",
+      "Yalnız rəqəmsal məlumatların kompüter proqramları vasitəsilə yoxlanılmasıdır",
+      "Qiymətləndirmələrdə qeyri-müəyyənliyin tamamilə aradan qaldırılmasıdır",
+      "Hesabat dövründən sonra baş verən hadisələrin mütləq açıqlanmasıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "33.",
+    "question": "Tanınmanın dayandırılması adətən hansı anda baş verir?",
+    "options": [
+      "Maddə artıq aktivin və ya öhdəliyin tərifinə cavab vermədikdə",
+      "Aktiv və ya öhdəlik ilkin olaraq maliyyə vəziyyəti hesabatına daxil edildikdə",
+      "Təşkilatın rəhbərliyi dəyişdikdə",
+      "İnformasiya qeyri-müəyyənliklərlə üzləşdikdə",
+      "Yeni standart qüvvəyə mindikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "34.",
+    "question": "Ədalətli dəyərin tərifi aşağıdakılardan hansıdır?",
+    "options": [
+      "Qiymətləndirilmə tarixinə bazar iştirakçıları arasında baş verən adi sövdələşmənin gedişində aktiv satılarkən alına biləcək, yaxud öhdəlik verilərkən ödənilə biləcək məbləğdir",
+      "Aktiv əldə edilərkən çəkilmiş faktiki tarixi xərclər məbləğidir",
+      "Aktivin istifadəsindən gözlənilən diskontlaşdırılmış pul vəsaitləri axınıdır",
+      "Ekvivalent aktivin əvəzetmə məsrəfləri çıxılmaqla dəyəridir",
+      "Öhdəliyin icrası üçün çəkiləcək cari xərclərdir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "35.",
+    "question": "Aşağıdakılardan hansı cari dəyər əsasında qiymətləndirilmə bazalarına daxildir?",
+    "options": [
+      "Ədalətli dəyər, istifadənin qiymətliliyi, icraetmənin dəyəri və əvəzetmənin cari dəyəri",
+      "Amortizasiya olunan tarixi dəyər",
+      "İlkin əldəetmə xərcləri və sövdələşmə məsrəfləri",
+      "Yalnız balans dəyəri və ilkin dəyər",
+      "Sövdələşmə məsrəfləri çıxılmış ilkin qiymət"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "36.",
+    "question": "Maliyyə hesabatlarında gəlirlər və xərclər Konseptual əsaslara görə necə tərif edilir?",
+    "options": [
+      "Gəlirlər aktivlərin artması və ya öhdəliklərin azalmasıdır ki, bu da mülkiyyətçilərin haqları ilə bağlı olmayan xüsusi kapital artımına gətirib çıxarır; xərclər isə aktivlərin azalması və ya öhdəliklərin artmasıdır ki, bu da mülkiyyətçilər hesabına olmayan xüsusi kapital azalmasına səbəb olur",
+      "Gəlirlər yalnız nağd pul daxilolmalarıdır, xərclər isə nağd pul çıxışlarıdır",
+      "Gəlirlər təşkilatın əldə etdiyi ümumi dövriyyədir, xərclər isə ödənilən vergilərdir",
+      "Gəlirlər yalnız səhm buraxılışından əldə olunan vəsaitlərdir",
+      "Gəlirlər və xərclər yalnız büdcə təşkilatlarına şamil olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "37.",
+    "question": "Maliyyə hesabatlılığının elementləri arasındakı fundamental əlaqəni ifadə edən bərabərlik aşağıdakılardan hansıdır?",
+    "options": [
+      "Aktivlər = Xüsusi kapital + Öhdəliklər + Gəlirlər - Xərclər",
+      "Aktivlər + Öhdəliklər = Xüsusi kapital + Gəlirlər - Xərclər",
+      "Aktivlər - Öhdəliklər = Xüsusi kapital + Gəlirlər + Xərclər",
+      "Aktivlər + Gəlirlər = Öhdəliklər + Xüsusi kapital + Xərclər",
+      "Xüsusi kapital = Aktivlər + Öhdəliklər - Gəlirlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "38.",
+    "question": "İqtisadi faydalar yaratmaq potensialına malik olan hüququ təşkilatın aktivi hesab etmək üçün tələb olunan iki əsas şərt hansılardır?",
+    "options": [
+      "Hüquq digər bütün tərəflər üçün əlçatan olan iqtisadi faydalardan artıq iqtisadi faydalar yaratmaq potensialına malik olmalı və həmin artıq faydalara təşkilat tərəfindən nəzarət edilməlidir",
+      "Hüquq dövlət qeydiyyatından keçməli və sığortalanmalıdır",
+      "Hüquq mütləq fiziki formada olmalı və bazar qiymətinə malik olmalıdır",
+      "Hüququn dəyəri dəqiq hesablanmalı və auditdən keçməli və ya təsdiqlənməlidir",
+      "Hüquq yalnız qanunvericilik aktları ilə tənzimlənməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "39.",
+    "question": "”Giriş dəyəri” və “çıxış dəyəri” anlayışları ilə bağlı aşağıdakı ifadələrdən hansı doğrudur?",
+    "options": [
+      "Tarixi dəyər və əvəzetmənin cari dəyəri giriş dəyəridir; ədalətli dəyər, istifadənin qiymətliliyi və icraetmənin dəyəri isə çıxış dəyəridir",
+      "Tarixi dəyər və əvəzetmənin cari dəyəri çıxış dəyəridir, ədalətli dəyər isə giriş dəyəridir",
+      "Bütün qiymətləndirilmə bazaları yalnız giriş dəyərinə aiddir",
+      "Ədalətli dəyər və tarixi dəyər eyni kateqoriyalı giriş dəyərləridir",
+      "İstifadənin qiymətliliyi giriş dəyərinə, əvəzetmənin cari dəyəri isə çıxış dəyərinə aiddir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "40.",
+    "question": "Aktivin və ya öhdəliyin tanınma kriteriyaları ilə əlaqədar olaraq mətnə əsasən hansı fikir səhvdir?",
+    "options": [
+      "Elementlərin tərifinə uyğun gələn bütün maddələr mütləq maliyyə hesabatlarında tanınmalıdır",
+      "Maliyyə vəziyyəti hesabatında yalnız aktivin, öhdəliyin və ya xüsusi kapitalın tərifinə uyğun gələn maddələr tanınır",
+      "Aktiv və ya öhdəlik yalnız o halda tanınır ki, onun tanınması istifadəçilərə münasib və düzgün informasiya təqdim etsin",
+      "Aktiv və ya öhdəlik iqtisadi faydaların daxil olması və ya çıxması ehtimalının az olması halında da mövcud ola bilər",
+      "Düzgün informasiyanın təqdim edilib-edilməməsi qiymətləndirmənin qeyri-müəyyənlik səviyyəsindən asılı ola bilər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "41.",
+    "question": "2002-ci ilə qədər buraxılmış IAS-ların (International Accounting Standards) ümumi sayı neçə olmuşdur?",
+    "options": [
+      "41",
+      "16",
+      "24",
+      "19",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "42.",
+    "question": "Hazırda qüvvədə olan IFRS-lərin (International Financial Reporting Standards) ümumi sayı neçədir?",
+    "options": [
+      "16",
+      "24",
+      "41",
+      "19",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "43.",
+    "question": "Ümumi təyinatlı maliyyə hesabatlığının təqdim edilməsinin ümumi əsaslarını hansı standart müəyyən edir?",
+    "options": [
+      "IAS 1",
+      "IAS 2",
+      "IFRS 10",
+      "IAS 27",
+      "IAS 34"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "44.",
+    "question": "2002-ci ildən bəri Maliyyə Hesabatlılığının Beynəlxalq Standartlarının şərhlərini hazırlayan komitə necə adlanır?",
+    "options": [
+      "IFRIC",
+      "IASC",
+      "SIC",
+      "IFRSB",
+      "IFAC"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "45.",
+    "question": "Hazırda qüvvədə olan IFRIC-lərin sayı neçədir?",
+    "options": [
+      "19",
+      "6",
+      "16",
+      "24",
+      "41"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "46.",
+    "question": "Pul vəsaitlərinin hərəkəti haqqında informasiya istisna olunmaqla, təşkilat öz maliyyə hesabatını hansı prinsip əsasında tərtib etməlidir?",
+    "options": [
+      "Hesablama metodu ilə",
+      "Kassa metodu ilə",
+      "Sadələşdirilmiş üsulla",
+      "Qiymətləndirmə prinsipi ilə",
+      "Vergi uçotu prinsipi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "47.",
+    "question": "2002-ci ilə qədər Şərhlər üzrə Daimi Komitə hansı akronimlə ifadə olunurdu?",
+    "options": [
+      "SIC",
+      "IFRIC",
+      "IASC",
+      "IFRSB",
+      "IAS"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "48.",
+    "question": "Maliyyə Hesabatlılığının Beynəlxalq Standartları Şurası necə adlandırılır?",
+    "options": [
+      "IFRSB",
+      "IASC",
+      "SIC",
+      "IFRIC",
+      "APFM"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "49.",
+    "question": "Hazırda qüvvədə olan IAS-ların sayı neçədir?",
+    "options": [
+      "24",
+      "16",
+      "41",
+      "19",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "50.",
+    "question": "Aşağıdakılardan hansı “Maliyyə hesabatlılığının təqdim edilməsi” adlı IAS 1-ə görə maliyyə hesabatının tam komplektinə daxil deyil?",
+    "options": [
+      "Vergi bəyannaməsi və statistika hesabatı",
+      "Hesabat dövrünün qurtardığı tarixə maliyyə vəziyyəti haqqında hesabat",
+      "Dövr ərzində xüsusi kapitaldakı dəyişikliklər haqqında hesabat",
+      "Dövr ərzində pul vəsaitlərinin hərəkəti haqqında hesabat",
+      "Uçot siyasətinin əhəmiyyətli müddəalarından ibarət Qeydlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "51.",
+    "question": "IAS 1-ə əsasən, aşağıdakı standartlardan hansına uyğun tərtib olunan maliyyə hesabatlığına rəğmən IAS 1 tətbiq olunmur?",
+    "options": [
+      "IAS 27",
+      "IAS 2",
+      "IAS 16",
+      "IAS 41",
+      "IFRS 9"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "52.",
+    "question": "Aktivin və ya öhdəliyin qısamüddətli kimi təsnifləşdirilməsi üçün əsas dövr meyarı neçə aydır?",
+    "options": [
+      "12 ay",
+      "3 ay",
+      "6 ay",
+      "9 ay",
+      "24 ay"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "53.",
+    "question": "Hazırda qüvvədə olan SIC-lərin (Şərhlər üzrə Daimi Komitənin şərhləri) sayı neçədir?",
+    "options": [
+      "6",
+      "16",
+      "19",
+      "24",
+      "41"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "54.",
+    "question": "IAS 1-ə görə mənfəətin yaxud zərərin tərkibində tanınmış xərclərin təhlili hansı iki əsas təsnifata əsaslanaraq aparılmalıdır?",
+    "options": [
+      "Xarakterinə (məzmununa) və ya təyinatına (funksiyasına)",
+      "Dürüstlük və fasiləsizliyə",
+      "Qısamüddətli və uzunmüddətli olmasına",
+      "Nağd və qeyri-nağd olmasına",
+      "Əhəmiyyətlilik və aqreqasiyalaşdırmaya"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "55.",
+    "question": "Təşkilat uçot siyasətinin hər hansı müddəasını retrospektiv qaydada tətbiq etdikdə və ya maddələri yenidəntəsnifləşdirdikdə, maliyyə vəziyyəti haqqında hesabat minimal olaraq neçə dövr üçün (neçə hesabat şəklində) təqdim edilməlidir?",
+    "options": [
+      "3 hesabat",
+      "1 hesabat",
+      "2 hesabat",
+      "4 hesabat",
+      "5 hesabat"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "56.",
+    "question": "Aşağıdakılardan hansı IAS 1-ə əsasən Maliyyə vəziyyəti haqqında hesabatda əks etdirilməli olan minimum maddələrdən biridir?",
+    "options": [
+      "İnvestisiyalı daşınmaz əmlak",
+      "İstehsal gücünün həcmi",
+      "İşçilərin orta illik sayı",
+      "Marketinq xərclərinin ümumi məbləği",
+      "Rəhbərliyin əməkhaqqı fondu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "57.",
+    "question": "IAS 1-in tələblərinə görə, mənfəət yaxud zərər və sair məcmu gəlir haqqında bölmədə sair məcmu gəlirin maddələri xarakterinə görə qruplaşdırılarkən hansı əlamətə görə ayrıca göstərilməlidir?",
+    "options": [
+      "Sonradan mənfəətin yaxud zərərin tərkibinə yenidən təsnifləşdirilməyəcək və müəyyən şərtlərlə yenidən təsnifləşdiriləcək maddələr üzrə",
+      "Valyuta növündən asılı olaraq yenidən təsnifləşdirilənlər və təsnifləşdirilməyənlər",
+      "Cari dövrün sonuna nağd şəkildə ödəniləcək və ödənilməyəcək maddələr üzrə",
+      "Yalnız ana təşkilatın mülkiyyətçilərinə aid olan və vergidən azad olunan maddələr üzrə",
+      "Qısamüddətli aktivlərlə əlaqəli olan və uzunmüddətli öhdəliklərə aid edilən maddələr üzrə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "58.",
+    "question": "Təşkilat maliyyə hesabatında aktivləri, öhdəlikləri, gəlirləri və xərcləri netto-əsasda (qarşılıqlı əvəzləməklə) hansı halda əks etdirə bilər?",
+    "options": [
+      "Hər hansı bir MHBS və ya Şərh bunu tələb etdikdə və ya icazə verdikdə",
+      "Rəhbərliyin qərarı olduqda və vergi yükünü azaltmaq məqsədi güdüldükdə",
+      "Təşkilatın əməliyyat dövrü 12 aydan az olduqda",
+      "Əməliyyatlar eyni təsərrüfat subyekti daxilində baş verdikdə",
+      "Pul vəsaitlərinin hərəkəti hesabatı tərtib edilərkən heç bir istisna olmadan"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "59.",
+    "question": "IAS 1-ə əsasən, aşağıdakı standartlardan hansılara uyğun tərtib olunan maliyyə hesabatlığına rəğmən IAS 1 tətbiq olunmur?",
+    "options": [
+      "IAS 27, IAS 34 və IFRS 10",
+      "IAS 2, IAS 16 və IFRS 9",
+      "IAS 12, IAS 21 və IFRS 5",
+      "IAS 38, IAS 40 və IFRS 15",
+      "IAS 19, IAS 36 və IFRS 16"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "60.",
+    "question": "Hesabat verən təşkilat əvvəlki dövrün əvvəlinə maliyyə vəziyyəti haqqında 3-cü hesabatı təqdim etməyə hansı hallarda borcludur?",
+    "options": [
+      "Uçot siyasətinin hansısa müddəasını retrospektiv qaydada tətbiq etdikdə, maddəni retrospektiv düzəltdikdə və ya yenidəntəsnifləşdirdikdə və bu əvvəlki dövrün maliyyə vəziyyəti hesabatına əhəmiyyətli təsir etdikdə",
+      "Yalnız xarici audit rəyi mənfi olduqda və təşkilat səhmlərini birjada yerləşdirdikdə",
+      "Təşkilatın ləğvi prosesi başlandıqda və ya fəaliyyət növü tamamilə dəyişdirildikdə",
+      "Xalis mənfəət əvvəlki illə müqayisədə 50%-dən çox artdıqda və ya azaldıqda",
+      "Valyuta məzənnələrində kəskin dalğalanmalar baş verdikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "61.",
+    "question": "Aşağıdakılardan hansı uzunmüddətli maddi və qeyri-maddi aktivlərin uçotunu tənzimləyən standartlara aid deyil?",
+    "options": [
+      "MHBS (IAS) 2 “Ehtiyatlar”",
+      "MHBS (IAS) 16 “Torpaq, tikili və avadanlıqlar”",
+      "MHBS (IAS) 38 “Qeyri-maddi aktivlər”",
+      "MHBS (IAS) 40 “İnvestisiyalı daşınmaz əmlak”",
+      "MHBS (IAS) 41 “Kənd təsərrüfatı”"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "62.",
+    "question": "Faydalı istifadə müddəti məhdud olmayan hansı növ aktivlər amortizasiya olunmur?",
+    "options": [
+      "Torpaq sahələri",
+      "Maşın və avadanlıqlar",
+      "Kompüter proqram təminatı",
+      "Binalar",
+      "Patentlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "63.",
+    "question": "Keçmiş hadisələr nəticəsində şirkət tərəfindən nəzarət olunan bitkilər və heyvanlar necə adlanır?",
+    "options": [
+      "Bioloji aktivlər",
+      "İnvestisiyalı daşınmaz əmlak",
+      "Qüdvil",
+      "Qısamüddətli aktivlər",
+      "Qeyri-maddi aktivlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "64.",
+    "question": "Aşağıdakılardan hansı fiziki əsasa malik olmayan identifikasiyalaşdırılan qeyri-monetar aktivdir?",
+    "options": [
+      "Qeyri-maddi aktivlər",
+      "Torpaq, tikili və avadanlıqlar",
+      "Ehtiyatlar",
+      "Pul vəsaitləri",
+      "İnvestisiyalı daşınmaz əmlak"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "65.",
+    "question": "Bir şirkətin digər şirkəti satın alması zamanı yaranan və identifikasiya olunmayan aktiv necə adlanır?",
+    "options": [
+      "Qüdvil",
+      "Patent",
+      "Franşiza",
+      "Lisenziya",
+      "Ticarət markası"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "66.",
+    "question": "Torpaq, tikili və avadanlıqlar (TTA) üzrə ilkin tanınmadan sonra tətbiq edilən iki alternativ uçot modeli hansılardır?",
+    "options": [
+      "Maya dəyəri modeli və Yenidənqiymətləndirilmə dəyəri modeli",
+      "Maya dəyəri modeli və Ədalətli dəyər modeli",
+      "Ləğv dəyəri modeli və Diskontlaşdırılmış dəyər modeli",
+      "Ödənilmə dəyəri modeli və Xalis realizasiya dəyəri modeli",
+      "Tarixi dəyər modeli və Cari bazar qiyməti modeli"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "67.",
+    "question": "Hansı məsrəf TTA obyektlərinin ilkin dəyərinə daxil edilmir (kapitallaşdırılmır)?",
+    "options": [
+      "Yeni məhsulların yeridilməsinə (reklamına) məsrəflər",
+      "Quraşdırma və yığılma üzrə məsrəflər",
+      "Meydançanın hazırlanmasına məsrəflər",
+      "İlkin daşıma və boşaltma məsrəfləri",
+      "Peşəkar xidmətlərin dəyəri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "68.",
+    "question": "İnvestisiyalı daşınmaz əmlakın uçotu hansı standartla tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 40",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 38",
+      "MHBS (IAS) 41",
+      "MHBS (IFRS) 6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "69.",
+    "question": "Əgər TTA obyekti tədiyyənin möhlətlə ödənilməsi şərtilə əldə olunursa, obyekt ilkin olaraq hansı dəyərlə tanınmalıdır?",
+    "options": [
+      "Gələcəkdə ödəniləcək pul vəsaitlərinin cari (diskontlaşdırılmış) dəyəri ilə",
+      "Ümumi ödəniləcək məbləğlə",
+      "Ədalətli dəyərlə",
+      "Ləğv dəyəri ilə",
+      "Balans dəyəri ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "70.",
+    "question": "Daxildə yaradılan layihə çərçivəsində tədqiqatlar mərhələsində sərf edilmiş məsrəflər uçotda necə əks olunmalıdır?",
+    "options": [
+      "Baş verdiyi dövrün xərclərinə aid edilməlidir",
+      "Qeyri-maddi aktiv kimi kapitallaşdırılmalıdır",
+      "Birbaşa kapitala silinməlidir",
+      "Gələcək dövrlərin xərcləri kimi təxirə salınmalıdır",
+      "Yenidənqiymətləndirilmə ehtiyatına əlavə olunmalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "71.",
+    "question": "TTA-nın yenidənqiymətləndirilməsi nəticəsində dəyəri artdıqda ilk dəfə yaranan nəticə harada əks etdirilməlidir?",
+    "options": [
+      "Kapitalda (məcmu gəlir üzrə hesabat bölməsində)",
+      "Mənfəət və ya zərər üzrə hesabatda",
+      "Bölüşdürülməmiş mənfəətdə",
+      "Xərclər hesabında",
+      "Cari dövrün gəlirlərində"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "72.",
+    "question": "Bioloji aktivlər ilkin olaraq və hər hesabat dövrünün sonuna hansı qiymətləndirmə ilə əks olunmalıdır?",
+    "options": [
+      "Ehtimal olunan satış məsrəfləri çıxılmaqla ədalətli dəyərlə",
+      "Tarixi maya dəyəri ilə",
+      "Yığılmış amortizasiya çıxılmaqla maya dəyəri ilə",
+      "Diskontlaşdırılmış dəyərlə",
+      "Ləğv dəyəri ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "73.",
+    "question": "Ödənilmə dəyəri aşağıdakı hansı iki kəmiyyətin müqayisəsi əsasında ən yüksək olanı kimi müəyyən edilir?",
+    "options": [
+      "Satışa çəkilən xərclər çıxılmaqla aktivin ədalətli dəyəri və onun istifadəsinin qiymətliliyi",
+      "Maya dəyəri və ləğv dəyəri",
+      "Ədalətli dəyər və balans dəyəri",
+      "İlkin dəyər və diskontlaşdırılmış dəyər",
+      "Bazar qiyməti və nominal dəyər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "74.",
+    "question": "TTA obyektinin tanınmasının dayandırılmasından yaranan mənfəət və ya zərər harada tanınmalıdır?",
+    "options": [
+      "Həmin obyektin tanınmasının dayandırıldığı anında mənfəət və ya zərərin tərkibində",
+      "Birbaşa kapitalda yenidənqiymətləndirilmə ehtiyatında",
+      "Satışdan gəlir kimi ümumi gəlirlərdə",
+      "Ehtiyat fondlarında",
+      "Gələcək dövrlərin gəlirlərində"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "75.",
+    "question": "Faydalı istifadə müddəti qeyri-müəyyən olan qeyri-maddi aktivlər üçün aşağıdakı ifadələrdən hansı doğrudur?",
+    "options": [
+      "Amortizasiya olunmamalı, lakin hər il və qiymətdən düşmə əlaməti olduqda MHBS 36-ya əsasən qiymətdəndüşməyə testləşdirilməlidir",
+      "Hər il sistematik olaraq amortizasiya olunmalıdır",
+      "Yalnız maya dəyəri modeli ilə uçota alınmalıdır",
+      "Ləğv dəyəri mütləq şəkildə hesablanmalıdır",
+      "Birbaşa xərclərə silinməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "76.",
+    "question": "Faydalı qazıntıların kəşfiyyatı və qiymətləndirilməsi üzrə fəaliyyət hansı standartla tənzimlənir?",
+    "options": [
+      "MHBS (IFRS) 6",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 38",
+      "MHBS (IFRS) 15",
+      "MHBS (IAS) 40"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "77.",
+    "question": "TTA obyektinin yenidənqiymətləndirilməsi zamanı aktivin ədalətli dəyəri aşağı düşmüşdürsə və əvvəldən həmin aktiv üzrə mövcud yenidənqiymətləndirilmə ehtiyatı (kapitalda) yoxdursa, bu azalma uçotda necə əks etdirilməlidir?",
+    "options": [
+      "Birbaşa mənfəət və ya zərər üzrə hesabat bölməsində xərc (zərər) kimi tanınmalıdır",
+      "Birbaşa kapitalın azaldılmasına aid edilməlidir",
+      "Gələcək dövrlərin xərclərinə təxirə salınmalıdır",
+      "Ləğv dəyərindən çıxılmalıdır",
+      "Ehtiyatlar hesabına silinməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "78.",
+    "question": "Yenidənqiymətləndirilmiş QMA-nın aktiv bazarın olmaması səbəbindən artıq ədalətli dəyərini müəyyən etmək mümkün olmadıqda, aktivin sonrakı balans dəyəri necə müəyyən edilir?",
+    "options": [
+      "İstənilən sonrakı yığılmış amortizasiya və qiymətdəndüşmə zərərləri çıxılmaqla, aktiv bazara istinadən aparılmış sonuncu yenidənqiymətləndirilmə tarixinə olan kəmiyyət götürülür",
+      "Sıfıra bərabər götürülür",
+      "İlkin əldəetmə dəyərinə qaytarılır",
+      "Cari bazar qiymətlərinin ekspert qiymətləndirməsi ilə əvəzlənir",
+      "Ehtimal edilən satış dəyəri ilə yenidən hesablanır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "79.",
+    "question": "Aşağıdakı hallardan hansında TTA-nın amortizasiya hesablanması dayandırılmır?",
+    "options": [
+      "Aktiv müvəqqəti olaraq istismar olunmadıqda və ya təsərrüfat fəaliyyətindən kənarlaşdırılmadıqda (fəaliyyətsiz qaldıqda)",
+      "Aktiv satış üçün nəzərdə tutulan kimi təsnifləşdirildikdə (MHBS 5-ə uyğun)",
+      "Aktivin tanınmasının dayandırıldığı tarixdə",
+      "Aktiv tam amortizasiya olunduqda və ya ləğv dəyəri balans dəyərinə bərabər olduqda",
+      "Aktivin ləğv dəyəri onun balans dəyərini aşdıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "80.",
+    "question": "Ədalətli dəyər modeli ilə uçota alınan İnvestisiyalı daşınmaz əmlak (İDƏ) sahibolan tərəfindən tutulan daşınmaz əmlak kateqoriyasına keçirildikdə, MHBS 16-ya uyğun sonrakı uçot üçün obyektin ilkin maya dəyəri kimi nə götürülür?",
+    "options": [
+      "Kateqoriyanın dəyişdirildiyi tarixə olan ədalətli dəyəri",
+      "Obyektin ilkin əldə olunma tarixinə olan tarixi dəyəri",
+      "Yığılmış amortizasiya çıxılmaqla qalıq dəyəri",
+      "Ödənilmə dəyəri",
+      "İlkin dəyər ilə ədalətli dəyərin orta arifmetik qiyməti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "81.",
+    "question": "Ehtiyatlar aşağıdakı kəmiyyətlərdən hansı ilə qiymətləndirilir?",
+    "options": [
+      "İlkin (maya) dəyəri və ya satışın xalis mümkün qiymətindən (SXMQ) ən aşağı olanı ilə",
+      "Yalnız ədalətli dəyərlə",
+      "İlkin (maya) dəyəri ilə",
+      "İlkin (maya) dəyəri və ya satışın xalis mümkün qiymətindən (SXMQ) ən yüksək olanı ilə",
+      "Satış xərcləri çıxılmaqla ədalətli dəyərlə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "82.",
+    "question": "Hansı standart kənd təsərrüfatı məhsullarının yığım anına qədər olan uçot qaydalarını müəyyən edir?",
+    "options": [
+      "MHBS (IAS) 41",
+      "MHBS (IAS) 2",
+      "MHBS (IFRS) 5",
+      "MHBS (IAS) 36",
+      "MHBS (IFRS) 13"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "83.",
+    "question": "Əgər mallar FOB (franko-bort) şərtlərilə göndərilirsə, ehtiyatlar üzərində mülkiyyət hüququ ilə əlaqədar risklər və faydalar alıcıya nə zaman keçir?",
+    "options": [
+      "Mallar satıcının limanında gəminin bortuna yükləndiyi zaman",
+      "Mallar alıcının anbarına daxil olduqda",
+      "Müqavilə imzalandığı anda",
+      "Mallar üçün ödəniş tam ödənildiyi anda",
+      "Gəmi təyinat limanına çatdıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "84.",
+    "question": "Aşağıdakılardan hansı ehtiyatların tərkibinə aid edilmir?",
+    "options": [
+      "Qısamüddətə mənfəət götürmək məqsədilə əldə olunan ticarət üçün nəzərdə tutulan investisiyalar",
+      "Hazır məhsullar",
+      "Bitməmiş istehsal",
+      "Satış məqsədi ilə yaradılmış qeyri-maddi aktivlər (məsələn, kompüter proqram təminatı)",
+      "Xammal və materiallar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "85.",
+    "question": "Satışın xalis mümkün qiyməti (SXMQ) aşağıdakı kimi hesablanır:",
+    "options": [
+      "Adi fəaliyyətin gedişində hesabi satış qiymətindən istehsalın başa çatdırılmasına və satış üçün çəkilməsi zəruri olan hesabi məsrəflər çıxılmaqla",
+      "Alqı qiyməti üstəgəl daşınma xərcləri",
+      "Ədalətli dəyər üstəgəl təchizatçı güzəştləri",
+      "İlkin dəyər üzrə yığılmış amortizasiya çıxılmaqla",
+      "Bazar qiyməti üzrə diskontlaşdırılmış məbləğ"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "86.",
+    "question": "Çoxlu və tez satılan ehtiyatların maya dəyərinin müəyyən edilməsi üçün hansı metod tətbiq olunur?",
+    "options": [
+      "Pərakəndə satış qiymətləri metodu",
+      "FİFO metodu",
+      "Dəqiq identifikasiya metodu",
+      "Diskontlaşdırma metodu",
+      "Xüsusi layihə metodu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "87.",
+    "question": "İstifadəsi dayandırılmalı olan uzunmüddətli aktiv (və ya təsərrüfatdan çıxan qrup) satış üçün nəzərdə tutulan kimi təsnifləşdirilə bilərmi?",
+    "options": [
+      "Xeyr, çünki onların balans dəyəri əsasən istifadə hesabına ödənilmiş olacaqdır",
+      "Bəli, hər zaman",
+      "Yalnız rəhbərliyin qərarı olduqda",
+      "Bəli, əgər bir il ərzində satılarsa",
+      "Yalnız audit yoxlamasından keçdikdən sonra"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "88.",
+    "question": "Satış üçün nəzərdə tutulan uzunmüddətli aktivlər maliyyə vəziyyəti haqqında hesabatda necə təqdim edilməlidir?",
+    "options": [
+      "Digər aktivlərdən ayrı, ayrıca maddə üzrə",
+      "Cari öhdəliklərin tərkibində",
+      "Əsas vəsaitlərlə birlikdə",
+      "Qeyri-maddi aktivlərin tərkibində",
+      "Məcmu gəlir hesabatının tərkibində xərc kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "89.",
+    "question": "Ehtiyatların maya dəyərinə məcburi qaydada daxil edilən məsrəflərə nə daxildir?",
+    "options": [
+      "Əldə olunmaya çəkilən məsrəflər, daşınma məsrəfləri, emala çəkilən məsrəflər və cari vəziyyətə gətirilmə ilə əlaqədar digər məsrəflər",
+      "Normativdən artıq xammal itkiləri, inzibati qaimə xərcləri və satış xərcləri",
+      "Saxlanılma xərcləri, marketinq xərcləri və faiz xərcləri",
+      "Reklam məsrəfləri və pulsuz verilən nümunələrin istehsal xərcləri",
+      "İnzibati heyətin əmək haqqı və ümumi təsərrüfat xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "90.",
+    "question": "Əgər xammalın qiymətinin aşağı düşməsi hazır məhsulun maya dəyərinin SXMQ-ni aşdığını göstərirsə, xammalın uçotu necə aparılır?",
+    "options": [
+      "Xammal SXMQ-yə qədər silinir",
+      "Xammal heç vaxt silinə bilməz, yalnız hazır məhsul silinir",
+      "Xammal ilkin dəyəri ilə saxlanılır",
+      "Xammal ədalətli dəyərin 50%-ə qədər azaldılır",
+      "Xammalın dəyəri dərhal gəlir kimi tanınır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "91.",
+    "question": "Ehtiyatların maya dəyərinin hesablanmasında istifadə olunan FİFO metodu nəyi nəzərdə tutur?",
+    "options": [
+      "Birinci əldə olunmuş yaxud istehsal olunmuş ehtiyatların birinci istifadə olunacağını və ya satılacağını",
+      "Sonuncu əldə olunmuş ehtiyatların birinci satılmasını",
+      "Ehtiyatların orta çəki dəyəri ilə hesablanmasını",
+      "Hər əlavə dəst alındıqdan sonra sürüşkən orta qiymətin hesablanmasını",
+      "Ehtiyatların dəqiq fərdi identifikasiyasını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "92.",
+    "question": "Ehtiyatların balans dəyərindəki dəyişikliklərlə bağlı aşağıdakı ifadələrdən hansı doğrudur?",
+    "options": [
+      "Ehtiyatların SXMQ-yə qədər istənilən silinən məbləği və bütün itkiləri həmin silinmələrin və itgilərin baş verdiyi dövrdə xərclərə silinməlidir",
+      "Əvvəlki dövrlərdə silinmiş məbləğlərin sonrakı dövrlərdə bərpa edilməsinə icazə verilmir",
+      "Ehtiyatların itgiləri növbəti maliyyə ilinin mənfəətində əks olunmalıdır",
+      "SXMQ-yə qədər silinmiş məbləğlər kapitalda birbaşa tənzimlənir",
+      "Ehtiyatların bərpası yalnız kənar auditorun rəyi ilə həyata keçirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "93.",
+    "question": "Təşkilat uzunmüddətli aktivi (və ya təsərrüfatdan çıxan qrupu) satış üçün nəzərdə tutulan kimi nə zaman təsnifləşdirə bilər?",
+    "options": [
+      "Aktiv cari vəziyyətdə dərhal satış üçün mövcud olduqda və onun satışı çox yüksək ehtimalla (bir il ərzində) baş tutmalı olduqda",
+      "Aktivin balans dəyəri istifadə hesabına ödənildikdə",
+      "Aktivin istifadə müddəti başa çatdıqda",
+      "Aktivin ədalətli dəyəri ilkin dəyərdən aşağı düşdükdə",
+      "Təşkilat fəaliyyətini tamamilə dayandırdıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "94.",
+    "question": "Dayandırılmış fəaliyyət anlayışına aşağıdakılardan hansı daxildir?",
+    "options": [
+      "Müəssisənin ya təsərrüfatdan çıxmış, ya da satış üçün nəzərdə tutulan kimi təsnifləşdirilmiş əhəmiyyətli fəaliyyət növü və ya coğrafi rayonu olan komponenti",
+      "Müəssisənin cari ildə yeni açılmış filialı",
+      "Müəssisənin istehsal həcmini 10% azaldan departamenti",
+      "Mövsümi amillərə görə fəaliyyətini 2 ay donduran sex",
+      "Valyuta dəyişiklikləri səbəbindən zərər edən şöbə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "95.",
+    "question": "Satış üçün nəzərdə tutulan kimi təsnifləşdirilən uzunmüddətli aktiv (və ya təsərrüfatdan çıxan qrup) ilkin olaraq hansı dəyərlə qiymətləndirilməlidir?",
+    "options": [
+      "Balans dəyəri ilə satışa çəkilən xərclər çıxılmaqla ədalətli dəyərdən kiçik olan dəyərlə",
+      "Yalnız ilkin maya dəyəri ilə",
+      "Yalnız ədalətli dəyərlə",
+      "Balans dəyəri ilə ədalətli dəyərin cəminin yarısı ilə",
+      "Diskontlaşdırılmış gələcək pul axınları ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "96.",
+    "question": "Müəssisə ehtiyatları maliyyələşdirmə elementinə malik möhlət əsasında əldə edərsə, satınalmanın maya dəyəri necə əks etdirilməlidir?",
+    "options": [
+      "Ədalətli (diskontlaşdırılmış) məbləğdə, qalan fərq isə maliyyələşdirmə müddətində faizlər üzrə xərclər kimi uçota alınır",
+      "Müqavilə üzrə ümumi məbləğlə tam şəkildə",
+      "Yalnız ödənilmiş ilkin ödəniş məbləği ilə",
+      "Bazar qiymətlərinə uyğun olaraq ən yüksək dəyərlə",
+      "Əlavə dəyər vergisi (ƏDV) nəzərə alınmaqla"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "97.",
+    "question": "Ehtiyatların sonrakı qiymətləndirilməsində bərpa prosesi zamanı ilkin silinmiş məbləğ hansı prinsipə əsasən bərpa edilir?",
+    "options": [
+      "Ehtiyatın yeni balans dəyəri iki kəmiyyətdən — maya dəyərindən və yenidən hesablanmış SXMQ-dən ən aşağı olan kəmiyyətə uyğun gələn məbləğdə bərpa edilir",
+      "İlkin silinmiş məbləğ tamamilə və məhdudiyyətsiz bərpa olunur",
+      "Bərpa yalnız cari ilin mənfəət vergisi hesablandıqdan sonra həyata keçirilir",
+      "Yeni balans dəyəri ədalətli dəyərin üst həddini keçməmək şərtilə ikiqat artırılır",
+      "Bərpa əməliyyatları birbaşa səhmdar kapitalında əks olunur, mənfəət və ya zərərə təsir etmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "98.",
+    "question": "Satış üçün nəzərdə tutulan uzunmüddətli aktivin satışı bir ildən artıq müddətdən sonra gözlənildikdə, satış xərcləri necə əks etdirilməlidir?",
+    "options": [
+      "Satış xərcləri diskontlaşdırılmış məbləğdə əks etdirilməli, diskontlaşdırılmış məbləğlərin istənilən artımı maliyyələşdirmə xərcləri qismində mənfəət və ya zərərdə əks etdirilməlidir",
+      "Cari dövrün inzibati xərcləri kimi birdəfəlik silinməlidir",
+      "Gözlənilən inflyasiya səviyyəsinə uyğun olaraq indeksləşdirilməlidir",
+      "Balans dəyərindən çıxılaraq birbaşa ehtiyatlara transfer edilməlidir",
+      "Aktivin ləğv dəyəri ilə əvəzləşdirilməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "99.",
+    "question": "Təşkilat satış planına yenidən baxaraq satış üçün nəzərdə tutulan aktivi yenidən uzunmüddətli aktivlərə təsnifləşdirdikdə, həmin aktiv hansı dəyərlə əks etdirilməlidir?",
+    "options": [
+      "Aktivin satış üçün təsnifləşdirilməsi anına yığılmış amortizasiya və qiymətdəndüşmə çıxılmaqla balans dəyəri ilə təşkilatın satış planından əl çəkmiş olduğu tarixə ödənilmə dəyərindən kiçik olan dəyərlə",
+      "Cari bazar qiyməti ilə",
+      "Yalnız ilkin alış dəyəri ilə",
+      "Ədalətli dəyər üstəgəl cari ilin amortizasiyası",
+      "Satış xərcləri çıxılmamış ədalətli dəyərlə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "100.",
+    "question": "Satış üçün nəzərdə tutulan uzunmüddətli aktivin (və ya təsərrüfatdan çıxan qrupun) sonrakı qiymətləndirilməsi zamanı satış xərcləri çıxılmaqla ədalətli dəyəri artarsa, bu artım hansı həddə qədər tanına bilər?",
+    "options": [
+      "Yalnız həmin aktiv üzrə əvvəllər həm MHBS (IAS) 36-ya, həm də MHBS (IFRS) 5-ə uyğun olaraq tanınmış qiymətdəndüşmədən olan zərərin ümumi məbləği həddində",
+      "Yeni müəyyən edilmiş ədalətli dəyərin tam məbləği qədər",
+      "Aktivin ilkin satınalma dəyərini aşmamaq şərtilə istənilən məbləğdə",
+      "Cari hesabat dövründə hesablanmış amortizasiya məbləği həddində",
+      "Yalnız kapitalda sair məcmu gəlir kimi bütün artım məbləğində"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "101.",
+    "question": "Maliyyə hesabatında maliyyə alətləri haqqında informasiyanın açıqlanması tələblərini müəyyən edən beynəlxalq standart hansıdır?",
+    "options": [
+      "MHBS (IFRS) 7",
+      "MHBS (IAS) 32",
+      "MHBS (IFRS) 9",
+      "MHBS (IFRS) 13",
+      "MHBS (IFRS) 15"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "102.",
+    "question": "Aşağıdakılardan hansı bazis maliyyə aktivlərinə aiddir?",
+    "options": [
+      "Bankda olan depozitlər",
+      "Buraxılmış istiqrazlar",
+      "Kreditor borcları",
+      "Xüsusi sadə səhmlər",
+      "Verilmiş veksellər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "103.",
+    "question": "Təşkilatın bütün öhdəliklərini çıxdıqdan sonra onun aktivlərindəki qalıq payını təsdiq edən müqavilə necə adlanır?",
+    "options": [
+      "Pay aləti",
+      "Maliyyə öhdəliyi",
+      "Törəmə maliyyə aləti",
+      "Kreditor borcu",
+      "Maliyyə qarantiyası"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "104.",
+    "question": "Qiymətləndirilmə tarixinə bazar iştirakçıları arasındakı adi sövdələşmənin gedişində aktivin satışından əldə oluna və ya öhdəliyin ödənilməsi zamanı ödənilə biləcək məbləğ necə adlanır?",
+    "options": [
+      "Ədalətli dəyər",
+      "Amortizasiya olunan dəyər",
+      "Nominal dəyər",
+      "Balans dəyəri",
+      "İlkin dəyər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "105.",
+    "question": "Bir aktivdən gələcək pul axınının digər aktivdən gələcək pul axınına mübadilə edilməsi barədə saziş olan törəmə alət hansıdır?",
+    "options": [
+      "Svop",
+      "Opsion",
+      "Forvard",
+      "Fyuçers",
+      "Veksel"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "106.",
+    "question": "MHBS (IFRS) 9 standartı hansı tarixdən başlayan illik hesabatlara rəğmən qüvvəyə minmişdir?",
+    "options": [
+      "1 yanvar 2018-ci il",
+      "1 yanvar 2014-cü il",
+      "1 yanvar 2015-ci il",
+      "1 yanvar 2020-ci il",
+      "1 yanvar 2016-cı il"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "107.",
+    "question": "Müəyyən olunmuş qiymətlə razılaşdırılmış müddətdə tərəflərdən birinə nəyi isə əldə etmək və ya digər tərəfə satmaq hüququ verən törəmə maliyyə aləti hansıdır?",
+    "options": [
+      "Opsion",
+      "Veksel",
+      "İstiqraz",
+      "Depozit",
+      "Forvard"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "108.",
+    "question": "MHBS (IAS) 32 standartının əsas məqsədi nədən ibarətdir?",
+    "options": [
+      "Maliyyə alətlərinin öhdəlik və ya xüsusi kapital kimi təsnifləşdirilməsi və qarşılıqlı əvəzlənməsi prinsiplərini müəyyən etmək",
+      "Aktivlərin ədalətli dəyərinin qiymətləndirilməsi qaydalarını müəyyən etmək",
+      "Gözlənilən kredit zərərlərinin hesablanması mexanizmini yaratmaq",
+      "Gələcək pul axınlarının qeyri-müəyyənliyini qiymətləndirmək",
+      "Mənfəət və zərər hesabatının tərtib olunma formasını müəyyənləşdirmək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "109.",
+    "question": "MHBS (IFRS) 9-a əsasən maliyyə aktivlərinin sonrakı təsnifatı hansı iki amildən asılıdır?",
+    "options": [
+      "Təşkilatın biznes-modelindən və maliyyə aktivinin pul axınları müqaviləsindəki xarakteristikasından",
+      "Aktivin likvidlik dərəcəsindən və valyuta növündən",
+      "Sövdələşmə məsrəflərinin həcmindən və emitentin kredit reytinqindən",
+      "Bazis göstəricilərinin dəyişməsindən və müqavilənin müddətindən",
+      "Aktivin nominal dəyərindən və bazar faiz dərəcəsindən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "110.",
+    "question": "Təşkilat maliyyə aktivini və ya maliyyə öhdəliyini özünün maliyyə vəziyyəti haqqında hesabatında nə zaman tanıyır?",
+    "options": [
+      "Yalnız və yalnız təşkilat müvafiq alətə uyğun şərtləri müəyyən edən müqavilənin tərəflərindən biri olduqda",
+      "Müqavilə üzrə ilkin danışıqlar başa çatdıqda",
+      "Aktivin bazar qiyməti müəyyən edildikdə",
+      "Hesabat dövrünün sonunda inventarizasiya aparıldıqda",
+      "Müqavilə notarial qaydada təsdiq edildikdən 1 il sonra"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "111.",
+    "question": "Aşağıdakılardan hansı törəmə maliyyə alətini xarakterizə edən üç əsas tələbdən biri DEYİL?",
+    "options": [
+      "Hesablaşmanın müqavilə bağlandığı gün dərhal pul vəsaitləri ilə həyata keçirilməsi",
+      "Dəyərinin faiz dərəcəsi, valyuta məzənnəsi və s. kimi \"bazis\" dəyişənlərin dəyişməsi nəticəsində dəyişməsi",
+      "Əldə edilməsinin ilkin investisiya tələb etməməsi və ya digər alətlərlə müqayisədə az investisiya tələb etməsi",
+      "Həmin alət üzrə hesablaşmanın gələcəkdə həyata keçirilməsi",
+      "Dəyərinin əmtəə qiymətləri və ya kredit reytinqi indekslərinə reaksiya verməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "112.",
+    "question": "Təşkilat özünün xüsusi səhmlərini geri satın alırsa, bu əməliyyat maliyyə hesabatında necə əks etdirilir?",
+    "options": [
+      "Xüsusi kapitaldan çıxılır",
+      "Maliyyə aktivi kimi tanınır",
+      "Mənfəət və ya zərər hesabatında xərc kimi tanınır",
+      "Kreditor borcu kimi uçota alınır",
+      "Sair məcmu gəlir maddəsində əks etdirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "113.",
+    "question": "Mənfəət yaxud zərər vasitəsilə ədalətli dəyərlə qiymətləndirilməyən maliyyə öhdəliyi ilkin tanınma zamanı necə qiymətləndirilir?",
+    "options": [
+      "Ədalətli dəyər çıxılsın sövdələşmə məsrəfləri ilə",
+      "Ədalətli dəyər üstəgəl sövdələşmə məsrəfləri ilə",
+      "Yalnız nominal dəyərlə",
+      "Sövdələşmə qiyməti üstəgəl gələcək faizlər ilə",
+      "Diskontlaşdırılmamış pul axınları məbləği ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "114.",
+    "question": "Sonradan amortizasiya olunan dəyərlə qiymətləndirilən maliyyə aktivləri üzrə faiz gəlirləri hansı metodla hesablanır?",
+    "options": [
+      "Effektiv faiz stavkası metodu ilə",
+      "Xətti amortizasiya metodu ilə",
+      "Bazar dəyəri metodu ilə",
+      "Diskontlaşdırılmamış pul axınları metodu ilə",
+      "Azalan qalıq metodu ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "115.",
+    "question": "A şirkəti ilə B şirkəti arasında B-nin A-ya mal göndərməsi barədə müqavilə imzalanır. Müqavilənin imzalandığı anda tərəflərin uçotunda hansı yazılış aparılır?",
+    "options": [
+      "Tərəflərdən heç biri öz öhdəliyini yerinə yetirmədiyi üçün nə aktiv, nə də öhdəlik tanınır",
+      "A şirkəti aktivi, B şirkəti isə öhdəliyi tanıyır",
+      "A şirkəti kreditor borcunu, B şirkəti isə debitor borcunu tanıyır",
+      "Hər iki tərəf şərti aktiv və öhdəlik tanıyır",
+      "A şirkəti gələcək dövrlərin xərclərini, B şirkəti isə gələcək dövrlərin gəlirlərini tanıyır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "116.",
+    "question": "MHBS (IFRS) 9-a görə aşağıdakı maliyyə öhdəliklərindən hansı amortizasiya olunan dəyərlə qiymətləndirilən kimi TƏSNİFLƏŞDİRİLMİR (istisna təşkil edir)?",
+    "options": [
+      "Biznesin birləşməsi zamanı əldə edən tərəfindən şərti ödənilmə",
+      "Adi ticarət kreditor borcları",
+      "Bazar faiz stavkası ilə alınmış bank kreditləri",
+      "Buraxılmış adi istiqrazlar",
+      "Təchizatçılara verilmiş adi veksellər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "117.",
+    "question": "Əhəmiyyətli maliyyələşdirmə komponentinə malik olmayan ticarət debitor borcu ilkin tanınma zamanı hansı dəyərlə qiymətləndirilir?",
+    "options": [
+      "MHBS (IFRS) 15-də müəyyən olunduğu tərzdə sövdələşmə qiyməti ilə",
+      "Ədalətli dəyər üstəgəl sövdələşmə məsrəfləri ilə",
+      "Effektiv faiz dərəcəsi ilə diskontlaşdırılmış dəyərlə",
+      "Gözlənilən kredit zərərləri çıxılmaqla balans dəyəri ilə",
+      "Bazar dəyəri çıxılsın komissiya haqları ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "118.",
+    "question": "Maliyyə aktivinin tanınmasının tam dayandırılması zamanı mənfəət və ya zərərin tərkibində tanınan məbləğ necə müəyyən edilir?",
+    "options": [
+      "Aktivin balans dəyəri ilə alınmış ödəniş (yeni öhdəlik çıxılmaqla yeni aktivin dəyəri də nəzərə alınmaqla) arasındakı fərq kimi",
+      "Aktivin ilkin dəyəri ilə bazar dəyəri arasındakı fərq kimi",
+      "Alınmış ödənişlə aktivin nominal dəyəri arasındakı fərq kimi",
+      "Sövdələşmə məsrəfləri ilə hesablanmış faiz gəlirləri arasındakı fərq kimi",
+      "Aktivin ədalətli dəyəri ilə rezerv məbləği arasındakı fərq kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "119.",
+    "question": "Maliyyə aktivi və maliyyə öhdəliyinin qarşılıqlı əvəzlənməsi (netting) hansı iki şərt eyni vaxtda ödənildikdə mümkündür?",
+    "options": [
+      "Təşkilat əvəzlənməni həyata keçirmək üçün təsdiqlənmiş ixtiyari hüquqa malik olduqda və hesablaşmanı qalıq məbləği əsasında aparmaq (və ya aktivi satıb öhdəliyi eyni vaxtda icra etmək) niyyətində olduqda",
+      "Hər iki alət eyni valyutada ifadə olunduqda və eyni bankda saxlanıldıqda",
+      "Debitor və kreditor borclarının ödəmə müddəti 1 ildən az olduqda və məbləğlər bərabərləşdikdə",
+      "Tərəflər arasında şifahi razılıq əldə edildikdə və aktivin ədalətli dəyəri balans dəyərindən yüksək olduqda",
+      "Hər iki müqavilə eyni hesabat ili ərzində bağlandıqda və audit rəyində təsdiqləndikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "120.",
+    "question": "Mürəkkəb maliyyə alətləri (məsələn, səhmlərə konvertasiya oluna bilən istiqrazlar) üzrə xüsusi pay alətlərinin emissiyasından, satın alınmasından və ya ödənilməsindən yaranan mənfəət yaxud zərər harada tanınır?",
+    "options": [
+      "Mənfəət yaxud zərərlərdə deyil, xüsusi kapitalda",
+      "Mənfəət və ya zərər haqqında hesabatda əməliyyat gəliri/xərci kimi",
+      "Sair məcmu gəlir maddəsində",
+      "Gələcək dövrlərin xərcləri və ya gəlirləri hesabında",
+      "Maliyyə xərcləri və ya maliyyə gəlirləri maddəsində"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "121.",
+    "question": "MHBS (IAS) 36 standartının əsas məqsədi nədir?",
+    "options": [
+      "Aktivlərin balans dəyərinin onların ödənilmə dəyərini aşmamasını təmin etmək",
+      "Ehtiyatların maya dəyərini hesablamaq",
+      "İşçilərin mükafatlandırılmasını tənzimləmək",
+      "Maliyyə alətlərinin təsnifatını aparmaq",
+      "Vergi öhdəliklərini müəyyənləşdirmək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "122.",
+    "question": "Aşağıdakı aktivlərdən hansı MHBS (IAS) 36-nın əhatə dairəsinə daxildir?",
+    "options": [
+      "MHBS (IAS) 16 üzrə istehsalda istifadə olunan avadanlıq",
+      "MHBS (IAS) 2 üzrə ehtiyatlar",
+      "MHBS (IFRS) 15 üzrə müqavilə aktivləri",
+      "MHBS (IFRS) 9 üzrə maliyyə aktivləri",
+      "MHBS (IFRS) 5 üzrə satış üçün saxlanılan uzunmüddətli aktivlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "123.",
+    "question": "Aktivin balans dəyəri dedikdə nə başa düşülür?",
+    "options": [
+      "Hesablanmış amortizasiya və qiymətdəndüşmə zərərləri çıxıldıqdan sonra aktivin uçota alındığı dəyər",
+      "Aktivin ilkin alış qiyməti və quraşdırma xərclərinin cəmi",
+      "Aktivin bazar satış qiyməti",
+      "Aktivin sığorta dəyəri",
+      "Aktivin gələcək pul daxilolmalarının cəmi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "124.",
+    "question": "Aşağıdakılardan hansı qiymətdəndüşmənin kənar əlamətlərinə aiddir?",
+    "options": [
+      "Bazar faiz dərəcələrinin yüksəlməsi və diskontlaşdırma stavkasına mənfi təsiri",
+      "Aktivin fiziki zədələnməsi",
+      "Aktivin boş dayanması",
+      "Aktivin iqtisadi effektivliyinin daxili hesabatda zəif görünməsi",
+      "Aktivin vaxtından əvvəl ləğv edilməsi planı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "125.",
+    "question": "İstifadənin qiymətliliyi nədir?",
+    "options": [
+      "Aktivdən və ya törədici vahiddən əldə edilməsi ehtimal olunan gələcək pul daxilolmalarının diskontlaşdırılmış dəyəri",
+      "Aktivin bazar iştirakçıları arasında satıldığı qiymət",
+      "Aktivin qalıq dəyəri çıxılmaqla amortizasiya olunan məbləği",
+      "Aktivin satışa hazırlanması üçün çəkilən birbaşa xərclər",
+      "Aktivin əldə edildiyi tarixdəki ədalətli dəyəri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "126.",
+    "question": "Aşağıdakı variantlardan hansı qudvilin qiymətdəndüşmə zərərinin bərpası qaydasını düzgün ifadə edir?",
+    "options": [
+      "Qudvil üzrə tanınmış qiymətdəndüşmə zərəri sonrakı dövrlərdə bərpa edilmir",
+      "Qudvil zərəri növbəti ildə mənfəət kimi bərpa edilir",
+      "Qudvil zərəri yenidənqiymətləndirmə ehtiyatı hesabına bərpa olunur",
+      "Qudvil zərəri yalnız törədici vahid satıldıqda bərpa edilir",
+      "Qudvil zərəri bazar kapitallaşması artdıqda bərpa olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "127.",
+    "question": "Müəssisə qiymətdəndüşmə zərərini mənfəət və ya zərərdə tanıyarkən hansı sətir məlumatını açıqlamalıdır?",
+    "options": [
+      "Dövr ərzində tanınmış zərər məbləğini və onun əks etdirildiyi məcmu gəlir haqqında hesabatın sətrini",
+      "Yalnız vergi bəyannaməsindəki gəlir sətrini",
+      "Yalnız növbəti ilin büdcə proqnozunu",
+      "Yalnız əmək haqqı fondunun cəmini",
+      "Yalnız kassa qalığının hərəkətini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "128.",
+    "question": "“Pul vəsaitləri törədən vahid” anlayışı MHBS (IAS) 36-ya əsasən necə müəyyən edilir?",
+    "options": [
+      "Digər aktivlərdən və ya qruplardan əhəmiyyətli dərəcədə asılı olmadan pul daxilolmaları yaradan ən az identifikasiya olunan aktivlər qrupu",
+      "Müəssisənin bütün aktivlərinin ümumi cəmi",
+      "Yalnız qeyri-maddi aktivlərdən ibarət portfel",
+      "Yalnız törəmə müəssisələrin səhm paketləri",
+      "Yalnız vergi güzəştinə düşən əsas vəsaitlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "129.",
+    "question": "Korporativ aktivlərin fərqləndirici xüsusiyyəti hansıdır?",
+    "options": [
+      "Ayrıca pul axınları yaratmamaları və balans dəyərlərinin bütövlükdə tək bir törədici vahidə aid edilə bilməməsi",
+      "Həmişə ayrıca bazar qiymətinə malik olmaları",
+      "Yalnız bir kiçik avadanlıqdan ibarət olmaları",
+      "Heç vaxt amortizasiya olunmamaları",
+      "Həmişə qudvil tərkibinə daxil edilmələri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "130.",
+    "question": "Gələcək pul axınlarının qiymətləndirilməsi zamanı aşağıdakılardan hansı nəzərə alınmalıdır?",
+    "options": [
+      "Aktivin davam edən istifadəsindən qaçılmaz olan pul xaricolmaları və xidmət müddətinin sonunda təsərrüfatdançıxmadan xalis axınlar",
+      "Müəssisənin hələ öhdəlik götürmədiyi gələcək restrukturizasiya xərcləri",
+      "Aktivin effektivliyinin sonradan yüksəldilməsindən gözlənilən əlavə axınlar",
+      "Maliyyə fəaliyyəti üzrə pul daxilolmaları",
+      "Mənfəət vergisi ödənişləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "131.",
+    "question": "Xarici valyutada olan gələcək pul axınlarının istifadənin qiymətliliyi hesablanarkən hansı qayda tətbiq edilir?",
+    "options": [
+      "Həmin valyutaya uyğun diskontlaşdırma stavkası tətbiq edilir və hesablama tarixinə olan cari məzənnə ilə çevrilir",
+      "Pul axınları yalnız yerli valyutaya çevrilib sonra proqnozlaşdırılır",
+      "Keçmiş ilin orta məzənnəsi və yerli faiz dərəcəsi tətbiq edilir",
+      "Həmin valyutaya uyğun diskontlaşdırma stavkası tətbiq edilir və hesablama tarixinə olan cari məzənnə ilə diskontlaşdırılır",
+      "Diskontlaşdırma aparılmadan birbaşa nominal məbləğ götürülür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "132.",
+    "question": "Diskontlaşdırma stavkasının xüsusiyyəti ilə bağlı hansı fikir doğrudur?",
+    "options": [
+      "Vergitutmaya qədərki stavkadır və pulun vaxt üzrə dəyəri ilə aktivə xas spesifik riskləri əks etdirir",
+      "Vergidən sonrakı stavkadır və yalnız daxili uçot dərəcəsidir",
+      "İnflyasiya nəzərə alınmadan həmişə sabit 5% qəbul edilir",
+      "Yalnız bank kreditinin nominal faiz dərəcəsinə bərabərdir",
+      "Yalnız qudvil olan müəssisələrdə tətbiq edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "133.",
+    "question": "Qudvildən fərqli ayrıca aktiv üzrə qiymətdəndüşmə zərərinin bərpası zamanı məbləğ mənfəət və ya zərərdə nə vaxt tanınır?",
+    "options": [
+      "Aktiv yenidənqiymətləndirmə dəyəri ilə uçota alınmadıqda dərhal mənfəət və ya zərərdə tanınır",
+      "Aktiv yenidənqiymətləndirmə modeli ilə uçota alındıqda",
+      "Yalnız aktiv tam amortizasiya olunduqdan sonra",
+      "Yalnız qalıq dəyər sıfıra bərabər olduqda",
+      "Heç bir halda mənfəət və ya zərərdə tanınmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "134.",
+    "question": "Aktivin istifadəsinin qiymətliliyini hesablayarkən gələcək pul axınlarının məbləğ və vaxt kənarlaşmaları nəzərə alınmaqla nə əldə edilməlidir?",
+    "options": [
+      "Gözlənilən gələcək pul daxilolmalarının diskontlaşdırılmış dəyəri, yəni bütün mümkün nəticələrin orta kəmiyyəti",
+      "Ən nikbin ssenarinin maksimum dəyəri",
+      "Ən bədbin ssenarinin minimum dəyəri",
+      "Yalnız ilk ilin nəticəsinin diskontlaşdırılmış məbləği",
+      "Diskontlaşdırılmamış cəmi gəlir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "135.",
+    "question": "Məhsulu üçün aktiv bazar mövcud olan aktivlər qrupu, məhsulun bir hissəsini və ya bütövlüyünü daxili tələbat üçün istifadə edirsə, MHBS (IAS) 36-ya görə necə identifikasiya olunur?",
+    "options": [
+      "Aktiv bazar mövcud olduğu üçün həmin aktiv və ya qrup törədici vahid kimi identifikasiya olunur",
+      "Daxili istifadə səbəbindən törədici vahid kimi tanınmır",
+      "Yalnız satışa gedən hissə ayrıca aktiv kimi uçota alınır",
+      "Korporativ aktiv kimi qruplaşdırılır",
+      "Dərhal satış üçün saxlanılan aktivə çevrilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "136.",
+    "question": "Biznesin birləşdirilməsi zamanı əldə edilmiş qudvilin ilkin bölüşdürülməsi cari illik dövrün sonuna qədər başa çatdırıla bilməzsə, nə vaxt tamamlanmalıdır?",
+    "options": [
+      "Əldəedilmə tarixindən sonra başlanan birinci illik dövrün sonuna qədər",
+      "Heç vaxt bölüşdürülmür və ümumi qrupda qalır",
+      "Yalnız növbəti 5 il ərzində bərabər hissələrlə",
+      "Əldəedilmə tarixindən sonra 30 gün ərzində",
+      "Yalnız müəssisə ləğv edildikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "137.",
+    "question": "Qudvil aid edilmiş törədici vahidlərin qrupunda ayrı-ayrı vahidlərin və qrupun qiymətdəndüşmə testi eyni vaxtda aparılırsa, yoxlama ardıcıllığı necə olmalıdır?",
+    "options": [
+      "Ayrıca vahidlərin qiymətdəndüşməsi qudvilə malik vahidlər qrupuna qədər aparılmalıdır",
+      "Əvvəlcə qrup yoxlanır, sonra heç bir ayrıca vahid yoxlanılmır",
+      "Yalnız ən böyük balans dəyərli vahid yoxlanır",
+      "Qudvil çıxarılaraq yalnız kənar əlamətlər yoxlanır",
+      "Yalnız törəmə müəssisənin xalis aktivləri müqayisə edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "138.",
+    "question": "Avadanlığın balans dəyəri 150 000 AZN, satışa xərclər çıxılmaqla ədalətli dəyəri 132 000 AZN, istifadənin qiymətliliyi isə 156 000 AZN-dir. Yenidənqiymətləndirmə modeli tətbiq edilmirsə, qiymətdəndüşmə zərəri nə qədərdir?",
+    "options": [
+      "0 AZN (qiymətdən düşməmişdir)",
+      "18 000 AZN",
+      "24 000 AZN",
+      "6 000 AZN",
+      "15 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "139.",
+    "question": "Törədici vahidin balans dəyəri 600 000 AZN (100 000 AZN qudvil və 500 000 AZN digər aktivlər), ödənilmə dəyəri isə 520 000 AZN-dir. Zərər bölüşdürüldükdən sonra qudvilin balans dəyəri nə qədər olar?",
+    "options": [
+      "20 000 AZN",
+      "100 000 AZN",
+      "80 000 AZN",
+      "0 AZN",
+      "50 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "140.",
+    "question": "Törədici vahidin balans dəyəri 400 000 AZN (60 000 AZN qudvil və 340 000 AZN digər aktivlər), ödənilmə dəyəri isə 310 000 AZN-dir. Zərər bölüşdürüldükdən sonra digər aktivlərin yekun ümumi balans dəyəri nə qədər olar?",
+    "options": [
+      "310 000 AZN",
+      "340 000 AZN",
+      "250 000 AZN",
+      "280 000 AZN",
+      "370 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "141.",
+    "question": "MHBS (IAS) 37-yə əsasən «rezerv» (qiymətləndirilmiş öhdəlik) anlayışı nəyi ifadə edir?",
+    "options": [
+      "İcra müddəti və ya kəmiyyəti qeyri-müəyyən olan öhdəlik",
+      "Yalnız gələcəkdə gözlənilən əməliyyat zərərlərini",
+      "Aktivlərin balans dəyərinin korrektəsini (amortizasiya və şübhəli borclar)",
+      "İcra müddəti və məbləği dəqiq məlum olan ticarət kreditor borcunu",
+      "Gələcək hadisələrdən asılı olan mümkün aktivləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "142.",
+    "question": "MHBS (IAS) 37 aşağıdakı hallardan hansına şamil edilmir?",
+    "options": [
+      "Ağır olmayan icra mərhələsindəki müqavilələrə",
+      "Restrukturizasiya üzrə rezervlərə",
+      "Ağırlaşdırıcı (ağır) müqavilələrə",
+      "Ətraf mühitə vurulmuş ziyanın aradan qaldırılması öhdəliklərinə",
+      "Məhsullara verilən zəmanət öhdəliklərinə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "143.",
+    "question": "Müəssisənin dərc edilmiş siyasəti və ya təşəkkül tapmış praktikası əsasında digər tərəflərdə əsaslı gözlənti yaratması ilə yaranan öhdəlik necə adlanır?",
+    "options": [
+      "Təşəkkül tapmış praktikadan irəli gələn öhdəlik",
+      "Şərti aktiv",
+      "İcra mərhələsində olan müqavilə",
+      "Hüquqi öhdəlik",
+      "Ağırlaşdırıcı müqavilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "144.",
+    "question": "Şərti aktivlər maliyyə hesabatında necə əks etdirilir?",
+    "options": [
+      "Maliyyə vəziyyəti haqqında hesabatda tanınmır",
+      "Uzunmüddətli aktivlər bölməsində tanınır",
+      "Kapital ehtiyatları tərkibində tanınır",
+      "Qısamüddətli debitor borcları kimi tanınır",
+      "Rezervlərin məbləğindən çıxılmaqla tanınır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "145.",
+    "question": "Gələcək əməliyyat zərərlərinə münasibətdə standartın tələbi nədir?",
+    "options": [
+      "Gələcək əməliyyat zərərlərinə görə rezerv tanınmamalıdır",
+      "İlin sonunda ən pis ssenari üzrə rezerv yaradılmalıdır",
+      "Yalnız növbəti 12 ayın zərərləri üçün rezerv tanınmalıdır",
+      "Zərərlərin 50%-i həcmində şərti öhdəlik tanınmalıdır",
+      "Diskontlaşdırılmış dəyərlə rezerv tanınmalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "146.",
+    "question": "Müəssisənin gələcək hərəkətlərindən asılı olmayaraq öhdəlik yaradan və müəssisənin başqa realist alternativi olmadığı keçmiş hadisə nə adlanır?",
+    "options": [
+      "Məcburedici hadisə",
+      "Şərti hadisə",
+      "Hesabat dövründən sonrakı hadisə",
+      "Əməliyyat hadisəsi",
+      "Korrektəedici hadisə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "147.",
+    "question": "Rezervlərin yaradılması və dəyişikliyinin mənfəət vergisi nəticələri hansı standartla tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 12",
+      "MHBS (IFRS) 9",
+      "MHBS (IAS) 19",
+      "MHBS (IFRS) 15",
+      "MHBS (IFRS) 16"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "148.",
+    "question": "Rezervin tanınması üçün zəruri olan üç əsas şərtdən hansı doğru verilmişdir?",
+    "options": [
+      "Keçmiş hadisədən yaranmış öhdəlik, resurs çıxışının ehtimal olunması və etibarlı qiymətləndirmə",
+      "Gələcək hadisə, mənfəət əldə etmə ehtimalı və dəqiq ödəniş tarixi",
+      "Hüquqi sənəd, pul vəsaitlərinin daxil olması və bazar dəyəri",
+      "Rəhbərliyin qərarı, gələcək zərər proqnozu və vergi güzəşti",
+      "Müqavilənin imzalanması, avans ödənişi və üçüncü tərəfin zəmanəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "149.",
+    "question": "Bir sıra oxşar öhdəliklər (məsələn, məhsul zəmanətləri) mövcud olduqda, iqtisadi fayda daşıyan resursların çıxış ehtimalı necə qiymətləndirilir?",
+    "options": [
+      "Oxşar öhdəliklərin bütün məcmusu üzrə qiymətləndirilir",
+      "Hər bir müqavilə üzrə ayrı-ayrılıqda 50%-dən çox olduqda tanınır",
+      "Yalnız ən böyük məbləğli müqavilə əsas götürülür",
+      "Əvvəlki ilin faktiki ödənişlərinin yarısı götürülür",
+      "Qiymətləndirmə aparılmır, hamısı şərti öhdəlik sayılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "150.",
+    "question": "Rezervin qiymətləndirilməsində «riyazi gözlənilmə» metodu nə vaxt tətbiq edilir?",
+    "options": [
+      "Qiymətləndirmə zamanı çoxlu sayda fərziyyə dövriyyədə olduqda",
+      "Yalnız bir tək mümkün nəticə olduqda",
+      "Ödəniş müddəti 1 ildən az olduqda",
+      "Öhdəliyin məbləği dəqiq məlum olduqda",
+      "Aktivlərin qiymətdəndüşməsi hesablandıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "151.",
+    "question": "Rezervin tənzimlənməsi üçün lazım olan məsrəflərin bir hissəsinin üçüncü tərəf tərəfindən ödənilməsi (kompensasiya) gözlənildikdə, bu ödənilmə necə uçota alınır?",
+    "options": [
+      "Ödənişin mütləq alınacağı dəqiq olduqda ayrıca aktiv kimi uçota alınır və rezervdən çox ola bilməz",
+      "Rezervin məbləği birbaşa kompensasiya qədər azaldılır",
+      "Kompensasiya ehtimal olunan kimi gəlir kimi tanınır",
+      "Yalnız pul vəsaiti bank hesabına daxil olduqdan sonra kapitalda əks etdirilir",
+      "Heç bir halda maliyyə hesabatında əks etdirilmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "152.",
+    "question": "Hesabat ilinin sonunda mövcud rezervlərə yenidən baxıldıqda, əgər resursların çıxışı artıq tələb olunmursa nə baş verir?",
+    "options": [
+      "Rezerv bərpa olunmalıdır (ləğv edilməlidir)",
+      "Rezerv növbəti 5 il ərzində bərabər hissələrlə silinir",
+      "Rezerv digər öhdəliklərin örtülməsinə yönəldilir",
+      "Rezerv bölüşdürülməmiş mənfəətə köçürülür",
+      "Dəyişiklik edilmədən balansda saxlanılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "153.",
+    "question": "İlkin olaraq müəyyən məqsəd üçün yaradılmış rezerv yalnız hansı məsrəflərin örtülməsinə istifadə edilə bilər?",
+    "options": [
+      "Yalnız həmin rezervin ilkin olaraq tanındığı məsrəflərin örtülməsinə",
+      "Müəssisənin istənilən cari əməliyyat xərclərinin",
+      "Digər kateqoriyalı rezervlər üzrə yaranan çatışmazlıqların",
+      "Vergi cərimələrinin və inzibati xərclərin",
+      "Gələcək dövrün kapital qoyuluşlarının"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "154.",
+    "question": "Şərti öhdəliklər haqqında məlumat nə vaxt maliyyə hesabatına qeydlərdə açıqlanmalıdır?",
+    "options": [
+      "İqtisadi fayda daşıyan resursların çıxış ehtimalı az (cüzi) olmadığı hallarda",
+      "Yalnız ödəniş tarixi dəqiq məlum olduqda",
+      "Bütün hallarda, hətta resurs çıxışı ehtimalı cüzi olduqda belə",
+      "Yalnız məhkəmə qərarı qüvvəyə mindikdən sonra",
+      "Heç vaxt qeydlərdə açıqlanmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "155.",
+    "question": "Neftçıxaran qurğunun istismardan çıxarılması üzrə gələcək söküntü və bərpa xərclərinə görə rezerv diskontlaşdırıldıqda, sonrakı hər dövrdə diskontlaşdırılmış məbləğin zaman keçdikcə artması necə tanınır?",
+    "options": [
+      "Borclar üzrə məsrəflər (faiz xərci) kimi tanınır",
+      "Əsas vəsaitin ilkin dəyərinin artımı kimi",
+      "Sair əməliyyat gəlirləri kimi",
+      "Yenidənqiymətləndirmə ehtiyatı kimi",
+      "Təxirə salınmış vergi öhdəliyi kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "156.",
+    "question": "Rezervin qiymətləndirilməsi zamanı aktivin gözlənilən təsərrüfatdan çıxmasından (məsələn, avadanlığın satışından) əldə olunacaq gəlirlər necə nəzərə alınmalıdır?",
+    "options": [
+      "Rezervin qiymətləndirilməsində nəzərə alınmamalıdır; müvafiq standartın müəyyən etdiyi anda tanınmalıdır",
+      "Rezervin məbləğindən birbaşa çıxılmalıdır",
+      "Diskontlaşdırılaraq rezervin dəyərini azaltmalıdır",
+      "Şərti aktiv kimi rezervlə əvəzləşdirilməlidir",
+      "Yalnız 50% həcmində rezervin hesablanmasında nəzərə alınmalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "157.",
+    "question": "Rezervin qiymətləndirilməsində tətbiq olunan diskontlaşdırma dərəcəsi hansı xüsusiyyətlərə malik olmalıdır?",
+    "options": [
+      "Vergitutulana qədər olan dərəcə olmalı və pulun vaxt dəyəri ilə öhdəliyə xas risklərin cari bazar səviyyəsini əks etdirməlidir",
+      "Vergidən sonrakı dərəcə olmalı və inflyasiya səviyyəsini əks etdirməlidir",
+      "Mərkəzi Bankın uçot dərəcəsinə bərabər olmalıdır",
+      "Müəssisənin orta çəkili kapital dəyərinə (WACC) bərabər olmalıdır",
+      "Sabit 10% dərəcəsi ilə tətbiq edilməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "158.",
+    "question": "Müəssisə bir öhdəlik üzrə digər tərəflərlə həmrəy (birgə) məsuliyyət daşıyır, lakin öhdəliyin bir hissəsinin icrası digər tərəflərdən gözlənilir. MHBS (IAS) 37-yə əsasən bu hissə necə təsnif edilir?",
+    "options": [
+      "Digər tərəflərin icra edəcəyi hissə şərti öhdəlik kimi baxılır",
+      "Bütün öhdəlik tam məbləğdə rezerv kimi tanınır",
+      "Digər tərəflərin icra edəcəyi hissə debitor borcu kimi tanınır",
+      "Öhdəlik ümumiyyətlə nəzərə alınmır",
+      "Digər tərəflərin hissəsi şərti aktiv kimi tanınır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "159.",
+    "question": "Əvvəlcə şərti öhdəlik kimi qiymətləndirilmiş maddə sonradan iqtisadi fayda daşıyan resursların çıxışını ehtimal olunan edir. Bu halda nə edilməlidir?",
+    "options": [
+      "Ehtimalın yarandığı anda maliyyə hesabatında rezerv tanınmalıdır",
+      "Yalnız növbəti maliyyə ilinin əvvəlində rezerv tanınır",
+      "Qeydlərdə əlavə açıqlama verməklə kifayətlənilir",
+      "Retrospektiv olaraq əvvəlki illərin hesabatlarına düzəliş edilir",
+      "Kapitalda düzəliş aparılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "160.",
+    "question": "MHBS (IAS) 37-yə əsasən rezervin hər bir növü üçün açıqlanmalı olan məlumatlarla bağlı hansı fikir doğrudur?",
+    "options": [
+      "Dövrün əvvəlinə və sonuna balans dəyəri, əlavə rezervlər, istifadə olunan məbləğ və diskont dərəcəsi dəyişiklikləri açıqlanmalı; müqayisəli məlumat tələb olunmur",
+      "Əvvəlki dövr üzrə müqayisəli informasiyanın verilməsi mütləqdir",
+      "Yalnız hesabat dövrünün sonuna qalıq məbləği açıqlanır",
+      "Məxfi kommersiya sirri olduğu üçün diskontlaşdırma dərəcələri açıqlanmır",
+      "İstifadə olunmuş məbləğlər yalnız ümumi cəm şəklində verilir, növlər üzrə bölünmür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "161.",
+    "question": "Dövlət subsidiyalarının uçotu və dövlət yardımı haqqında informasiyanın açıqlanması qaydaları hansı standartla tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 20",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 37",
+      "MHBS (IAS) 41",
+      "MHBS (IAS) 8"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "162.",
+    "question": "Dövlət subsidiyaları mətndə qeyd olunan hansı digər anlayışlarla ifadə edilə bilər?",
+    "options": [
+      "Dotasiya, subvensiya və premiya",
+      "Kredit, lizinq və ipoteka",
+      "Divident, faiz və royalti",
+      "İanə, sərmayə və nizamnamə kapitalı",
+      "Rəqabət, cərimə və vergi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "163.",
+    "question": "Müəyyən şərtlər yerinə yetirildikdə kreditorun təqdim olunmuş məbləğləri tələb etməkdən imtina etməyi öhdəsinə götürdüyü borclar necə adlanır?",
+    "options": [
+      "Şərti-geriqaytarılmayan borclar",
+      "Təminatsız borclar",
+      "Kommersiya kreditləri",
+      "Uzunmüddətli istiqrazlar",
+      "Qısamüddətli öhdəliklər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "164.",
+    "question": "Əsas şərti təşkilat tərəfindən uzunmüddətli aktivin satın alınması, tikilməsi və ya əldə edilməsi olan subsidiyalar hansı qrupa aiddir?",
+    "options": [
+      "Aktivlərə aid edilən subsidiyalara",
+      "Gəlirə aid edilən subsidiyalara",
+      "Qeyri-monetar öhdəliklərə",
+      "Vergi güzəştlərinə",
+      "Ümumi kommersiya faydalarına"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "165.",
+    "question": "Aktivlərə aid edilən subsidiyalardan fərqli olan bütün digər dövlət subsidiyaları necə adlanır?",
+    "options": [
+      "Gəlirə aid edilən subsidiyalar",
+      "Kapital subsidiyaları",
+      "Şərti öhdəliklər",
+      "İnvestisiya çıxılmaları",
+      "Kommersiya sövdələşmələri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "166.",
+    "question": "Ədalətli dəyər anlayışı hansı beynəlxalq standarta istinadən müəyyən edilmişdir?",
+    "options": [
+      "IFRS 13",
+      "IAS 20",
+      "IAS 8",
+      "IFRS 9",
+      "IAS 37"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "167.",
+    "question": "Qaytarılmalı olan dövlət subsidiyaları hansı standartda nəzərdə tutulan qaydada (mühasibat qiymətləndirilmələrinin dəyişilməsi kimi) uçota alınmalıdır?",
+    "options": [
+      "MHBS (IAS) 8",
+      "MHBS (IAS) 37",
+      "MHBS (IAS) 41",
+      "MHBS (IFRS) 13",
+      "MHBS (IFRS) 9"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "168.",
+    "question": "Aşağıdakılardan hansına MHBS (IAS) 20 standartı tətbiq edilir?",
+    "options": [
+      "Müəyyən əməliyyat şərtləri müqabilində dövlət tərəfindən verilən resurslara",
+      "Vergi tətilləri və mənfəət vergisi dərəcəsinin azaldılması kimi güzəştlərə",
+      "Dövlətin təşkilatın kapitalında iştiraklarına",
+      "MHBS (IAS) 41-in tətbiqi sferasına daxil olan dövlət subsidiyalarına",
+      "Qiymətlərin dəyişilməsinin təsirini əks etdirən maliyyə hesabatındakı xüsusi məsələlərə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "169.",
+    "question": "Hansı halda dövlət subsidiyalarının tanınmasına icazə verilir?",
+    "options": [
+      "Şərtlərin yerinə yetiriləcəyinə və subsidiyanın alınacağına ağlabatan inam olduqda",
+      "Yalnız pul vəsaitləri bank hesabına daxil olduqdan dərhal sonra",
+      "Dövlət orqanı ilə ilkin danışıqlar başlayan kimi",
+      "Subsidiyanın məbləği dövlət büdcəsində təsdiq olunduğu gün",
+      "Aktivin istismar müddəti tam başa çatdıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "170.",
+    "question": "Dövlət tərəfindən verilən faydaların hansı növü MHBS (IAS) 20-yə əsasən \"dövlət yardımı\" hesab edilmir?",
+    "options": [
+      "İnkişaf edən rayonlarda yaradılmış ümumi infrastruktur və rəqiblərin məhdudlaşdırılması",
+      "Müəyyən kriteriyalara cavab verən təşkilata verilən iqtisadi fayda",
+      "Əməliyyat fəaliyyəti şərtləri müqabilində ayrılan resurslar",
+      "Şərtləri yerinə yetiriləcək şərti-geriqaytarılmayan borclar",
+      "Bazar faiz dərəcəsindən aşağı stavka ilə təqdim edilən borclar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "171.",
+    "question": "Qeyri-monetar dövlət subsidiyaları (məsələn, torpaq sahəsi) hansı dəyərlə qiymətləndirilməli və tanınmalıdır?",
+    "options": [
+      "Ədalətli dəyərlə (alternativ yanaşmada isə nominal kəmiyyətlə)",
+      "Yalnız bazar qiymətinin 50%-i həcmində",
+      "Təşkilatın nizamnamə kapitalındakı paya mütənasib dəyərlə",
+      "Yalnız sıfır dəyərlə balansdan kənar hesablarda",
+      "Gələcək 5 ilin gözlənilən inflyasiya dərəcəsi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "172.",
+    "question": "Aktivlərə aid edilən dövlət subsidiyaları maliyyə vəziyyəti haqqında hesabatda hansı iki alternativ metodla təqdim edilə bilər?",
+    "options": [
+      "Təxirəsalınmış gəlir kimi əks etdirməklə və ya aktivin balans dəyərindən çıxmaqla",
+      "Birbaşa nizamnamə kapitalına əlavə etməklə və ya ehtiyat fonduna köçürməklə",
+      "Qısamüddətli kreditor borcu kimi tanımaqla və ya debitor borclarla əvəzləşdirməklə",
+      "Mənfəət vergisindən çıxmaqla və ya divident kimi bölüşdürməklə",
+      "Qeyri-maddi aktiv kimi uçota almaqla və ya dərhal xərcə silməklə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "173.",
+    "question": "Gəlirə aid edilən subsidiyalar hesabatda necə təqdim edilə bilər?",
+    "options": [
+      "Mənfəət və ya zərərdə (ayrıca və ya \"Sair gəlirlər\"də) təqdim edilməklə, yaxud müvafiq xərclərdən çıxılmaqla",
+      "Yalnız uzunmüddətli öhdəliklərin tərkibində",
+      "Aktivin ilkin dəyərinin üzərinə əlavə edilməklə",
+      "Bölüşdürülməmiş mənfəətin azaldılması yolu ilə",
+      "Yalnız maliyyə hesabatına qeydlərdə göstərilməklə, rəqəmlərdə əks etdirmədən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "174.",
+    "question": "Artıq çəkilmiş xərclərin və ya zərərlərin kompensasiyası kimi, yaxud gələcək məsrəflərlə bağlı olmadan dərhal maliyyə yardımı məqsədilə alınan subsidiya nə vaxt tanınır?",
+    "options": [
+      "Alınmalı olduğu dövrün mənfəətində və ya zərərində",
+      "Növbəti hesabat ilinin əvvəlində",
+      "5 il ərzində bərabər hissələrlə",
+      "Təşkilat mənfəət əldə etməyə başladığı ilk rübdə",
+      "Yalnız aktiv satıldıqdan sonra"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "175.",
+    "question": "Dövlət tərəfindən bazar faiz stavkasından aşağı stavka ilə təqdim edilmiş borcdan yaranan fayda necə qiymətləndirilir və uçota alınır?",
+    "options": [
+      "Borcun MHBS (IFRS) 9-a uyğun müəyyən olunmuş balans dəyəri ilə daxil olmuş vəsaitlər arasındakı fərq kimi MHBS (IAS) 20-yə uyğun",
+      "Borcun nominal dəyəri ilə bazar faizi arasındakı fərq kimi MHBS (IAS) 16-ya uyğun",
+      "Borcun ödəmə müddətinin sonundakı diskontlaşdırılmış dəyəri kimi MHBS (IAS) 37-yə uyğun",
+      "Gələcək faiz ödənişlərinin cəmi kimi MHBS (IAS) 8-ə uyğun",
+      "Bu cür borclar dövlət subsidiyası hesab edilmir və ümumiyyətlə qiymətləndirilmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "176.",
+    "question": "Dövlət subsidiyası tanındıqdan sonra onunla əlaqədar yaranan bütün şərti öhdəliklər və şərti aktivlər hansı standartın tələblərinə uyğun əks etdirilməlidir?",
+    "options": [
+      "MHBS (IAS) 37",
+      "MHBS (IFRS) 9",
+      "MHBS (IFRS) 13",
+      "MHBS (IAS) 8",
+      "MHBS (IAS) 41"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "177.",
+    "question": "Gəlirə aid edilən subsidiya qaytarılmalı olduqda uçot yazılışları hansı ardıcıllıqla aparılır?",
+    "options": [
+      "İlk növbədə təxirəsalınmış gəlirin amortizasiya olunmamış qalığı azaldılır, bundan artıq olan (və ya qalıq olmadıqda bütün) məbləğ bilavasitə mənfəət və ya zərərdə tanınır",
+      "Bütün məbləğ birbaşa nizamnamə kapitalından silinir",
+      "Bütün məbləğ keçmiş illərin bölüşdürülməmiş mənfəətinə aid edilir",
+      "Qaytarılan məbləğ uzunmüddətli aktivlərin dəyərinə əlavə olunur və gələcək illərdə amortizasiya edilir",
+      "Subsidiyanın qaytarılması əməliyyatı yalnız pul vəsaitlərinin hərəkəti hesabatında göstərilir, mənfəət-zərərə təsir etmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "178.",
+    "question": "Aktivə aid edilən subsidiya qaytarılmalı olduqda aktivin balans dəyərinin artırılması ilə yanaşı əlavə amortizasiya ilə bağlı hansı tələb tətbiq olunur?",
+    "options": [
+      "Subsidiyanın olmaması halında indiki vaxta qədər xərclərə aid edilə biləcək əlavə amortizasiyanın yığılmış yekun məbləği bilavasitə mənfəətdə və ya zərərdə tanınır",
+      "Əlavə amortizasiya hesablanmır, yalnız gələcək dövrlərin amortizasiyası dəyişdirilir",
+      "Əlavə amortizasiya məbləği təxirəsalınmış vergi aktivi kimi tanınır",
+      "Əlavə amortizasiya yığılmış məbləği aktivin yenidənqiymətləndirmə ehtiyatından çıxılır",
+      "Əlavə amortizasiya məbləği növbəti 3 il ərzində bərabər hissələrlə xərcə silinir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "179.",
+    "question": "Subsidiyanın alınması üsulunun (məsələn, birbaşa pul vəsaiti kimi alınması və ya dövlət qarşısında öhdəliyin azaldılması) uçot metodunun seçilməsinə təsiri necədir?",
+    "options": [
+      "Alınma üsulu tətbiq edilməli olan uçot metodunun seçilməsinə təsir etmir, hər iki halda eyni cür uçota alınır",
+      "Pul vəsaiti kimi alındıqda gəlir, öhdəlik azaldıldıqda kapital kimi uçota alınır",
+      "Öhdəlik azaldıldıqda ümumiyyətlə maliyyə hesabatında əks etdirilmir",
+      "Pul vəsaiti kimi alındıqda IAS 20, öhdəlik azaldıldıqda IFRS 9 tətbiq edilir",
+      "Öhdəliyin azaldılması formasında olan subsidiyalar yalnız şərti aktiv kimi tanınır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "180.",
+    "question": "Aşağıdakı fikirlərdən hansı MHBS (IAS) 20-yə əsasən YANLIŞDIR?",
+    "options": [
+      "Sürətləndirilmiş amortizasiya üzrə vergi çıxılmaları və investisiyalı vergi çıxılmaları MHBS (IAS) 20 üzrə dövlət subsidiyası kimi uçota alınır",
+      "Subsidiyanın alınması özlüyündə onunla bağlı şərtlərin yerinə yetirildiyini son olaraq sübut etmir",
+      "Təşkilatın dövlətlə adi kommersiya əməliyyatından fərqləndirilə bilinməyən sövdələşmələri subsidiyaya aid edilmir",
+      "Aktivin balans dəyərindən çıxılan subsidiya amortizasiya olunan aktivin istifadə müddətində amortizasiya xərclərinin azalması qismində tanınır",
+      "Ağlabatan şəkildə qiymətləndirilə bilinməyən dövlət yardımları dövlət subsidiyalarına aid edilmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "181.",
+    "question": "Alıcılarla müqavilələr üzrə satışdan gəlirin tanınması, identifikasiyası və qiymətləndirilməsi hansı standartla tənzimlənir?",
+    "options": [
+      "MHBS (IFRS) 15",
+      "MHBS (IFRS) 16",
+      "MHBS (IFRS) 17",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 36"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "182.",
+    "question": "Aşağıdakılardan hansı MHBS (IFRS) 15-in tətbiqi sferasına daxil DEYİL?",
+    "options": [
+      "MHBS (IFRS) 16-nın tətbiqi sferasına düşən icarə müqavilələri",
+      "İstehsal edilmiş malların alıcılara satışı",
+      "Proqram təminatı üzrə lisenziyaların verilməsi",
+      "Alıcının adından tikintinin aparılması",
+      "Təşkilat tərəfindən əldə edilmiş malların yenidən satışı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "183.",
+    "question": "Təşkilatın almış olduğu ödəniş müqabilində malları və xidmətləri alıcıya vermək vəzifəsi necə adlanır?",
+    "options": [
+      "Müqavilə üzrə öhdəlik",
+      "Müqavilə üzrə aktiv",
+      "Ayrıca satış qiyməti",
+      "Sövdələşmənin qiyməti",
+      "Debitor borcu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "184.",
+    "question": "MHBS (IFRS) 15-ə əsasən satışdan gəlirin tanınması modeli neçə mərhələdən ibarətdir?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "185.",
+    "question": "İcarənin tanınması, qiymətləndirilməsi və informasiyanın açıqlanması prinsipləri hansı standartla müəyyən edilir?",
+    "options": [
+      "MHBS (IFRS) 16",
+      "MHBS (IFRS) 15",
+      "MHBS (IAS) 41",
+      "MHBS (IAS) 38",
+      "MHBS (IAS) 8"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "186.",
+    "question": "Aşağıdakılardan hansı baza aktivinin aşağı dəyərə malik olmasına nümunə kimi göstərilə bilər?",
+    "options": [
+      "Planşetlər və fərdi kompüterlər",
+      "İstehsal sexinin binası",
+      "Ağır yük avtomobilləri",
+      "Torpaq sahələri",
+      "Zavodun əsas istehsal xətti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "187.",
+    "question": "İcarə müqaviləsinin tərəfləri kimlər hesab olunur?",
+    "options": [
+      "İcarədar və icarəyəverən",
+      "Alıcı və podratçı",
+      "Sığortaçı və sığortalı",
+      "Kreditor və debitor",
+      "Agent və prinsipal"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "188.",
+    "question": "Aşağıdakı hansı halda müqavilənin modifikasiyası ayrıca müqavilə kimi uçota alınır?",
+    "options": [
+      "Müqavilənin predmeti əlavə fərqləndirilən mallar/xidmətlər hesabına genişləndirildikdə və qiymət onların ayrıca satış qiymətini əks etdirən məbləğdə artdıqda",
+      "Müqavilənin qiyməti dəyişmədikdə, lakin müddət uzadıldıqda",
+      "Qalmış mallar və xidmətlər əvvəl verilənlərdən fərqləndirilən olmadıqda",
+      "Müqavilə tərəfləri qiymət dəyişikliyi ilə bağlı mübahisə apardıqda",
+      "Müqaviləyə vaxtından əvvəl xitam verildikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "189.",
+    "question": "Əməliyyatın qiymətini müəyyənləşdirərkən təşkilat aşağıdakı faktorlardan hansının təsirini nəzərə almamalıdır?",
+    "options": [
+      "Müqavilənin gələcəkdə uzadılması və ya modifikasiya olunması ehtimalını",
+      "Dəyişən ödənişi",
+      "Müqavilədə əhəmiyyətli maliyyələşdirmə komponentinin mövcudluğunu",
+      "Qeyri-pul ödənişini",
+      "Alıcıya ödənilməli olan ödənişi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "190.",
+    "question": "İcarədar aşağıdakı hansı hallarda MHBS (IFRS) 16-nın tanınma və qiymətləndirmə tələblərini yerinə yetirməmək (azadolma) qərarı qəbul edə bilər?",
+    "options": [
+      "Qısamüddətli icarəyə və baza aktivinin aşağı dəyərə malik olduğu icarəyə münasibətdə",
+      "Yalnız maliyyə icarəsi müqavilələri üzrə",
+      "Baza aktivinin faydalı istifadə müddəti 5 ildən çox olduqda",
+      "İcarə müqaviləsində satınalma opsionu olduqda",
+      "Subicarə müqavilələri üzrə bütün hallarda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "191.",
+    "question": "İcarədarın uçot və hesabatında hansı təsnifat anlayışları işlədilmir?",
+    "options": [
+      "Maliyyə icarəsi və əməliyyat icarəsi",
+      "Qısamüddətli və uzunmüddətli icarə",
+      "İstifadə hüququ formasında aktiv və icarə öhdəliyi",
+      "Təsbit edilmiş və dəyişən icarə tədiyyələri",
+      "Baza aktivi və subicarə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "192.",
+    "question": "İcarənin başlanması tarixinə icarədar istifadə hüququ formasında olan aktivin ilkin dəyərinə aşağıdakılardan hansını DAXİL ETMİR?",
+    "options": [
+      "İcarə üzrə alınmış stimullaşdırıcı ödənişləri (artım kimi)",
+      "İcarə üzrə öhdəliyin ilkin diskontlaşdırılmış kəmiyyətini",
+      "İcarədar tərəfindən çəkilmiş ilkin müstəqim məsrəfləri",
+      "Baza aktivinin sökülməsi və sahənin bərpası üzrə qiymətləndirilmiş məsrəfləri",
+      "İcarənin başlaması tarixinə qədər edilmiş icarə tədiyyələrini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "193.",
+    "question": "İcarədar istifadə hüququ formasında olan aktivin mülkiyyət hüququnu icarə müddətinin sonunda əldə edirsə, aktivi hansı müddət ərzində amortizasiya etməlidir?",
+    "options": [
+      "Baza aktivinin faydalı istifadə müddətinin sonuna qədər",
+      "İcarə müddətinin bitməsi tarixinə qədər",
+      "İcarə müddəti və faydalı istifadə müddətindən ən qısa olanına qədər",
+      "Aktiv tam qiymətdən düşənə qədər",
+      "Yalnız 1 il ərzində"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "194.",
+    "question": "İcarəyəverən icarəni hansı iki kateqoriya üzrə təsnifləşdirməlidir?",
+    "options": [
+      "Maliyyə icarəsi və əməliyyat icarəsi",
+      "Qısamüddətli və uzunmüddətli icarə",
+      "Əsas icarə və subicarə",
+      "Təsbit edilmiş və dəyişən icarə",
+      "Birbaşa və dolayı icarə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "195.",
+    "question": "Müqavilənin modifikasiyası ayrıca müqavilə hesab edilmədikdə və qalmış mallar/xidmətlər modifikasiya tarixinə qədər verilmiş mallardan fərqləndirilən OLMADIQLA, təşkilat modifikasiyanı necə uçota almalıdır?",
+    "options": [
+      "Mövcud müqavilənin bir hissəsi kimi uçota almalı və satışdan gəliri modifikasiya tarixinə kumulyativ yanaşma ilə korrektə etməlidir",
+      "Mövcud müqaviləyə xitam verilməsi və yeni müqavilənin yaranması kimi",
+      "Yalnız gələcək dövrlərin xərcləri kimi tanımalıdır",
+      "Modifikasiya tarixinə qədər tanınmış bütün gəlirləri ləğv etməlidir",
+      "Əlavə məbləği ayrıca maliyyə gəliri kimi qeydə almalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "196.",
+    "question": "Aşağıdakı hansı halda alıcılarla müqavilədə əhəmiyyətli maliyyələşdirmə komponenti OLMUR?",
+    "options": [
+      "Alıcı malları əvvəlcədən ödəmiş olduqda və həmin malların verilmə müddətləri alıcılar tərəfindən müəyyən edildikdə",
+      "Vəd edilmiş ödənişin məbləği malın \"pul\" qiymətindən kəskin fərqləndikdə və ödəniş 3 il sonra edildikdə",
+      "Müqavilədə faiz dərəcəsi açıq göstərilməsə də, tərəflər arasında ödəniş müddətləri təşkilata əhəmiyyətli maliyyə faydası yaratdıqda",
+      "Diskontlaşdırma stavkası müqavilənin qüvvəyə minməsi anına müəyyən edildikdə",
+      "Ödəniş məbləği təsbit olunmuş məbləğ şəklində müqavilə bitdikdən 2 il sonra ödənildikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "197.",
+    "question": "Müqavilənin yerinə yetirilməsi ilə əlaqədar çəkilmiş məsrəflər digər standartların tətbiqi sferasına düşmürsə, hansı halda aktiv kimi TANINMIR və baş verdikcə xərc kimi silinir?",
+    "options": [
+      "Müqavilə qiymətində nəzərdə tutulmamış materialların və əmək resurslarının qeyri-məhsuldar istifadəsinə çəkilən məsrəflər olduqda",
+      "Məsrəflər bilavasitə konkret müqaviləyə aid olduqda və ödəniləcəyi gözlənildikdə",
+      "Vəd edilmiş xidmətləri bilavasitə alıcıya göstərən işçilərin müstəqim əməkhaqqı məsrəfləri olduqda",
+      "Gələcəkdə icra edilməli olan öhdəliyin yerinə yetirilməsi üçün istifadə ediləcək resurslar yaratdıqda",
+      "Birmənalı şəkildə alıcılar tərəfindən ödənilməli olan bölüşdürülmüş məsrəflər olduqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "198.",
+    "question": "İcarədar tərəfindən icarə üzrə öhdəliyin sonrakı qiymətləndirilməsi zamanı öhdəlik üzrə faizlərin hesablanması və ödənilmiş icarə tədiyyələrinin əks etdirilməsi üçün hansı mühasibat yazılışları verilir?",
+    "options": [
+      "Faizlər: Debet Faiz xərcləri / Kredit İcarə üzrə öhdəlik; Ödəniş: Debet İcarə üzrə öhdəlik / Kredit Pul vəsaitləri",
+      "Faizlər: Debet İcarə üzrə öhdəlik / Kredit Faiz xərcləri; Ödəniş: Debet Pul vəsaitləri / Kredit İcarə üzrə öhdəlik",
+      "Faizlər: Debet İstifadə hüququ aktivi / Kredit Pul vəsaitləri; Ödəniş: Debet İcarə üzrə öhdəlik / Kredit Faiz xərcləri",
+      "Faizlər: Debet Faiz xərcləri / Kredit Pul vəsaitləri; Ödəniş: Debet Amortizasiya xərci / Kredit İcarə üzrə öhdəlik",
+      "Faizlər: Debet Debitor borcu / Kredit Faiz gəlirləri; Ödəniş: Debet İcarə üzrə öhdəlik / Kredit Pul vəsaitləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "199.",
+    "question": "İcarədar icarə üzrə öhdəliyi yenidən qiymətləndirdikdə, istifadə hüququ formasında olan aktivin balans dəyəri sıfıra qədər azalarsa və öhdəliyin qiymətləndirilməsi əlavə olaraq yenə azalmaqda davam edərsə, qalan kəmiyyət necə tanınır?",
+    "options": [
+      "Mənfəətdə yaxud zərərdə tanınır",
+      "Gələcək dövrlərin gəlirləri kimi balansda saxlanılır",
+      "Kapitalda yenidənqiymətləndirmə ehtiyatına aid edilir",
+      "Digər qeyri-maddi aktivlərin dəyərini artırır",
+      "İcarəyəverənə olan debitor borcuna çevrilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "200.",
+    "question": "Maliyyə icarəsi üzrə icarəyəverənin \"icarəyə xalis investisiyaları\" normal halda hansı düsturla müəyyən edilir?",
+    "options": [
+      "İcarə tədiyyələrinin diskontlaşdırılmış dəyəri + Təminat (qarantiya) verilməmiş ləğv dəyərinin diskontlaşdırılmış məbləği",
+      "İcarə tədiyyələrinin nominal məbləği + Qarantiyalı ləğv dəyəri",
+      "Baza aktivinin ilkin dəyəri – Yığılmış amortizasiya",
+      "İcarəyə ümumi investisiya + Qazanılmamış maliyyə gəliri",
+      "İcarə tədiyyələrinin diskontlaşdırılmış dəyəri – İcarəyəverənin ilkin müstəqim məsrəfləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "201.",
+    "question": "Azərbaycan Respublikasının Vergi Məcəlləsi hansı tarixdə qəbul edilmişdir?",
+    "options": [
+      "11 iyul 2000-ci il",
+      "30 yanvar 2017-ci il",
+      "1 yanvar 2001-ci il",
+      "15 may 1999-cu il",
+      "20 dekabr 2000-ci il"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "202.",
+    "question": "MHBS (IAS) 12 hansı standartın adıdır?",
+    "options": [
+      "\"Mənfəətə vergilər\"",
+      "\"Dövlət subsidiyalarının uçotu\"",
+      "\"Torpaq, tikili və avadanlıqlar\"",
+      "\"Maliyyə alətləri\"",
+      "\"Mühasibat uçotu siyasəti\""
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "203.",
+    "question": "Aşağıdakılardan hansı Azərbaycan Respublikasında dövlət vergilərinə daxildir?",
+    "options": [
+      "Əlavə dəyər vergisi (ƏDV)",
+      "Bələdiyyə torpaq vergisi",
+      "Yerli əmlak vergisi",
+      "Muxtar respublikanın yerli rüsumu",
+      "İnzibati cərimələr"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "204.",
+    "question": "Vergilərdən vergilər çıxılana qədər dövr üçün olan mənfəət və ya zərər necə adlanır?",
+    "options": [
+      "Mühasibat mənfəəti",
+      "Vergitutulan mənfəət",
+      "Xalis mənfəət",
+      "Təxirəsalınmış gəlir",
+      "Məcmu gəlir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "205.",
+    "question": "Aşağıdakılardan hansı vergitutma obyektlərindən biri deyil?",
+    "options": [
+      "Vergi dərəcəsi",
+      "Gəlir",
+      "Mənfəət",
+      "Əmlak",
+      "Faydalı qazıntılar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "206.",
+    "question": "Vergi Məcəlləsinə əsasən vergi tədiyyələri ölkədə hansı iki formada tutulur?",
+    "options": [
+      "Bilavasitə mənbəədən və bəyannamə üzrə",
+      "Nağd və nağdsız",
+      "Aylıq və rüblük",
+      "Dövlət və yerli büdcə üzrə",
+      "Birbaşa və dolayı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "207.",
+    "question": "Təxirəsalınmış vergi aktivləri və öhdəlikləri MHBS (IAS) 12-yə əsasən necə qiymətləndirilməlidir?",
+    "options": [
+      "Diskontlaşdırılmadan",
+      "Diskontlaşdırılmış bazar dəyəri ilə",
+      "Yalnız keçmiş ilin orta vergi dərəcəsi ilə",
+      "Yalnız ilkin balans dəyərinə bərabər məbləğdə",
+      "Təşkilatın daxili uçot dərəcəsi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "208.",
+    "question": "Vergitutma obyektinin vergitutulan hissəsinin kəmiyyətcə ifadəsi nə adlanır?",
+    "options": [
+      "Vergitutmanın bazası",
+      "Vergi dövrü",
+      "Vergi dərəcəsi",
+      "Vergi güzəşti",
+      "Vergi öhdəliyi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "209.",
+    "question": "Əgər aktivin gələcək iqtisadi faydaları vergiyə cəlb edilməzsə, həmin aktivin vergi dəyəri nəyə bərabər olur?",
+    "options": [
+      "Onun balans dəyərinə",
+      "Sıfıra",
+      "İkiqat balans dəyərinə",
+      "Keçmiş dövrün vergi zərərinə",
+      "Bərpa dəyərinə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "210.",
+    "question": "Hansı halda vergitutulan müvəqqəti fərq yaranır?",
+    "options": [
+      "Aktivin balans dəyəri onun vergi dəyərini aşdıqda",
+      "Aktivin balans dəyəri vergi dəyərindən az olduqda",
+      "Öhdəliyin vergi dəyəri balans dəyərindən böyük olduqda",
+      "Vergi zərəri gələcək dövrə keçirildikdə",
+      "Vergi dərəcəsi sıfıra bərabər olduqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "211.",
+    "question": "Vergi amortizasiyasının sürəti mühasibat amortizasiyasının sürətindən az olduqda hansı nəticə yaranır?",
+    "options": [
+      "Çıxılan müvəqqəti fərq və təxirəsalınmış vergi aktivi",
+      "Vergitutulan müvəqqəti fərq və təxirəsalınmış vergi öhdəliyi",
+      "Yalnız cari vergi öhdəliyi",
+      "Qudvilin birbaşa silinməsi",
+      "Heç bir müvəqqəti fərq yaranmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "212.",
+    "question": "Avans qaydasında alınmış gəlirin yaratdığı öhdəlik nəticəsində meydana çıxan vergi dəyəri necə müəyyən edilir?",
+    "options": [
+      "Gələcək dövrlərdə vergi tutulacaq müvafiq gəlirin istənilən məbləği çıxılmaqla həmin öhdəliyin balans dəyərinə bərabər olur",
+      "Öhdəliyin balans dəyərinə vergi dərəcəsi əlavə edilməklə",
+      "Həmişə sıfıra bərabər götürülür",
+      "Yalnız əldə edildiyi anın məzənnəsi ilə ölçülür",
+      "Cari vergi aktivinə bərabər tutulur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "213.",
+    "question": "Təşkilat cari vergi öhdəliklərinə qarşı cari vergi aktivlərinin qarşılıqlı əvəzlənməsini aparmaq üçün hansı şərtlərə əməl etməlidir?",
+    "options": [
+      "Qarşılıqlı əvəzlənməyə ixtiyari hüququn olması və hesablaşmaları netto-əsasda və ya eyni vaxtda aparmaq niyyəti",
+      "Yalnız mühasibat mənfəətinin müsbət olması kifayətdir",
+      "Fərqli vergi orqanlarının razılığı olduqda",
+      "Yalnız xarici valyutada əməliyyatlar olduqda",
+      "Təxirəsalınmış vergi öhdəliyinin olmaması şərtilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "214.",
+    "question": "Sair məcmu gəlirin tərkibində tanınan maddəyə aid olan cari və təxirəsalınmış vergi harada tanınmalıdır?",
+    "options": [
+      "Sair məcmu gəlirin tərkibində",
+      "Yalnız mənfəət və ya zərər tərkibində",
+      "Yalnız qudvil hesabında",
+      "Cari xərclər içərisində",
+      "Təşkilatın ehtiyat fondunda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "215.",
+    "question": "MHBS (IAS) 12-nin 15-ci bəndinə əsasən, hansı halda vergitutulan müvəqqəti fərq üzrə təxirəsalınmış vergi öhdəliyi tanınmır?",
+    "options": [
+      "Biznesin birləşməsi olmayan və baş verməsi anına nə mühasibat, nə də vergitutulan mənfəətə təsir etməyən (eyni zamanda bərabər kəmiyyətli vergitutulan və çıxılan müvəqqəti fərqlər yaratmayan) əməliyyatın ilkin tanınması zamanı yarandıqda",
+      "Aktivin yenidənqiymətləndirilməsi nəticəsində yarandıqda",
+      "Sürətləndirilmiş vergi amortizasiyası tətbiq edildikdə",
+      "Törəmə təşkilata investisiyalar üzrə bölüşdürülməmiş mənfəət olduqda",
+      "Faiz gəliri kassa metodu ilə vergiyə cəlb edildikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "216.",
+    "question": "İşləmələrə sərf olunan məsrəflər kapitallaşdırılıb sonrakı dövrlərdə amortizasiya olunduğu halda, vergi məqsədləri üçün baş verdiyi dövrdə tam çıxılırsa, həmin məsrəflərin vergi dəyəri və yaranan fərq necə xarakterizə olunur?",
+    "options": [
+      "Vergi dəyəri sıfıra bərabərdir, balans dəyəri ilə sıfır arasındakı fərq vergitutulan müvəqqəti fərq yaradır",
+      "Vergi dəyəri ilkin dəyərə bərabərdir, çıxılan müvəqqəti fərq yaranır",
+      "Vergi dəyəri balans dəyərindən böyükdür, təxirəsalınmış vergi aktivi yaranır",
+      "Müvəqqəti fərq yaranmır, çünki xərc artıq tanınıb",
+      "Vergi dəyəri gələcək amortizasiya cəminə bərabərdir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "217.",
+    "question": "Təşkilat yenidənqiymətləndirilmiş aktivin amortizasiyası ilə ilkin dəyərə əsaslanan amortizasiya arasındakı fərqi hər il yenidənqiymətləndirmə hesabından bölüşdürülməmiş mənfəət hesabına keçirirsə, MHBS (IAS) 12-yə görə bu keçirmə məbləği necə hesablanmalıdır?",
+    "options": [
+      "Ona aid olan təxirəsalınmış vergi çıxılmaqla",
+      "Heç bir düzəliş edilmədən tam məbləğ keçirilir",
+      "Cari vergi öhdəliyi əlavə edilməklə",
+      "Yalnız mühasibat mənfəətinə daxil edilməklə",
+      "Vergi dərəcəsinə vurulmaqla"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "218.",
+    "question": "Vergi zərəri keçmiş dövrlərdən birinin cari vergisinin ödənilməsi üçün istifadə olunduqda, təşkilat müvafiq faydanı aktiv kimi hansı dövrdə tanıyır?",
+    "options": [
+      "Vergi zərərinin meydana çıxdığı dövrdə",
+      "Vergi bəyannaməsinin təsdiqləndiyi növbəti ildə",
+      "Keçmiş dövrün vergi öhdəliyinin ödənildiyi gündə",
+      "Aktivin balans dəyərinin tam amortizasiya olunduğu ildə",
+      "Yalnız auditor rəyi verildikdən sonra"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "219.",
+    "question": "Təxirəsalınmış vergi aktivlərinin və öhdəliklərinin balans dəyəri, müvafiq müvəqqəti fərqlərin məbləğində heç bir dəyişiklik olmadığı halda, hansı səbəbdən dəyişə bilər?",
+    "options": [
+      "Vergi dərəcəsinin və ya vergi qanunvericiliyinin dəyişilməsi, ödənişliliyin yenidən qiymətləndirilməsi və ya aktivin nəzərdə tutulan ödənilmə üsulunun dəyişməsi səbəbindən",
+      "Yalnız yeni aktiv alındığı zaman",
+      "Yalnız bölüşdürülməmiş mənfəət bölüşdürüldükdə",
+      "Yalnız kassa əməliyyatları dayandırıldıqda",
+      "Heç bir halda müvəqqəti fərq dəyişmədən vergi məbləği dəyişmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "220.",
+    "question": "MHBS (IAS) 12-yə əsasən, təşkilatın maliyyə hesabatına qeydlərdə aşağıdakı məlumatlardan hansının açıqlanması tələb olunur?",
+    "options": [
+      "Vergi üzrə xərcin (gəlirin) əsas komponentləri və vergi xərci ilə mühasibat mənfəəti arasındakı qarşılıqlı əlaqənin izahı",
+      "Yalnız gələcək 5 ilin proqnozlaşdırılan vergi dərəcələri",
+      "Yalnız ödənilmiş ƏDV və aksiz məbləğlərinin aylıq cədvəli",
+      "İşçilərin fərdi gəlir vergisi bəyannamələrinin surətləri",
+      "Yalnız dövlət subsidiyalarının alınma tarixləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "221.",
+    "question": "Pul vəsaitlərinin hərəkəti haqqında hesabat hansı Beynəlxalq Mühasibat Uçotu Standartı ilə tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 7",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 23",
+      "MHBS (IAS) 1",
+      "MHBS (IAS) 2"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "222.",
+    "question": "MHBS (IAS) 7-yə əsasən \"Pul vəsaitləri\" anlayışına nə daxildir?",
+    "options": [
+      "Kassada olan pul vəsaitləri və tələbetməyə qədər olan depozitlər",
+      "Yalnız kassada olan nağd pullar",
+      "Uzunmüddətli bank əmanətləri və səhmlər",
+      "Yalnız xarici valyutada olan istiqrazlar",
+      "Debitor borcları və avanslar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "223.",
+    "question": "İnvestisiyanın pul vəsaitlərinin ekvivalenti kimi təsnifləşdirilməsi üçün onun ödənilmə müddəti adətən nə qədər olmalıdır?",
+    "options": [
+      "3 ay və ya daha az",
+      "1 il və ya daha az",
+      "6 ay və ya daha az",
+      "5 il və ya daha az",
+      "12 aydan çox"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "224.",
+    "question": "Pul axınları hesabatda hansı əsas fəaliyyət növləri üzrə təsnifləşdirilir?",
+    "options": [
+      "Əməliyyat, investisiya və maliyyə fəaliyyəti",
+      "İstehsal, satış və inzibati fəaliyyət",
+      "Cari, qısamüddətli və uzunmüddətli fəaliyyət",
+      "Daxili, xarici və qarışıq fəaliyyət",
+      "Kredit, depozit və sığorta fəaliyyəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "225.",
+    "question": "Məhsulların, malların və xidmətlərin satışından əldə olunan pul daxilolmaları hansı fəaliyyət növünə aiddir?",
+    "options": [
+      "Əməliyyat fəaliyyəti",
+      "İnvestisiya fəaliyyəti",
+      "Maliyyə fəaliyyəti",
+      "Qeyri-pul əməliyyatları",
+      "Ekvivalentlər arası dövriyyə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "226.",
+    "question": "Əməliyyat fəaliyyətindən pul axınlarının təqdim edilməsi üçün standartda hansı iki metod nəzərdə tutulub?",
+    "options": [
+      "Birbaşa və dolayı metodlar",
+      "İlkin dəyər və ədalətli dəyər metodları",
+      "Netto və brutto metodları",
+      "FIFO və orta çəkili dəyər metodları",
+      "Xətti və azalan qalıq metodları"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "227.",
+    "question": "Xarici valyuta ilə olan əməliyyatlardan yaranan pul axınları təşkilatın hesabatında hansı valyuta ilə əks etdirilməlidir?",
+    "options": [
+      "Funksional valyuta ilə",
+      "Yalnız ABŞ dolları ilə",
+      "Yalnız Avro ilə",
+      "Əməliyyatın aparıldığı ölkənin valyutası ilə",
+      "İstənilən sabit valyuta ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "228.",
+    "question": "Hansı halda bank overdraftları pul vəsaitlərinin və onların ekvivalentlərinin tərkibinə daxil edilir?",
+    "options": [
+      "Tələb edildiyi halda ödənilməli olduqda və təşkilatın pul vəsaitlərinin idarə olunmasının ayrılmaz hissəsini təşkil etdikdə",
+      "Ödənilmə müddəti 3 ildən çox olduqda",
+      "Yalnız xarici banklardan götürüldükdə",
+      "Kredit xətti üzrə faiz dərəcəsi sıfır olduqda",
+      "Müəssisənin nizamnamə kapitalı artırıldıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "229.",
+    "question": "Aşağıdakılardan hansı maliyyə fəaliyyətinə aid pul axınlarına nümunədir?",
+    "options": [
+      "Səhmlərin və digər pay alətlərinin buraxılışından pul daxilolmaları",
+      "Torpaq, tikili və avadanlıqların (TTA) satışından pul daxilolmaları",
+      "İşçilərə əməkhaqqı üzrə pul ödənişləri",
+      "Mallar üçün malsatanlara edilən ödənişlər",
+      "Digər tərəflərə verilmiş pul avansları"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "230.",
+    "question": "MHBS (IAS) 7 əməliyyat fəaliyyəti üzrə pul axınlarının hansı metodla formalaşdırılmasına üstünlük verilməsini tövsiyə edir?",
+    "options": [
+      "Birbaşa metodla (gələcək pul axınlarının qiymətləndirilməsi üçün daha faydalı informasiya verdiyinə görə)",
+      "Dolayı metodla (hesablanması daha sadə olduğuna görə)",
+      "Netto metodla (bütün axınları birləşdirdiyinə görə)",
+      "Yalnız qeyri-pul korrektələri metodu ilə",
+      "Payda iştirak metodu ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "231.",
+    "question": "İnvestisiya və maliyyə fəaliyyətindən yaranan ümumi pul daxilolmaları və ödənişləri üzrə informasiya hansı metodla formalaşdırılır?",
+    "options": [
+      "Birbaşa metodla (netto-əsasda təqdim edilən axınlar istisna olmaqla)",
+      "Dolayı metodla",
+      "Yalnız illik orta göstəricilər metodu ilə",
+      "Amortizasiya düzəlişləri metodu ilə",
+      "Kassa metodu istisna olmaqla hesablama metodu ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "232.",
+    "question": "Aşağıdakılardan hansı investisiya fəaliyyətinə aid pul axınıdır?",
+    "options": [
+      "Qeyri-maddi aktivlərin əldə edilməsi və yaradılması üçün pul ödənişləri",
+      "İstiqrazların buraxılışından pul daxilolmaları",
+      "Maliyyə icarəsi üzrə öhdəliklərin azaldılması üçün ödənişlər",
+      "Sığorta mükafatları üzrə pul daxilolmaları",
+      "Öz səhmlərinin geri alınması üçün mülkiyyətçilərə ödənişlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "233.",
+    "question": "Dolayı metoddan istifadə edərkən mənfəət və ya zərər hansı qeyripul maddələrinin təsiri nəzərə alınmaqla korrektə edilir?",
+    "options": [
+      "Amortizasiya, qiymətləndirilmiş öhdəliklər, təxirəsalınmış vergilər və reallaşmamamış məzənnə fərqlərinin",
+      "Yalnız kassadakı nağd pul qalığının",
+      "Yalnız yeni alınmış avadanlıqların dəyərinin",
+      "Malsatanlara ödənilmiş nağd vəsaitlərin",
+      "Səhmdarlara ödənilmiş dividendlərin"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "234.",
+    "question": "Mənfəət vergiləri üzrə pul ödənişləri və geri qaytarılmalar hansı halda əməliyyat fəaliyyətindən fərqli təsnifləşdirilə bilər?",
+    "options": [
+      "Konkret olaraq maliyyə fəaliyyətinə yaxud investisiya fəaliyyətinə aid oluna bildikdə",
+      "Vergi məbləği illik mənfəətin 20%-dən çox olduqda",
+      "Vergi ödənişi xarici valyutada həyata keçirildikdə",
+      "Təşkilat zərərlə işlədikdə",
+      "Vergi avans şəklində əvvəlcədən ödənildikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "235.",
+    "question": "MHBS (IAS) 16-ya (Maddə 68A) uyğun olaraq, digər tərəflərə icarəyə verilmək və sonradan satılmaq məqsədilə aktivlərin istehsalı yaxud əldə olunması üçün həyata keçirilən pul ödənişləri və onların satışından daxilolmalar necə təsnifləşdirilir?",
+    "options": [
+      "Hər ikisi əməliyyat fəaliyyəti üzrə pul axınları kimi",
+      "Hər ikisi investisiya fəaliyyəti kimi",
+      "Ödənişlər investisiya, satış daxilolmaları maliyyə fəaliyyəti kimi",
+      "Ödənişlər maliyyə, satış daxilolmaları əməliyyat fəaliyyəti kimi",
+      "Qeyri-pul əməliyyatları kimi hesabatdan çıxarılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "236.",
+    "question": "Aşağıdakı hansı halda pul axınlarının netto-əsasda təqdim edilməsinə MHBS (IAS) 7 tərəfindən icazə VERİLMİR?",
+    "options": [
+      "Uzunmüddətli istehsal avadanlıqlarının alınması və köhnə avadanlıqların satışı",
+      "Bank tərəfindən tələb olunana qədər depozitlərin alınması və ödənilməsi",
+      "İnvestisiya təşkilatı tərəfindən müştərilər üçün saxlanılan vəsaitlər",
+      "Kredit kartı sahiblərinin borclarının əsas məbləğləri üzrə köçürülmüş avanslar və ödənişlər",
+      "Ödəniş müddəti 3 aya qədər olan sair qısamüddətli borclar üzrə avanslar və ödənişlər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "237.",
+    "question": "Qeyri-pul əməliyyatları ilə bağlı MHBS (IAS) 7-nin tələbi nədən ibarətdir?",
+    "options": [
+      "Pul vəsaitlərinin hərəkəti haqqında hesabatdan çıxarılmalı və maliyyə hesabatının başqa hissəsində açıqlanmalıdır",
+      "Dolayı metodda əməliyyat fəaliyyətinə daxil edilir, birbaşa metodda çıxarılır",
+      "Yalnız investisiya fəaliyyəti bölməsində qeyd olunmalıdır",
+      "Maliyyə fəaliyyəti bölməsində netto-əsasda göstərilməlidir",
+      "Heç bir hesabat formasında və ya qeydlərdə açıqlanmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "238.",
+    "question": "Pul vəsaitlərinin və onların ekvivalentlərinin maddələri arasındakı pul axınları (məsələn, artıq pul vəsaitlərinin pul ekvivalentlərinə investisiya edilməsi) niyə pul vəsaitlərinin hərəkəti haqqında hesabatda dövriyyəyə daxil edilmir?",
+    "options": [
+      "Çünki bu komponentlər əməliyyat, investisiya və maliyyə fəaliyyətinin deyil, pul vəsaitlərinin idarə edilməsinin bir hissəsidir",
+      "Çünki bu əməliyyatlar vergidən azaddır",
+      "Çünki onların məbləği həmişə əhəmiyyətsiz olur",
+      "Çünki onlar yalnız ilin sonunda bir dəfə qeydə alınır",
+      "Çünki bu əməliyyatlar xarici valyuta məzənnəsinə təsir etmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "239.",
+    "question": "Dövr ərzində ödənilən faizlərin məbləği ilə bağlı açıqlama tələbi hansıdır?",
+    "options": [
+      "Mənfəət/zərərdə xərc kimi tanınmasından və ya MHBS 23-ə uyğun kapitallaşdırılmasından asılı olmayaraq ödənilən faizlərin ümumi məbləği açıqlanmalıdır",
+      "Yalnız mənfəət və zərərdə xərc kimi tanınan faizlər açıqlanmalıdır",
+      "Yalnız kapitallaşdırılan faizlər investisiya bölməsində göstərilməlidir",
+      "Ödənilən faizlər yalnız əsas borcla birlikdə bir sətirdə göstərilməlidir",
+      "Faiz ödənişləri qeyri-pul əməliyyatı hesab edildiyi üçün açıqlanmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "240.",
+    "question": "İnvestisiya fəaliyyəti üzrə məsrəflərin təsnifatı ilə bağlı hansı müddəa doğrudur?",
+    "options": [
+      "Yalnız maliyyə vəziyyəti haqqında hesabatda aktivin tanınmasına gətirib çıxaran məsrəflər investisiya fəaliyyəti kimi təsnifləşdirilməlidir",
+      "Bütün elmi-tədqiqat və reklam xərcləri investisiya fəaliyyəti kimi təsnifləşdirilməlidir",
+      "Törəmə təşkilatlar üzərində nəzarətin əldə edilməsi maliyyə fəaliyyəti kimi təsnifləşdirilməlidir",
+      "Pay kapitalına edilmiş bütün imtiyazlı səhmlər istisnasız olaraq investisiya fəaliyyətinə aid edilir",
+      "Gələcəkdə gəlir gətirməyən bütün cari təmir məsrəfləri investisiya fəaliyyətinə daxildir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "241.",
+    "question": "Bizneslərin birləşdirilməsi üzrə əməliyyatların uçotu və hesabatının tərtib edilməsi əsasən hansı beynəlxalq standartla tənzimlənir?",
+    "options": [
+      "MHBS (IFRS) 3",
+      "MHBS (IAS) 12",
+      "MHBS (IAS) 19",
+      "MHBS (IFRS) 5",
+      "MHBS (IFRS) 9"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "242.",
+    "question": "Konsolidə edilmiş maliyyə hesabatlılığının hazırlanması və təqdim edilməsinin əsas prinsipləri hansı standartda əks olunur?",
+    "options": [
+      "MHBS (IFRS) 10",
+      "MHBS (IFRS) 3",
+      "MHBS (IAS) 37",
+      "MHBS (IAS) 38",
+      "MHBS (IFRS) 2"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "243.",
+    "question": "Əldəedənin əldəedilmə obyekti üzərində nəzarəti ələ aldığı tarix necə adlanır?",
+    "options": [
+      "Əldəedilmə tarixi",
+      "Qiymətləndirilmə dövrü",
+      "Bağlanma sonrakı dövr",
+      "Konsolidə dövrü",
+      "Ləğvetmə tarixi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "244.",
+    "question": "Bizneslərin birləşdirilməsi zamanı yaranan identifikasiyalaşdırılmayan və ayrıca tanınmayan gələcək iqtisadi faydalar nə adlanır?",
+    "options": [
+      "Qudvil",
+      "Nəzarətetməyən iştirak payı",
+      "Şərti öhdəlik",
+      "Emissiya gəliri",
+      "Kompensasiyaedici aktiv"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "245.",
+    "question": "Törəmə təşkilatın xüsusi kapitalında ana təşkilata birbaşa və ya dolayı şəkildə aid olmayan pay necə adlanır?",
+    "options": [
+      "Nəzarətetməyən iştirak payı",
+      "Qrup ehtiyatı",
+      "Şərti ödəniş",
+      "Geri əldə edilmiş hüquq",
+      "Qarşılıqlı pay"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "246.",
+    "question": "Fiziki əsasa malik olmayan identifikasiyalaşdırılan qeyri-monetar aktiv hansıdır?",
+    "options": [
+      "Qeyri-maddi aktiv",
+      "Pul vəsaiti",
+      "Ehtiyatlar",
+      "Debitor borcu",
+      "Qudvil"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "247.",
+    "question": "Konsolidə edilmiş maliyyə hesabatında ana təşkilat və onun törəmə təşkilatları birlikdə necə adlanır?",
+    "options": [
+      "Qrup",
+      "Qarşılıqlı müəssisə",
+      "İnvestisiya fondu",
+      "Agentlik",
+      "Filial şəbəkəsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "248.",
+    "question": "Aşağıdakı hallardan hansı MHBS (IFRS) 3-ün tətbiq sferasına daxil deyil?",
+    "options": [
+      "Ümumi nəzarət altında olan təşkilatların birləşdirilməsi",
+      "İki müstəqil biznesin müqavilə yolu ilə birləşməsi",
+      "Mərhələlərlə nəzarətin əldə edilməsi",
+      "Ödəniş verilmədən nəzarətin ələ alınması",
+      "Bərabərlərin birləşməsi adlanan əməliyyat"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "249.",
+    "question": "Bizneslərin birləşdirilməsi zamanı əldəedilmə ilə əlaqədar çəkilən məsləhət və hüquqi xidmət haqları necə uçota alınmalıdır?",
+    "options": [
+      "Xidmət alındığı və məsrəf çəkildiyi dövrdə xərc kimi tanınır",
+      "Qudvilin tərkibinə daxil edilir",
+      "Əldə edilmiş əsas vəsaitlərin dəyərinə əlavə olunur",
+      "Sair məcmu gəlir kimi kapitalda saxlanılır",
+      "Nəzarətetməyən iştirak payından çıxılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "250.",
+    "question": "İnvestorun investisiya obyektinə nəzarət etməsi üçün hansı meyarlar eyni vaxtda mövcud olmalıdır?",
+    "options": [
+      "Səlahiyyətlər, dəyişkən gəlirlərə məruz qalma/hüquq və səlahiyyətlə gəlirə təsir imkanı",
+      "Yalnız 50%-dən çox səhm və ümumi uçot siyasəti",
+      "Yalnız dividend almaq hüququ və birgə idarəetmə",
+      "Yalnız qanuni müqavilə və ləğvetmə hüququ",
+      "Yalnız agent səlahiyyəti və sabit komissiya gəliri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "251.",
+    "question": "Əldəedilmə tarixinə əldəedən tərəfindən verilmiş kompensasiyaedici aktivin ədalətli dəyəri tanınarkən əlavə qiymətləndirilmiş rezerv yaradılmalıdır?",
+    "options": [
+      "Xeyr, qeyri-müəyyənliklər ədalətli dəyərə daxil edilir və ayrıca rezerv tələb olunmur",
+      "Bəli, həmişə 10% məbləğində ümidsiz borc rezervi yaradılır",
+      "Bəli, yalnız satıcı dövlət təşkilatı olduqda yaradılır",
+      "Xeyr, kompensasiyaedici aktiv ümumiyyətlə əldəedilmə tarixində tanınmır",
+      "Bəli, və rezerv birbaşa qudvilə əlavə olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "252.",
+    "question": "Konsolidə edilmiş maliyyə hesabatında ana və törəmə təşkilatın hesabat dövrünün sonu tarixləri fərqli olduqda, aralarındakı vaxt fərqi ən çox nə qədər ola bilər?",
+    "options": [
+      "Üç aydan artıq olmamalıdır",
+      "Altı aydan artıq olmamalıdır",
+      "On iki aydan artıq olmamalıdır",
+      "Heç bir fərqə yol verilmir, mütləq eyni gün olmalıdır",
+      "Bir aydan artıq olmamalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "253.",
+    "question": "Qrupdaxili əməliyyatlar nəticəsində ehtiyatların və ya əsas vəsaitlərin tərkibində tanınmış reallaşdırılmamış mənfəət konsolidə zamanı necə emal olunur?",
+    "options": [
+      "Tamamilə çıxarılır (eliminasiya edilir)",
+      "Yalnız ana təşkilatın mənfəətində saxlanılır",
+      "Nəzarətetməyən iştirak payına aid edilir",
+      "Qudvilin balans dəyərinə əlavə edilir",
+      "Sair məcmu gəlir kimi təsnifləşdirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "254.",
+    "question": "Bizneslərin birləşdirilməsi zamanı əldəedilmə tarixində nəzarətetməyən iştirak payının (NİP) əsas ölçmə üsullarından biri hansıdır?",
+    "options": [
+      "Əldəedilmə obyektinin identifikasiyalaşdırılan xalis aktivlərindəki proporsional pay",
+      "Tarixi maya dəyəri minus 50% amortizasiya",
+      "Yalnız ana şirkətin buraxdığı səhmlərin nominal dəyəri",
+      "Gələcək beş ilin proqnozlaşdırılan dividendlərinin cəmi",
+      "Yalnız ləğvetmə dəyərinin yarısı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "255.",
+    "question": "Əldəedilmə tarixinə tanınmış şərti öhdəlik ilkin tanınmadan sonra (tənzimlənməyib, ləğv edilməyib və vaxtı keçməyibsə) hansı məbləğlə qiymətləndirilməlidir?",
+    "options": [
+      "MHBS (IAS) 37 üzrə məbləğ ilə MHBS (IFRS) 15 üzrə yığım amortizasiya çıxılmış ilkin məbləğdən böyük olanı ilə",
+      "Həmişə yalnız ilkin ədalətli dəyəri ilə",
+      "Həmişə yalnız MHBS (IAS) 37 üzrə hesablanan məbləğlə",
+      "Əldəedilmə tarixindəki qudvil məbləği ilə",
+      "Yalnız nominal dəyəri ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "256.",
+    "question": "Bizneslərin mərhələlərlə (addım-addım) birləşdirilməsi zamanı əldəedənin əvvəllər sahib olduğu payın dəyişikliyi əvvəlki dövrlərdə sair məcmu gəlirdə (SMG) tanınmışdısa, nəzarət ələ alındıqda bu məbləğ necə tanınır?",
+    "options": [
+      "Sair məcmu gəlirin tərkibində həmin əsasda tanınmaqda davam edir",
+      "Dərhal qudvilin azaldılmasına yönəldilir",
+      "Nəzarətetməyən iştirak payına köçürülür",
+      "Avtomatik olaraq bölüşdürülməmiş mənfəətə silinir",
+      "Yalnız vergi xərci kimi əks etdirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "257.",
+    "question": "Əldəedilmə tarixindən sonra şərti ödənişin ədalətli dəyərindəki dəyişiklik əldəedilmə tarixindəki faktlara əsaslanan qiymətləndirmə korrektəsi deyilsə (məsələn, plan üzrə mənfəət hədəfinə çatılıbsa), nə baş verir?",
+    "options": [
+      "Xüsusi kapital kimi təsnifləşdirilmişdirsə yenidən qiymətləndirilmir, digər hallarda mənfəət və ya zərərdə tanınır",
+      "Həmişə qudvilin məbləğinə əlavə edilir və ya ondan çıxılır",
+      "Həmişə sair məcmu gəlirdə (SMG) uçota alınır",
+      "Qiymətləndirilmə dövrü bitmədən heç bir uçot əməliyyatı aparılmır",
+      "Yalnız gələcək dövrün gəlirlərindən çıxılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "258.",
+    "question": "Ana təşkilat törəmə təşkilat üzərində nəzarəti itirdikdə, keçmiş törəmə təşkilata edilmiş investisiyanın qalığı hansı tarixə və hansı dəyərlə tanınır?",
+    "options": [
+      "Nəzarətin itirildiyi tarixə ədalətli dəyərlə",
+      "İlkin əldəedilmə tarixindəki balans dəyərlə",
+      "Keçmiş törəmə təşkilatın ləğvetmə dəyəri ilə",
+      "Yalnız nominal səhm dəyəri ilə",
+      "Əvvəlki hesabat ilinin sonundakı xalis aktiv payı ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "259.",
+    "question": "Səsin potensial hüquqları mövcud olduqda, konsolidə edilmiş hesabatda mənfəət/zərər və kapital dəyişikliklərinin bölüşdürülməsi hansı əsasda aparılır?",
+    "options": [
+      "Əsasən mövcud sahibolma paylarına əsasən, lakin IFRS 10 bənd 90-dakı halda cari gəlirə şərik edən potensial hüquqlar da nəzərə alınır",
+      "Həmişə bütün potensial səhmlərin icra edildiyi fərz edilərək",
+      "Potensial hüquqlar heç bir halda nəzərə alınmır",
+      "Yalnız nəzarətetməyən iştirak payının razılığı ilə müəyyən edilir",
+      "Yalnız ana təşkilatın bölüşdürülməmiş mənfəəti əsasında hesablanır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "260.",
+    "question": "Əldəedənin gələcəkdə çəkilməsi məcburi olmayan məsrəfləri (məsələn, əldəedilən obyektin fəaliyyətindən çıxmaq planı və ya işçilərin yerdəyişməsi xərcləri) əldəedilmə tarixində necə uçota alınmalıdır?",
+    "options": [
+      "Əldəedilmə metodunda öhdəlik kimi tanınmamalı, birləşmədən sonra müvafiq standartlara uyğun tanınmalıdır",
+      "Əldəedilmə tarixində birbaşa qudvilin tərkibinə daxil edilməlidir",
+      "Əldə edilmiş əsas vəsaitlərin dəyərini artırmalıdır",
+      "Nəzarətetməyən iştirak payının azalması kimi göstərilməlidir",
+      "Əldəedilmə tarixində xalis aktivlərin tərkibindən çıxarılmalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "261.",
+    "question": "Uçot siyasətindəki dəyişikliklər, mühasibat qiymətləndirilmələrindəki dəyişikliklər və əvvəlki dövrlərin səhvləri hansı beynəlxalq standartla tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 8",
+      "MHBS (IAS) 1",
+      "MHBS (IAS) 10",
+      "MHBS (IAS) 12",
+      "MHBS (IAS) 37"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "262.",
+    "question": "Hesabat dövrünün bitdiyi tarixlə maliyyə hesabatının buraxılış üçün təsdiq edildiyi tarix arasındakı hadisələr hansı standartda tənzimlənir?",
+    "options": [
+      "MHBS (IAS) 10",
+      "MHBS (IAS) 8",
+      "MHBS (IAS) 16",
+      "MHBS (IAS) 19",
+      "MHBS (IFRS) 3"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "263.",
+    "question": "Yeni uçot siyasətinin əməliyyatlara sanki həmişə tətbiq edildiyi kimi tətbiq edilməsi necə adlanır?",
+    "options": [
+      "Retrospektiv tətbiq",
+      "Perspektiv tətbiq",
+      "Retrospektiv düzəliş",
+      "Əhəmiyyətlilik",
+      "Ardıcıllıq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "264.",
+    "question": "Əvvəlki dövrlərin səhvlərinin düzəldilməsi zamanı məlumatların sanki səhv heç vaxt buraxılmamış kimi korrektə edilməsi nədir?",
+    "options": [
+      "Retrospektiv düzəliş",
+      "Perspektiv tətbiq",
+      "Retrospektiv tətbiq",
+      "Yenidənqiymətləndirmə",
+      "Ehtiyatlılıq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "265.",
+    "question": "Aşağıdakılardan hansı mətndə mühasibat qiymətləndirilməsi nümunəsi kimi qeyd olunur?",
+    "options": [
+      "Ümidsiz borclar",
+      "Vergi dərəcəsi",
+      "Nizamnamə kapitalı",
+      "Direktorlar şurasının qərarı",
+      "Tənzimləyici orqan"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "266.",
+    "question": "Təşkilat MHBS (IAS) 8-ə əsasən uçot siyasətində hansı halda dəyişiklik edə bilər?",
+    "options": [
+      "Dəyişiklik MHBS tərəfindən tələb olunduqda və ya daha etibarlı və münasib informasiya verdikdə",
+      "Yalnız rəhbərliyin istəyi ilə",
+      "Hər ilin əvvəlində mütləq qaydada",
+      "Yalnız vergi orqanının göstərişi ilə",
+      "Heç bir halda dəyişiklik edilə bilməz"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "267.",
+    "question": "Hesabat dövrü qurtardıqdan sonra pay sahiblərinə elan edilən dividendlər hesabat dövrünün sonuna necə tanınmalıdır?",
+    "options": [
+      "Öhdəlik kimi tanınmamalı, Qeydlərdə açıqlanmalıdır",
+      "Qısamüddətli öhdəlik kimi",
+      "Xüsusi kapitaldan birbaşa çıxılmalıdır",
+      "Keçmiş illərin zərəri kimi yazılmalıdır",
+      "Gələcək dövrün gəliri kimi göstərilməlidir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "268.",
+    "question": "Xüsusi olaraq əməliyyata tətbiq edilən MHBS olmadıqda, rəhbərlik uçot siyasətini müəyyən edərkən hansı ardıcıllıqla mənbələrə baxmalıdır?",
+    "options": [
+      "Əvvəl oxşar və əlaqəli məsələlərə toxunan MHBS tələbləri, sonra Konseptual əsaslardakı tərif və kriteriyalar",
+      "Əvvəl sahəvi praktika, sonra MHBS tələbləri",
+      "Əvvəl Konseptual əsaslar, sonra xarici ölkə qanunları",
+      "Yalnız daxili uçot əmrinə əsasən",
+      "Yalnız vergi məcəlləsinə əsasən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "269.",
+    "question": "Uçot siyasətindəki dəyişikliyi mühasibat qiymətləndirilməsindəki dəyişiklikdən fərqləndirmək çətin olduqda necə uçota alınmalıdır?",
+    "options": [
+      "Mühasibat qiymətləndirilməsində dəyişiklik kimi",
+      "Uçot siyasətində dəyişiklik kimi",
+      "Əvvəlki dövrün səhvi kimi",
+      "Qeyri-korrektəedici hadisə kimi",
+      "Maliyyə hesabatından çıxarılaraq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "270.",
+    "question": "Aşağıdakı hallardan hansı uçot siyasətində dəyişiklik SAYILMIR?",
+    "options": [
+      "Əvvəl olmamış və ya əhəmiyyətli olmamış əməliyyatlara uçot siyasətinin tətbiqi",
+      "Könüllü olaraq daha etibarlı uçot metoduna keçid",
+      "Yeni MHBS-in tətbiqi nəticəsində metodun dəyişməsi",
+      "Qiymətləndirmə bazasının dəyişməsi",
+      "MHBS-in keçid müddəalarına əsasən dəyişiklik"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "271.",
+    "question": "Hesabat dövrü bitdikdən sonra alıcının müflis olması ticarət debitor borcuna münasibətdə necə qiymətləndirilir?",
+    "options": [
+      "Korrektəedici hadisə kimi debitor borcunun xalis balans dəyəri korrektə edilir",
+      "Qeyri-korrektəedici hadisə kimi yalnız Qeydlərdə göstərilir",
+      "Gələcək ilin səhvi kimi saxlanılır",
+      "Şərti aktiv kimi tanınır",
+      "Heç bir təsir göstərmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "272.",
+    "question": "Əvvəlki dövrlərin aşkar olunmuş əhəmiyyətli səhvləri maliyyə hesabatında necə düzəldilməlidir?",
+    "options": [
+      "Retrospektiv düzəliş yolu ilə müqayisəli məlumatları və ya açılış qalıqlarını yenidən hesablamaqla",
+      "Cari ilin mənfəət və zərər hesabatına xərc kimi daxil edilməklə",
+      "Yalnız növbəti audit zamanı qeyd edilməklə",
+      "Ehtiyat fondunun hesabına silinməklə",
+      "Gələcək dövrə perspektiv tətbiq edilməklə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "273.",
+    "question": "Hesabat dövrünün bitməsindən sonra, lakin hesabatın buraxılışa təsdiq edilməsindən əvvəl investisiyaların bazar dəyərinin düşməsi hansı hadisədir?",
+    "options": [
+      "Qeyri-korrektəedici hadisə",
+      "Korrektəedici hadisə",
+      "Riyazi səhv",
+      "Uçot siyasətində dəyişiklik",
+      "Fəaliyyətin dayandırılması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "274.",
+    "question": "Əgər təşkilat buraxılmış, lakin hələ qüvvəyə minməmiş yeni MHBS-i tətbiq etmirsə, MHBS (IAS) 8-in 30-cu bəndinə əsasən nəyi açıqlamalıdır?",
+    "options": [
+      "Həmin faktı və ilkin tətbiq dövründə maliyyə hesabatına mümkün təsirin qiymətləndirilməsi üçün məlum və ya əsaslı məlumatı",
+      "Heç bir məlumat açıqlamır",
+      "Yalnız rəhbərin adını",
+      "Yalnız vergi güzəştlərini",
+      "Yalnız ötən ilin balansını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "275.",
+    "question": "28 fevralda ilkin layihə bitir, 18 martda direktorlar şurası buraxılışa təsdiq edir, 19 martda mənfəət elan olunur, 15 mayda səhmdarlar təsdiq edir. Maliyyə hesabatı buraxılışa hansı tarixdə təsdiq edilmiş sayılır?",
+    "options": [
+      "18 mart",
+      "28 fevral",
+      "19 mart",
+      "15 may",
+      "17 may"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "276.",
+    "question": "Retrospektiv tətbiq və ya retrospektiv düzəlişin praktiki olaraq həyata keçirilməsi hansı halda qeyri-mümkün sayılır?",
+    "options": [
+      "Əhəmiyyətli kəmiyyət qiymətləndirilmələri tələb olunduqda və məlumatı obyektiv fərqləndirmək mümkün olmadıqda",
+      "Dəyişiklik rəhbərliyin xoşuna gəlmədikdə",
+      "Mühasib əlavə vaxt sərf etməli olduqda",
+      "Sənədlər arxivdə yerləşdikdə",
+      "Maliyyə ili 31 dekabrda bitdikdə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "277.",
+    "question": "Bütün əvvəlki dövrlər üzrə kumulyativ təsiri cari dövrün əvvəlinə müəyyən etmək praktiki cəhətdən mümkün olmadıqda, təşkilat hansı addımı atmalıdır?",
+    "options": [
+      "Tətbiqin praktiki mümkün olduğu ən erkən dövrün əvvəlindən perspektiv tətbiq etməlidir",
+      "Uçot siyasətini dəyişməkdən tam imtina etməlidir",
+      "Yalnız sonuncu ayın məlumatını dəyişməlidir",
+      "Bütün əvvəlki hesabatları ləğv etməlidir",
+      "Dəyişikliyi bölüşdürülməmiş mənfəətə yazmamalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "278.",
+    "question": "Əgər hesabat dövrü qurtardıqdan sonra fəaliyyətin fasiləsizliyi fərziyyəsinin yersiz olduğu müəyyən edilərsə, nə baş verməlidir?",
+    "options": [
+      "Mühasibat uçotu metodları fundamental şəkildə dəyişdirilməlidir",
+      "Hesabat əvvəlki qaydada fasiləsizlik prinsipi ilə tərtib olunur",
+      "Yalnız Qeydlərdə kiçik cümlə əlavə olunur",
+      "Dəyişiklik yalnız gələn il nəzərə alınır",
+      "Səhmlərin nominal dəyəri artırılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "279.",
+    "question": "Amortizasiya olunan aktivin faydalı istifadə müddətinin hesabi qiymətləndirilməsində dəyişiklik mənfəət və zərərə necə təsir edir?",
+    "options": [
+      "Cari dövrün və aktivin qalan faydalı istifadə müddəti ərzində gələcək dövrlərin amortizasiya xərclərinə təsir edir",
+      "Yalnız əvvəlki dövrün mənfəətini dəyişdirir",
+      "Yalnız xüsusi kapitalı dəyişdirir, mənfəət və zərərə təsir etmir",
+      "Yalnız sonuncu ildə xərc kimi tanınır",
+      "Aktivin ilkin dəyərini sıfırlayır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "280.",
+    "question": "Maliyyə hesabatında müəyyən təqdimedilmə məqsədinə çatmaq üçün bilərəkdən səhvlər (əhəmiyyətli və ya əhəmiyyətsiz) buraxılarsa, nəticə nə olur?",
+    "options": [
+      "Hesabat MHBS-ə uyğun gəlmir",
+      "Hesabat standartlara tam uyğun sayılır",
+      "Yalnız əhəmiyyətsiz səhvlər üzrə düzəliş tələb olunmur",
+      "Dəyişiklik gələcək dövrün qiymətləndirməsi sayılır",
+      "Hesabat yalnız vergi məqsədləri üçün etibarlı olur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "281.",
+    "question": "Ümumi təyinatlı maliyyə hesabatlarının təqdim edilməsinin başlıca məqsədi nədir?",
+    "options": [
+      "Mövcud və potensial investorları, borcverənləri və digər kreditorları təşkilat haqqında faydalı informasiya ilə təmin etmək",
+      "Yalnız vergi orqanlarına illik gəlirlər barədə məlumat vermək",
+      "Rəqib şirkətlərin bazar payını hesablamaq",
+      "Yalnız təşkilatın işçilərinin əməkhaqqı fondunu müəyyən etmək",
+      "Dövlət büdcəsinin kəsirini proqnozlaşdırmaq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "282.",
+    "question": "Aşağıdakılardan hansı maliyyə hesabatının təhlili metodlarına aid deyil?",
+    "options": [
+      "İnflyasiya təhlili metodu",
+      "Üfüqi (trend) təhlil metodu",
+      "Şaquli təhlil metodu",
+      "Müqayisəli təhlil metodu",
+      "Maliyyə əmsalları metodu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "283.",
+    "question": "Müəssisənin öz maliyyə öhdəliklərini vaxtında və tam həcmdə ödəmə qabiliyyəti necə adlanır?",
+    "options": [
+      "Tədiyyə qabiliyyəti",
+      "Rentabellik",
+      "İşgüzar aktivlik",
+      "Bazar aktivliyi",
+      "Məcmu gəlir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "284.",
+    "question": "Hesabatın hər bir maddəsinin məbləğinin həmin hesabatın yekun məbləğində xüsusi çəkisinin faiz şəklində müəyyən edilməsi hansı təhlil metodudur?",
+    "options": [
+      "Şaquli (struktur) təhlil metodu",
+      "Üfüqi təhlil metodu",
+      "Trend təhlil metodu",
+      "Müqayisəli təhlil metodu",
+      "Faktor təhlili metodu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "285.",
+    "question": "Maliyyə təhlilində istifadə olunan maliyyə əmsalları adətən neçə qrupa bölünür?",
+    "options": [
+      "5 qrupa",
+      "2 qrupa",
+      "3 qrupa",
+      "4 qrupa",
+      "7 qrupa"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "286.",
+    "question": "Sərbəst pul axını (SPA) nə zaman yaranır?",
+    "options": [
+      "Pul vəsaitlərinin daxilolmaları ilə xaricolmaları arasındakı fərq müsbət olduqda",
+      "Xalis mənfəət sıfıra bərabər olduqda",
+      "Aktivlər öhdəliklərdən az olduqda",
+      "Yalnız kredit cəlb edildikdə",
+      "Amortizasiya ayırmaları dayandırıldıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "287.",
+    "question": "Şirkətin ayrı-ayrı aktivlərinin balans dəyərini itirmədən pul formasına çevrilməsi qabiliyyəti necə adlanır?",
+    "options": [
+      "Likvidlik",
+      "Maliyyə sabitliyi",
+      "Müstəqillik əmsalı",
+      "Trend",
+      "Kapitalın hərəkəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "288.",
+    "question": "Qərb ölkələrinin praktikasına əsasən, üfüqi və ya trend təhlilini ən azı neçə il üçün aparmaq məqsədəuyğundur?",
+    "options": [
+      "3-5 il",
+      "1-2 il",
+      "6-8 il",
+      "10-12 il",
+      "Yalnız 1 rüb"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "289.",
+    "question": "Trend təhlili aparılarkən maliyyə hesabatının sonrakı dövrlər üçün olan maddələri nəyə nisbətən indeks şəklində əks etdirilir?",
+    "options": [
+      "Seçilmiş baza ilinin göstəricilərinə",
+      "Sahə üzrə orta göstəriciyə",
+      "Rəqib şirkətin göstəricisinə",
+      "Büdcə (plan) göstəricilərinə",
+      "Yalnız cari aktivlərin məbləğinə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "290.",
+    "question": "Xarici ədəbiyyatlarda müqayisəli təhlil başqa hansı adla ifadə edilir?",
+    "options": [
+      "Sahəvi təhlil",
+      "Struktur təhlil",
+      "Dinamik təhlil",
+      "Mütləq təhlil",
+      "Balans təhlili"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "291.",
+    "question": "Məcmu aktivlərdə kapitalın xüsusi çəkisini müəyyən edən göstərici hansıdır?",
+    "options": [
+      "Müstəqillik əmsalı",
+      "Mütləq likvidlik əmsalı",
+      "Cari tədiyyə qabiliyyəti əmsalı",
+      "İşgüzar aktivlik əmsalı",
+      "Bazar aktivliyi əmsalı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "292.",
+    "question": "Səhmdar cəmiyyətləri şəklində olan şirkətlər bir səhmə düşən mənfəət barədə informasiyanı hansı iki kəmiyyət üzrə açıqlamalıdırlar?",
+    "options": [
+      "Bir səhmə baza mənfəəti (zərəri) və bir səhmə ayrılmış mənfəət (zərər) üzrə",
+      "Ümumi mənfəət və xalis mənfəət üzrə",
+      "Vergidən əvvəlki və vergidən sonrakı mənfəət üzrə",
+      "Əməliyyat mənfəəti və maliyyə mənfəəti üzrə",
+      "İllik və rüblük mənfəət üzrə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "293.",
+    "question": "Mətnə əsasən, hansı halda pul xaricolmaları mənfi hal kimi deyil, müsbət hal kimi qiymətləndirilməlidir?",
+    "options": [
+      "Pul xaricolmaları investisiya qoyulması ilə əlaqədar olduqda",
+      "Vergilər vaxtından əvvəl ödənildikdə",
+      "Əməkhaqqı xərcləri artdıqda",
+      "Cərimə və sanksiyalar ödənildikdə",
+      "Bank kreditləri üzrə faizlər artdıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "294.",
+    "question": "Hansı əmsal təcili öhdəliklərin hansı hissəsinin cari aktivlərlə ödənilə biləcəyini göstərir?",
+    "options": [
+      "Mütləq likvidlik əmsalı",
+      "Cari tədiyyə qabiliyyəti əmsalı",
+      "Aralıq tədiyyə qabiliyyəti əmsalı",
+      "Maliyyə sabitliyi əmsalı",
+      "Rentabellik əmsalı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "295.",
+    "question": "Mətnə əsasən, tədiyyə qabiliyyətinin yüksək səviyyəsi nəyə dəlalət etmir və dövriyyə aktivlərinin likvidlik səviyyəsini nə aşağı salır?",
+    "options": [
+      "Vəsaitlərin dövriyyə aktivlərinə qoyuluşunun səmərəli olduğuna dəlalət etmir; mal-material qiymətlilərinin artıq ehtiyatları və ümidsiz debitor borclarının mövcudluğu likvidliyi aşağı salır",
+      "Uzunmüddətli kreditlərin vaxtında ödənilməsinə dəlalət etmir; nizamnamə kapitalının azlığı likvidliyi aşağı salır",
+      "Şirkətin müflisləşmədən sığortalanmasına dəlalət etmir; əsas vəsaitlərin köhnəlməsi likvidliyi aşağı salır",
+      "İnvestorların cəlb edilməsinə dəlalət etmir; qeyri-maddi aktivlərin çoxluğu likvidliyi aşağı salır",
+      "Vergi öhdəliklərinin yerinə yetirilməsinə dəlalət etmir; nizamnamə kapitalının artması likvidliyi aşağı salır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "296.",
+    "question": "Sərbəst pul axını (SPA) ilə xalis mənfəət arasındakı əsas fərq nədən ibarətdir?",
+    "options": [
+      "Xalis mənfəətin artımı öz əksini xüsusi kapitalda tapırsa, SPA öz əksini yalnız pul vəsaitlərində tapır",
+      "SPA yalnız vergilərdən əvvəl hesablanır, xalis mənfəət isə vergilərdən sonra",
+      "SPA-nın artımı xüsusi kapitalda, xalis mənfəətin artımı isə əsas vəsaitlərdə əks olunur",
+      "Xalis mənfəət yalnız pul daxilolmaları ilə xaricolmaları arasındakı fərqdir, SPA isə bütün gəlir və xərclərin fərqidir",
+      "SPA ilə xalis mənfəət arasında heç bir metodoloji fərq yoxdur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "297.",
+    "question": "Verilmiş düsturlara əsasən EBITDA və FCF (SPA) necə hesablanır?",
+    "options": [
+      "EBITDA = Xalis əməliyyat mənfəəti + ödənilməli faizlər + mənfəət vergisi + amortizasiya və qiymətdəndüşmə; FCF = EBITDA – mənfəət vergisi – investisiyalar ± cari xalis aktivlərdə dəyişiklik",
+      "EBITDA = Xalis mənfəət – faizlər – vergilər; FCF = EBITDA + investisiyalar",
+      "EBITDA = Ümumi gəlir – amortizasiya; FCF = EBITDA – dividendlər – kreditlər",
+      "EBITDA = Xalis əməliyyat mənfəəti – amortizasiya; FCF = EBITDA + mənfəət vergisi – cari aktivlər",
+      "EBITDA = Kapital + öhdəliklər; FCF = EBITDA – xalis mənfəət"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "298.",
+    "question": "Azərbaycan Respublikası Maliyyə Nazirliyinin 30 yanvar 2017-ci il tarixli Qaydalarında təsdiq edilmiş maliyyə hesabatları formalarına hansılar daxildir?",
+    "options": [
+      "Maliyyə vəziyyəti haqqında hesabat; Mənfəət və ya zərər və digər məcmu gəlir haqqında hesabat (funksiyalar və xüsusiyyətlər üzrə); Kapitalda dəyişikliklər haqqında hesabat; Pul vəsaitlərinin hərəkəti haqqında hesabat (dolayı və birbaşa metod)",
+      "Yalnız Balans hesabatı və Vergi bəyannaməsi",
+      "Maliyyə vəziyyəti haqqında hesabat, Kassa kitabı, Əməkhaqqı cədvəli",
+      "Mənfəət və zərər haqqında hesabat, İstehsal xərcləri smetası, İnventarizasiya aktı",
+      "Kapitalda dəyişikliklər haqqında hesabat, Debitor və kreditor borcların üzləşmə aktı, Audit rəyi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "299.",
+    "question": "Şirkətlərin maliyyə sabitliyi göstəriciləri hansı məqsədə xidmət edir və iqtisadi ədəbiyyatlarda başqa hansı adlarla tanınır?",
+    "options": [
+      "Uzunmüddətli öhdəlikləri ödəmək qabiliyyətini əks etdirərək investor və kreditorların qorunması səviyyəsini qiymətləndirir; \"kapitalın və tədiyyə qabiliyyətinin quruluşu göstəriciləri\" və ya \"aktivlərin mənbələrinin idarə edilməsi əmsalları\" adlanır",
+      "Qısamüddətli öhdəliklərin ödənilməsini ölçür; \"likvidlik əmsalları\" adlanır",
+      "Səhmlərin bazar qiymətini müəyyən edir; \"birja əmsalları\" adlanır",
+      "İşçilərin əmək məhsuldarlığını ölçür; \"əməliyyat səmərəliliyi əmsalları\" adlanır",
+      "Ehtiyatların dövriyyə sürətini ölçür; \"aktivlərin idarə olunması əmsalları\" adlanır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "300.",
+    "question": "Üfüqi təhlil zamanı nisbi dəyişmə (%-lə) hansı düsturla hesablanır və bu təhlilin bütün növləri nə ilə tamamlanmalıdır?",
+    "options": [
+      "(Mütləq dəyişmə : Əvvəlki kəmiyyət) x 100; ayrı-ayrı faktorların təsirinin tədqiqi ilə tamamlanmalıdır",
+      "(Əvvəlki kəmiyyət : Cari kəmiyyət) x 100; şaquli təhlillə tamamlanmalıdır",
+      "(Cari kəmiyyət + Əvvəlki kəmiyyət) : 2; audit yoxlaması ilə tamamlanmalıdır",
+      "(Mütləq dəyişmə : Cari kəmiyyət) x 100; müqayisəli təhlillə tamamlanmalıdır",
+      "(Cari kəmiyyət – Əvvəlki kəmiyyət) : 100; bazar aktivliyinin qiymətləndirilməsi ilə tamamlanmalıdır"
+    ],
+    "answer": "A"
+  }
+];
+
+
+const PART_SIZE = 50;
+const answerMap = { A: 0, B: 1, C: 2, D: 3, E: 4 };
+const sourceQuestions = questions.map((q, index) => ({
+  ...q,
+  number: q.number || `${index + 1}.`,
+  options: [...q.options]
+}));
+
+const portionScreen = document.getElementById("portion-screen");
+const portionGrid = document.getElementById("portion-grid");
+const portionCopy = document.getElementById("portion-copy");
+const quizScreen = document.getElementById("quiz-screen");
+const feed = document.getElementById("question-feed");
+const progress = document.getElementById("progress");
+const scoreCounter = document.getElementById("score-counter");
+const mainMenuLink = document.getElementById("main-menu-link");
+const quizTitle = document.getElementById("quiz-title");
+const portionEyebrow = document.getElementById("portion-eyebrow");
+const portionHeading = document.getElementById("portion-heading");
+
+let activeQuestions = [];
+let selectedPortion = null;
+let userAnswers = [];
+let score = 0;
+let activeIndex = 0;
+let furthestUnlocked = 0;
+let resultRendered = false;
+let scrollTimer = null;
+let audioContext = null;
+let flashLayer = null;
+let skipToast = null;
+let lastSkipEffectAt = 0;
+
+function applyConfig() {
+  document.title = QUIZ_CONFIG.pageTitle || `${QUIZ_CONFIG.quizName} Quiz`;
+  mainMenuLink.href = QUIZ_CONFIG.homeUrl;
+  mainMenuLink.textContent = QUIZ_CONFIG.homeLabel;
+  quizTitle.textContent = QUIZ_CONFIG.quizName;
+  portionEyebrow.textContent = QUIZ_CONFIG.portionEyebrow;
+  portionHeading.textContent = QUIZ_CONFIG.portionHeading;
+}
+
+mainMenuLink.addEventListener("click", playActionSound);
+
+function shuffleArray(array) {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+
+function buildPortions() {
+  if (sourceQuestions.length <= PART_SIZE) {
+    return [{ label: "Full", start: 0, end: sourceQuestions.length, full: true }];
+  }
+  const portions = [];
+  for (let start = 0; start < sourceQuestions.length; start += PART_SIZE) {
+    const end = Math.min(start + PART_SIZE, sourceQuestions.length);
+    portions.push({ label: `${start + 1}-${end}`, start, end, full: false });
+  }
+  portions.push({ label: "Full", start: 0, end: sourceQuestions.length, full: true });
+  return portions;
+}
+
+function renderPortions() {
+  portionGrid.innerHTML = "";
+  portionCopy.textContent = `${sourceQuestions.length} ${QUIZ_CONFIG.questionCountLabel} available. Pick a 50-question part or take the full quiz.`;
+  buildPortions().forEach((portion) => {
+    const button = document.createElement("button");
+    button.className = "portion-btn";
+    button.type = "button";
+    const range = document.createElement("span");
+    range.className = "portion-range";
+    range.textContent = portion.label;
+    const meta = document.createElement("span");
+    meta.className = "portion-meta";
+    meta.textContent = `${portion.end - portion.start} ${QUIZ_CONFIG.questionCountLabel}`;
+    button.append(range, meta);
+    button.addEventListener("click", () => { playStartSound(); startQuiz(portion); });
+    portionGrid.appendChild(button);
+  });
+}
+
+function prepareQuestion(question, absoluteIndex) {
+  const correctOption = question.options[answerMap[question.answer]];
+  const shuffledOptions = shuffleArray(question.options);
+  return {
+    ...question,
+    absoluteIndex,
+    options: shuffledOptions,
+    correctOption,
+    correctIndex: shuffledOptions.indexOf(correctOption)
+  };
+}
+
+function startQuiz(portion) {
+  selectedPortion = portion;
+
+  // FIX 2: Shuffle question order when Full mode is selected
+  let orderedQuestions = sourceQuestions.slice(portion.start, portion.end);
+  if (portion.full) {
+    orderedQuestions = shuffleArray(orderedQuestions);
+  }
+
+  activeQuestions = orderedQuestions.map((question, index) =>
+    prepareQuestion(question, portion.start + index)
+  );
+
+  userAnswers = Array(activeQuestions.length).fill(null);
+  score = 0;
+  activeIndex = 0;
+  furthestUnlocked = 0;
+  resultRendered = false;
+
+  portionScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+  feed.innerHTML = "";
+  activeQuestions.forEach(renderQuestion);
+  updateHud();
+  window.scrollTo({ top: 0, behavior: "auto" });
+  feed.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function renderQuestion(question, index) {
+  const slide = document.createElement("section");
+  slide.className = "question-slide";
+  slide.dataset.index = String(index);
+
+  const card = document.createElement("article");
+  card.className = "question-card";
+
+  const confetti = document.createElement("div");
+  confetti.className = "confetti";
+
+  const meta = document.createElement("div");
+  meta.className = "question-meta";
+  const current = document.createElement("span");
+  current.textContent = `Question ${index + 1} / ${activeQuestions.length}`;
+  const original = document.createElement("span");
+  original.textContent = `Original ${question.number}`;
+
+  const text = document.createElement("div");
+  text.className = "question-text";
+  text.textContent = question.question;
+
+  const options = document.createElement("div");
+  options.className = "options-grid";
+
+  question.options.forEach((option, optionIndex) => {
+    const button = document.createElement("button");
+    button.className = "option-btn";
+    button.type = "button";
+    button.dataset.optionIndex = String(optionIndex);
+
+    if (index > furthestUnlocked) {
+      button.disabled = true;
+      button.classList.add("locked-ahead");
+    }
+
+    const letter = document.createElement("span");
+    letter.className = "option-letter";
+    letter.textContent = String.fromCharCode(65 + optionIndex);
+    const label = document.createElement("span");
+    label.textContent = option;
+
+    button.append(letter, label);
+    button.addEventListener("click", () => {
+      if (index > furthestUnlocked) {
+        showSkipEffect();
+        feed.scrollTo({ top: getSlideTop(furthestUnlocked), behavior: "smooth" });
+        return;
+      }
+      selectAnswer(index, optionIndex, card);
+    });
+    options.appendChild(button);
+  });
+
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "Answer to unlock the next card.";
+
+  meta.append(current, original);
+  card.append(confetti, meta, text, options, hint);
+  slide.appendChild(card);
+  feed.appendChild(slide);
+}
+
+function unlockQuestion(index) {
+  const slide = feed.querySelector(`[data-index="${index}"]`);
+  if (!slide) return;
+  slide.querySelectorAll(".option-btn.locked-ahead").forEach(btn => {
+    btn.disabled = false;
+    btn.classList.remove("locked-ahead");
+  });
+}
+
+function selectAnswer(questionIndex, optionIndex, card) {
+  if (userAnswers[questionIndex]) return;
+
+  const question = activeQuestions[questionIndex];
+  const isCorrect = optionIndex === question.correctIndex;
+  const buttons = card.querySelectorAll(".option-btn");
+  const hint = card.querySelector(".scroll-hint");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+    if (index === question.correctIndex) button.classList.add("correct");
+    if (index === optionIndex && !isCorrect) button.classList.add("incorrect");
+    if (index !== question.correctIndex && index !== optionIndex) button.classList.add("dimmed");
+  });
+
+  if (isCorrect) score++;
+
+  userAnswers[questionIndex] = {
+    question: question.question,
+    questionNumber: question.number,
+    userAnswer: question.options[optionIndex],
+    correctAnswer: question.correctOption,
+    isCorrect
+  };
+
+  card.classList.add("answered");
+  card.classList.add(isCorrect ? "correct-answer" : "wrong-answer");
+  hint.textContent = questionIndex === activeQuestions.length - 1 ? "Scroll to see your result." : "Scroll down for the next question.";
+
+  furthestUnlocked = Math.max(furthestUnlocked, questionIndex + 1);
+
+  unlockQuestion(furthestUnlocked);
+
+  if (questionIndex === activeQuestions.length - 1) renderResult();
+
+  updateHud();
+  playSound(isCorrect);
+  triggerFlash(isCorrect);
+  triggerHaptics(isCorrect);
+  burstParticles(card, isCorrect);
+}
+
+function updateHud() {
+  const answeredCount = userAnswers.filter(Boolean).length;
+  const percent = activeQuestions.length ? (answeredCount / activeQuestions.length) * 100 : 0;
+  progress.style.width = `${percent}%`;
+  scoreCounter.textContent = `${score} / ${activeQuestions.length}`;
+}
+
+function getSlideTop(index) {
+  const slide = feed.querySelector(`[data-index="${index}"]`);
+  return slide ? slide.offsetTop : index * feed.clientHeight;
+}
+
+function getNearestSlideIndex() {
+  const slides = [...feed.querySelectorAll(".question-slide")];
+  let closestIndex = 0;
+  let closestDistance = Number.POSITIVE_INFINITY;
+  slides.forEach((slide) => {
+    const distance = Math.abs(slide.offsetTop - feed.scrollTop);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = Number(slide.dataset.index);
+    }
+  });
+  return closestIndex;
+}
+
+function renderResult() {
+  if (resultRendered) return;
+  resultRendered = true;
+
+  const slide = document.createElement("section");
+  slide.className = "question-slide";
+  slide.dataset.index = String(activeQuestions.length);
+
+  const card = document.createElement("article");
+  card.className = "result-card finished";
+
+  const confetti = document.createElement("div");
+  confetti.className = "confetti";
+
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = selectedPortion.full ? "Full quiz complete" : `Part ${selectedPortion.label} complete`;
+
+  const title = document.createElement("h1");
+  title.textContent = "Finished";
+
+  const scoreDisplay = document.createElement("div");
+  scoreDisplay.className = "score-display";
+  scoreDisplay.textContent = `${score}/${activeQuestions.length}`;
+
+  const percentage = document.createElement("div");
+  percentage.className = "score-percentage";
+  percentage.textContent = `${Math.round((score / activeQuestions.length) * 100)}% correct`;
+
+  const actions = document.createElement("div");
+  actions.className = "result-actions";
+
+  const retry = document.createElement("button");
+  retry.className = "primary-btn";
+  retry.type = "button";
+  retry.textContent = "Retry";
+  retry.addEventListener("click", () => { playActionSound(); startQuiz(selectedPortion); });
+
+  const choose = document.createElement("button");
+  choose.className = "ghost-btn";
+  choose.type = "button";
+  choose.textContent = "Select different portion";
+  choose.addEventListener("click", () => { playActionSound(); showPortionPicker(); });
+
+  const menu = document.createElement("a");
+  menu.className = "ghost-btn";
+  menu.href = QUIZ_CONFIG.homeUrl;
+  menu.textContent = QUIZ_CONFIG.homeLabel;
+  menu.addEventListener("click", playActionSound);
+
+  actions.append(retry, choose, menu);
+  card.append(confetti, eyebrow, title, scoreDisplay, percentage, actions);
+
+  const mistakes = userAnswers.filter((answer) => answer && !answer.isCorrect);
+  if (mistakes.length) {
+    const section = document.createElement("div");
+    section.className = "mistakes-section";
+    const heading = document.createElement("h2");
+    heading.textContent = "Review mistakes";
+    section.appendChild(heading);
+    mistakes.forEach((mistake, index) => {
+      const item = document.createElement("div");
+      item.className = "mistake-item";
+      const question = document.createElement("div");
+      question.className = "mistake-question";
+      question.textContent = `${index + 1}. ${mistake.question}`;
+      const yours = document.createElement("div");
+      yours.className = "your-answer";
+      yours.textContent = `Your answer: ${mistake.userAnswer}`;
+      const correct = document.createElement("div");
+      correct.className = "correct-answer";
+      correct.textContent = `Correct answer: ${mistake.correctAnswer}`;
+      item.append(question, yours, correct);
+      section.appendChild(item);
+    });
+    card.appendChild(section);
+  }
+
+  slide.appendChild(card);
+  feed.appendChild(slide);
+  window.setTimeout(() => {
+    burstParticles(card, true, 72);
+    playFinishSound();
+    triggerFlash(true);
+  }, 120);
+}
+
+function showPortionPicker() {
+  quizScreen.classList.add("hidden");
+  portionScreen.classList.remove("hidden");
+  feed.innerHTML = "";
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function playSound(isCorrect) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    const now = audioContext.currentTime;
+    const master = audioContext.createGain();
+    const notes = isCorrect
+      ? [{ frequency: 523.25, start: 0, duration: 0.11, type: "triangle", volume: 0.2 }, { frequency: 659.25, start: 0.08, duration: 0.12, type: "triangle", volume: 0.22 }, { frequency: 987.77, start: 0.17, duration: 0.2, type: "sine", volume: 0.24 }]
+      : [{ frequency: 196, start: 0, duration: 0.16, type: "sawtooth", volume: 0.18 }, { frequency: 146.83, start: 0.1, duration: 0.22, type: "square", volume: 0.15 }];
+    master.gain.setValueAtTime(0.9, now);
+    master.connect(audioContext.destination);
+    notes.forEach((note) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = now + note.start;
+      const end = start + note.duration;
+      oscillator.type = note.type;
+      oscillator.frequency.setValueAtTime(note.frequency, start);
+      if (!isCorrect) oscillator.frequency.exponentialRampToValueAtTime(note.frequency * 0.72, end);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(note.volume, start + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      oscillator.connect(gain);
+      gain.connect(master);
+      oscillator.start(start);
+      oscillator.stop(end + 0.02);
+    });
+  } catch (e) {}
+}
+
+function playStartSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    const now = audioContext.currentTime;
+    [{ frequency: 329.63, start: 0, duration: 0.1, volume: 0.16 }, { frequency: 493.88, start: 0.055, duration: 0.12, volume: 0.18 }, { frequency: 659.25, start: 0.12, duration: 0.16, volume: 0.2 }].forEach((note) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = now + note.start;
+      const end = start + note.duration;
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(note.frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(note.volume, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(end + 0.02);
+    });
+  } catch (e) {}
+}
+
+function playActionSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    const now = audioContext.currentTime;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "triangle";
+    oscillator.frequency.setValueAtTime(587.33, now);
+    oscillator.frequency.exponentialRampToValueAtTime(739.99, now + 0.09);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.15);
+  } catch (e) {}
+}
+
+function playLockSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    const now = audioContext.currentTime;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "square";
+    oscillator.frequency.setValueAtTime(330, now);
+    oscillator.frequency.exponentialRampToValueAtTime(180, now + 0.18);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.24);
+  } catch (e) {}
+}
+
+function playFinishSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    const now = audioContext.currentTime;
+    [392, 523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = now + index * 0.075;
+      const end = start + 0.22;
+      oscillator.type = index === 4 ? "sine" : "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.2, start + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(end + 0.02);
+    });
+  } catch (e) {}
+}
+
+function triggerFlash(isCorrect) {
+  flashLayer = flashLayer || document.createElement("div");
+  if (!flashLayer.parentNode) document.body.appendChild(flashLayer);
+  flashLayer.className = `answer-flash ${isCorrect ? "correct" : "incorrect"}`;
+  window.setTimeout(() => { flashLayer.className = "answer-flash"; }, 700);
+}
+
+function triggerLockedFlash() {
+  flashLayer = flashLayer || document.createElement("div");
+  if (!flashLayer.parentNode) document.body.appendChild(flashLayer);
+  flashLayer.className = "answer-flash locked";
+  window.setTimeout(() => { flashLayer.className = "answer-flash"; }, 820);
+}
+
+function triggerHaptics(isCorrect) {
+  if (!navigator.vibrate) return;
+  navigator.vibrate(isCorrect ? [18, 28, 18] : [42, 32, 42]);
+}
+
+function burstParticles(card, isCorrect, overrideCount) {
+  const container = card.querySelector(".confetti");
+  const colors = isCorrect ? ["#2563eb","#16a34a","#f59e0b","#22c55e","#0f766e"] : ["#dc2626","#f97316","#991b1b","#fca5a5","#7f1d1d"];
+  const count = overrideCount || (isCorrect ? 48 : 28);
+  container.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement(isCorrect ? "i" : "span");
+    if (isCorrect) { piece.style.background = colors[i % colors.length]; }
+    else { piece.className = "x-particle"; piece.textContent = "X"; piece.style.color = colors[i % colors.length]; piece.style.setProperty("--r", `${Math.round(Math.random() * 520 - 260)}deg`); }
+    piece.style.setProperty("--x", `${Math.round(Math.random() * 620 - 310)}px`);
+    piece.style.setProperty("--y", `${Math.round(Math.random() * 420 - 290)}px`);
+    piece.style.animationDelay = `${Math.random() * 120}ms`;
+    container.appendChild(piece);
+  }
+  window.setTimeout(() => { container.innerHTML = ""; }, 1400);
+}
+
+function showSkipEffect() {
+  const now = Date.now();
+  if (now - lastSkipEffectAt < 850) return;
+  lastSkipEffectAt = now;
+
+  const currentSlide = feed.querySelector(`[data-index="${furthestUnlocked}"]`);
+  const card = currentSlide ? currentSlide.querySelector(".question-card") : null;
+  if (card) { card.classList.remove("lock-bounce"); void card.offsetWidth; card.classList.add("lock-bounce"); }
+
+  skipToast = skipToast || document.createElement("div");
+  if (!skipToast.parentNode) document.body.appendChild(skipToast);
+  skipToast.className = "skip-toast";
+  skipToast.textContent = "Answer this question first";
+  void skipToast.offsetWidth;
+  skipToast.classList.add("show");
+
+  triggerLockedFlash();
+  playLockSound();
+  triggerHaptics(false);
+}
+
+feed.addEventListener("scroll", () => {
+  window.clearTimeout(scrollTimer);
+  scrollTimer = window.setTimeout(() => {
+    const nextIndex = getNearestSlideIndex();
+    if (nextIndex > furthestUnlocked) {
+      showSkipEffect();
+      feed.scrollTo({ top: getSlideTop(furthestUnlocked), behavior: "smooth" });
+      return;
+    }
+    activeIndex = Math.min(nextIndex, activeQuestions.length);
+    updateHud();
+  }, 70);
+});
+
+applyConfig();
+
+if (sourceQuestions.length > PART_SIZE) {
+  renderPortions();
+} else {
+  startQuiz({ label: "Full", start: 0, end: sourceQuestions.length, full: true });
+}
+</script>
+</body>
+</html>

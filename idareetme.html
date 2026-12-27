@@ -216,306 +216,1566 @@ const QUIZ_CONFIG = {
 let questions = [
   {
     "number": "1.",
-    "question": "İdarəetmə qərarı nədir?",
+    "question": "Aşağıdakılardan hansı idarəetmə uçotunun tərkib  hissələrinə aiddir?",
     "options": [
-      "Problemin (məqsədin, vəzifənin) reallaşdırılması üçün alternativlərin seçilməsi",
-      "Müəssisənin maliyyə hesabatlarının tərtib olunması və təsdiq edilməsi prosesi",
-      "Keçmiş dövrün faktiki nəticələrinin uçotda sənədləşdirilməsi və qruplaşdırılması",
-      "Yalnız menecerin intuisiyasına əsaslanan və alternativ tələb etməyən fərdi rəy",
-      "Büdcə göstəricilərindən kənarlaşmaların hesablanması və təhlili"
+      "istehsalat uçotu",
+      "operativ uçot",
+      "vergi və inzibati uçot",
+      "texniki uçot",
+      "müəssisənin maliyyə vəziyyətinin idarə edilməsi"
     ],
     "answer": "A"
   },
   {
     "number": "2.",
-    "question": "İdarəetmə qərarlarının qəbul edilməsi metodları hansı üç böyük qrupa bölünür?",
+    "question": "Alan Apçerçə görə “məlumatlar” (data) nədir?",
     "options": [
-      "Evristik (qeyri-formal), kollektiv və kəmiyyət metodları",
-      "Strateji, taktiki və operativ metodlar (müddətə görə)",
-      "Statik, çevik və sürüşkən metodlar (büdcə dövrünə görə)",
-      "Fərdi, qrup və inzibati metodlar (hazırlanma formasına görə)",
-      "Əməliyyat, maliyyə və investisiya metodları"
+      "“Xammal” faktları və rəqəmləridir, yalnız gələcəkdə emal edilməklə informasiya olurlar",
+      "Yığılması, emalı və ümumiləşdirilməsindən sonra alınan, qərar qəbulu üçün hazır nəticələrdir",
+      "Müəssisənin maliyyə hesabatlarında əks etdirilən yekun göstəricilərdir",
+      "Yalnız strateji qərarlar üçün istifadə olunan proqnoz göstəriciləridir",
+      "Yalnız müəssisədənkənar mənbələrdən əldə edilən faktlardır"
     ],
     "answer": "A"
   },
   {
     "number": "3.",
-    "question": "İnvestisiya layihəsinin ödənilmə müddəti dedikdə nə başa düşülür?",
+    "question": "Maliyyə uçotunun normativ tənzimlənməsi neçə pilləli sistem üzrə həyata keçirilir?",
     "options": [
-      "Layihə üzrə ilkin investisiya xərcləri məbləğində pul vəsaitlərinin daxil olacağı müddət",
-      "Layihənin tikintisi və ya qurulması üçün lazım olan müddət",
-      "Layihədən gəlir götürülən bütün istismar dövrü",
-      "Diskontlaşdırma əmsalının sıfıra bərabər olduğu və XÇD-nin müsbət olduğu müddət",
-      "Layihənin maliyyələşdirilməsi üçün alınmış kreditin qaytarılma müddəti"
+      "4",
+      "2",
+      "3",
+      "5",
+      "6"
     ],
     "answer": "A"
   },
   {
     "number": "4.",
-    "question": "Üç səviyyəli təhlil üsulunda təhlil edilən hər bir göstərici üzrə hansı üç kəmiyyət götürülür?",
+    "question": "İdarəetmə uçotu informasiyasına qoyulan tələblər hansılardır?",
     "options": [
-      "Ən yaxşı (maksimum), ən pis (minimum) və daha ehtimal olunan kəmiyyət",
-      "Plan, faktiki və normativ kəmiyyətlər, onların bir-biri ilə müqayisəsi",
-      "Ən yüksək, orta illik və cari dövrün kəmiyyəti, ayrı-ayrılıqda",
-      "Dəyişən, daimi və qarışıq xərclərin kəmiyyəti, ayrı-ayrılıqda",
-      "Keçmiş dövr, cari dövr və gələcək dövr üzrə kəmiyyət"
+      "obyektivlik, operativlik, səmərəlilik, analitiklik, relevantlıq, etibarlılıq",
+      "Müqayisəlilik və etibarlılıq",
+      "Həqiqilik və dəqiqlik",
+      "Həqiqilik",
+      "operativlik"
     ],
     "answer": "A"
   },
   {
     "number": "5.",
-    "question": "Zərərsizlik nöqtəsi (BEP) nəyi ifadə edir?",
+    "question": "Strateji, taktiki və operativ problemlər arasındakı əlaqə mühazirədə necə xarakterizə olunur?",
     "options": [
-      "Satışdan gəlirin bütün xərclərə bərabər olduğu, nə mənfəət, nə zərər olan satış həcmini",
-      "Müəssisənin maksimum mənfəət əldə etdiyi satış həcmini",
-      "Dəyişən xərclərin sıfıra bərabər olduğu, yalnız daimi xərclərin qaldığı satış həcmini",
-      "Müəssisənin iflas həddini və fəaliyyətin məcburi dayandırılma nöqtəsini",
-      "İstehsalın tamamilə dayandırıldığı və xərclərin yoxa çıxdığı mərhələni"
+      "Bir-biri ilə qırılmaz surətdə əlaqədardır",
+      "Bir-birindən tam müstəqildir",
+      "Yalnız strateji və taktiki problemlər əlaqəlidir",
+      "Operativ problemlər strateji problemlərə heç bir təsir göstərmir",
+      "Hər problem yalnız ayrıca idarəetmə səviyyəsində həll olunur"
     ],
     "answer": "A"
   },
   {
     "number": "6.",
-    "question": "“Xərclər-həcm-mənfəət” (CVP) təhlilinin əsasında duran şərtlərdən hansı mühazirəyə uyğundur?",
+    "question": "İdarəetmə uçotu informasiyanı hansı zaman dövrü üzrə formalaşdırır?",
     "options": [
-      "Satılan məhsulun həcmi ilə xərclər arasında xətti asılılıq var və xərclər yalnız dəyişən və daimi xərclərə bölünür",
-      "Satış qiyməti və vahidə düşən xərclər dövr ərzində daim və qeyri-xətti dəyişir, bu isə təhlildə nəzərə alınır",
-      "Satılan məhsulun nomenklaturasında və strukturunda müntəzəm dəyişikliklər baş verir və hesaba alınır",
-      "Satışın həcmi istehsalın həcmindən həmişə əhəmiyyətli dərəcədə fərqlənir",
-      "Vergi və uçot dərəcələrinin dəyişməsinin xərclərə və nəticələrə təsiri mütləq nəzərə alınır"
+      "Həm keçmiş, həm də gələcəkdə baş verəcək əməliyyatlar və hadisələr üzrə",
+      "Yalnız keçmiş əməliyyatlar və hadisələr üzrə",
+      "Yalnız gələcəkdə baş verəcək əməliyyatlar və hadisələr üzrə",
+      "Yalnız cari ilin əməliyyatları üzrə",
+      "Yalnız hesabat dövrünün sonunda baş vermiş hadisələr üzrə"
     ],
     "answer": "A"
   },
   {
     "number": "7.",
-    "question": "“Zəka hücumu” metodunun mahiyyəti nədir?",
+    "question": "İdarəetmə uçotu nədir?",
     "options": [
-      "Kollektiv yeni ideyalar irəli sürür, onlar azad müzakirə olunur, sonra ekspertlər qiymətləndirir",
-      "Ekspertlər əvvəlcə ideyaları tənqid edərək rədd edir, kollektiv isə yalnız seçimi təsdiq edir",
-      "Qərar menecerin təcrübəsi, vərdişi və intuisiyası əsasında tək şəxs tərəfindən operativ qəbul olunur",
-      "Qərar böyük həcmdə informasiyanın işlənməsi, riyazi modellər və hesablamaları ilə verilir",
-      "Qərar rəhbərlik tərəfindən əvvəlcədən qəbul edilir və kollektivə müzakirəsiz çatdırılır"
+      "prosesin və müəssisənin idarə edilməsi arasında əlaqə yaradan həlqədir",
+      "məsrəflər və fəaliyyətin nəticələri üzrə informasiyanın təhlilidir",
+      "müəssisənin idarəetmə prosesidir",
+      "uçot prosesidir",
+      "mühasibat uçotunun tərkib hissəsidir"
     ],
     "answer": "A"
   },
   {
     "number": "8.",
-    "question": "Marjinal yanaşma əsasında qiymətqoymada minimal və maksimal qiymətlər necə müəyyən edilir?",
+    "question": "Mühazirəyə görə keyfiyyətli informasiya təkcə müəssisənin gələcək məqsədinə nail olmaq üçün deyil, həm də hansı məqsədlə verilməlidir?",
     "options": [
-      "Minimal qiymət dəyişən xərclərdən aşağı olmur, maksimal qiymət bazarda tələb və təklifə görə formalaşır",
-      "Minimal qiymət tam maya dəyərinə bərabərdir, maksimal qiymət isə dəyişən xərclərə bərabər qəbul edilir",
-      "Minimal qiymət daimi xərclər əsasında, maksimal qiymət isə məhsulun tam maya dəyəri əsasında müəyyən edilir",
-      "Hər iki qiymət yalnız inzibati və kommersiya xərclərinin məbləğinə uyğun müəyyən edilir",
-      "Maksimal qiymət həmişə tam maya dəyərinə bərabər olmalı, bazar faktorları nəzərə alınmamalıdır"
+      "Kənar istifadəçilərin maraqlarını təmin etmək məqsədilə",
+      "Yalnız vergi orqanlarının yoxlamasından yayınmaq məqsədilə",
+      "Yalnız rəqiblərə məlumat vermək məqsədilə",
+      "Yalnız müəssisənin əməkdaşlarını məlumatlandırmaq məqsədilə",
+      "Yalnız statistik hesabatları doldurmaq məqsədilə"
     ],
     "answer": "A"
   },
   {
     "number": "9.",
-    "question": "Mühazirəyə görə “qeyri-müəyyənlik” və “risk” anlayışlarının qarşılıqlı əlaqəsi necə izah olunur?",
+    "question": "Maliyyə uçotunun idarəetmə uçotundan fərqli cəhəti hansıdır?",
     "options": [
-      "Qeyri-müəyyənlik (satış həcminin dəqiq bilinməməsi) səbəb, risk (zərər ehtimalı) isə onun nəticəsi kimi qəbul edilə bilər",
-      "Risk səbəb, qeyri-müəyyənlik isə onun nəticəsidir, çünki zərər həmişə qeyri-müəyyənlikdən əvvəl yaranır",
-      "Hər iki anlayış tam eyni mənadadır və uçotda mütləq eyniləşdirilməlidir, aralarında fərq yoxdur",
-      "Qeyri-müəyyənlik yalnız müsbət nəticə, risk isə yalnız mənfi nəticə verən hadisədir",
-      "Risk yalnız müəyyənlik şəraitində, qeyri-müəyyənlik isə yalnız tam dəqiq planlar şəraitində yaranır"
+      "Informasiya standart forma və qaydalarla, əsasən keçmiş dövr üzrə təqdim olunur",
+      "İnformasiya yalnız daxili qərarlar üçün istənilən formada hazırlanır",
+      "İnformasiya gələcək dövr üçün proqnoz xarakteri daşıyır və məcburi deyil",
+      "Hesabatların forması rəhbərliyin istəyindən asılı olaraq dəyişdirilir",
+      "İnformasiya yalnız struktur bölmələr üzrə təfərrüatlı verilir"
     ],
     "answer": "A"
   },
   {
     "number": "10.",
-    "question": "Qeyri-relevant informasiya qərar qəbulu prosesinə hansı neqativ təsiri göstərir?",
+    "question": "Aktivlər dedikdə nə başa düşülür?",
     "options": [
-      "Vəziyyəti təhrif edib səhv qərara gətirir, operativliyi aşağı salır, əmək tutumluluğunu artırır",
-      "Qərarın operativliyini artırır və əmək tutumluluğunu azaldır, əlavə vaxt tələb etmir",
-      "Qərarın dəqiqliyini yüksəldir, lakin yalnız xərcləri bir qədər artırır",
-      "Heç bir təsir göstərmir, çünki sonradan qərar verən tərəfindən nəzərə alınmır",
-      "Yalnız keçmiş dövrlərin uçot məlumatlarının dəqiqliyinə və təsnifatına təsir edir"
+      "Keçmiş əməliyyatlar nəticəsində yaranan, müəssisənin nəzarətində olan və gələcəkdə iqtisadi mənfəət gətirməsi gözlənilən resurslardır",
+      "Aktivlər dedikdə müəssisənin qiymətli kağızları və pul vəsaitləri başa düşülür",
+      "Aktivlər dedikdə maddi və qeyri-maddi aktivləri başa düşülür",
+      "Aktivlər dedikdə müəssisənin uzunmüddətli aktivləri başa düşülür",
+      "Aktivlər dedikdə borclar başa düşülür"
     ],
     "answer": "A"
   },
   {
     "number": "11.",
-    "question": "300 000 AZN investisiya qoyulması nəzərdə tutulur. 5 il ərzində layihədən əldə olunacaq mənfəətin ümumi məbləği 90 000 AZN-dir. Hesabi mənfəət normasını hesablayın:",
+    "question": "İdarəetmə uçotunda informasiya hansı ifadə formasında təqdim olunur?",
     "options": [
-      "6 %",
-      "30 %",
-      "18 %",
-      "3,3 %",
-      "1,2 %"
+      "Həm natural, həm də dəyər (pul) ifadəsində",
+      "Yalnız dəyər ifadəsində, maliyyə hesabatlarında olduğu kimi",
+      "Yalnız pul vahidində",
+      "Yalnız statistik vahidlərlə",
+      "Yalnız faizlə ifadə olunan nisbi göstəricilərlə"
     ],
     "answer": "A"
   },
   {
     "number": "12.",
-    "question": "Diskontlaşdırma dərəcəsi 10 % olmaqla 3 ildən sonra alınacaq 1 331 AZN-in cari (çevrilmiş) dəyərini hesablayın:",
+    "question": "Beynəlxalq təcrübədə mühasibat uçotu hansı tərkib hissələrə bölünür?",
     "options": [
-      "1 000 AZN",
-      "1 210 AZN",
-      "1 024 AZN",
-      "932 AZN",
-      "1 772 AZN"
+      "maliyyə və idarəetmə",
+      "maliyyə və statistika uçotu",
+      "operativ və statistik uçot",
+      "idarəetmə və büdcə uçotu",
+      "idarəetmə uçotunda"
     ],
     "answer": "A"
   },
   {
     "number": "13.",
-    "question": "Satış qiyməti 80 AZN, bir vahidə düşən dəyişən məsrəf 50 AZN, ümumi daimi məsrəflər isə 60 000 AZN-dir. 15 000 AZN mənfəət əldə etmək üçün neçə ədəd məhsul satılmalıdır?",
+    "question": "Effektiv idarəetmənin əsas şərti nədir?",
     "options": [
-      "2 500 ədəd",
-      "2 000 ədəd",
-      "1 500 ədəd",
-      "938 ədəd",
-      "500 ədəd"
+      "Doğru və vaxtında məlumatın olması",
+      "Yalnız böyük büdcənin olması",
+      "Yalnız işçilərin çox olması",
+      "Yalnız sabit xərclərin artması",
+      "Yalnız satışların yüksək olması"
     ],
     "answer": "A"
   },
   {
     "number": "14.",
-    "question": "Baş büdcə hansı büdcələrdən ibarətdir?",
+    "question": "İqtisadi informasiya adətən hansı növlərə ayrılır?",
     "options": [
-      "Əməliyyat, maliyyə və investisiya büdcələrindən",
-      "Strateji, statik və keçici büdcələrin birləşməsindən",
-      "Yalnız satış və istehsal büdcələrindən",
-      "Çevik, sürüşkən və diskret büdcələrdən",
-      "Əlavə, artımlı və funksional büdcələrdən"
+      "Plan, normativ, proqnoz və mühasibat uçotu informasiyası",
+      "Yalnız plan və normativ informasiya",
+      "Maliyyə, vergi və statistik informasiya",
+      "Daxili, xarici və qarışıq informasiya",
+      "İlkin, aralıq və yekun informasiya"
     ],
     "answer": "A"
   },
   {
     "number": "15.",
-    "question": "Büdcə nədir?",
+    "question": "İcbari qaydalarla aparılma daha çox uçotun hansı növünə aiddir?",
     "options": [
-      "Planın kəmiyyətcə ifadə edilməsi",
-      "Faktiki nəticələrin il sonunda ümumiləşdirilməsi",
-      "Keçmiş dövr xərclərinin təsnifatı",
-      "Yalnız pul vəsaitlərinin hərəkəti haqqında hesabat",
-      "Vergi öhdəliklərinin hesablanması cədvəli"
+      "maliyyə uçotunda",
+      "idarəetmə uçotunda",
+      "operativ istehsalat uçotunda",
+      "statistik uçotda",
+      "vergi uçotunda"
     ],
     "answer": "A"
   },
   {
     "number": "16.",
-    "question": "İstehsal müəssisəsinin büdcələşdirmə sistemində ilk növbədə hansı büdcə tərtib edilir?",
+    "question": "İdarəetmə uçotu aşağıdakılardan hansının altsistemini təşkil edir?",
     "options": [
-      "Satış büdcəsi",
-      "İstehsal büdcəsi",
-      "Pul vəsaitləri büdcəsi",
-      "Balans büdcəsi",
-      "Tədarük büdcəsi"
+      "mühasibat uçotunun",
+      "maliyyə uçotunun",
+      "statistik uçotunun",
+      "vergi uçotunun",
+      "büdcə uçotunun"
     ],
     "answer": "A"
   },
   {
     "number": "17.",
-    "question": "Strateji büdcələr adətən hansı müddəti əhatə edir?",
+    "question": "Maliyyə uçotu hansı bazis bərabərliyinə əsaslanır?",
     "options": [
-      "3 ildən yuxarı müddəti",
-      "1 il və ondan az müddəti",
-      "Yalnız bir rübü",
-      "Bir aydan çox olmayan müddəti",
-      "6 aydan 1 ilə qədər müddəti"
+      "Aktivlər = Kapital + Öhdəliklər",
+      "Aktivlər = Kapital − Öhdəliklər",
+      "Aktivlər + Öhdəliklər = Kapital",
+      "Kapital = Gəlirlər + Xərclər",
+      "Öhdəliklər = Aktivlər + Kapital"
     ],
     "answer": "A"
   },
   {
     "number": "18.",
-    "question": "“Aşağıdan yuxarı” büdcələşdirmə yanaşmasının əsas üstünlüyü nədir?",
+    "question": "İdarəetmə uçotu ilə maliyyə uçotu arasındakı fərqləndirici əlamətlərini göstərin",
     "options": [
-      "Büdcə motivasiya xarakteri daşıyır: bütün səviyyələrdən menecerlər və işçilər özlərini icranın iştirakçısı hesab edirlər",
-      "Büdcə yalnız idarə aparatı tərəfindən hazırlanır və təsdiqdən sonra bölmələrə icra üçün çatdırılır",
-      "Planlaşdırma obyekti bölmələr deyil, fəaliyyət prosesində baş verən əməliyyatlar və işlərdir",
-      "Büdcənin tərtibi üçün ən az vaxt və xərc tələb olunur, çünki bölmələrin iştirakı lazım gəlmir",
-      "Büdcə əvvəlki dövrlərin faktları və göstəriciləri nəzərə alınmadan, hər şey sıfırdan tərtib edilir"
+      "Uçotun qaydaya salınma dərəcəsi, informasiyanın dürüstlüyü, uçotun məqsədi, informasiya istifadəçiləri, məsrəflərin qruplaşdırılması, uçotun aparılması könüllülüyü, informasiyaların açıqlığı.",
+      "Məsrəflərin qruplaşdırılması, uçotun aparılması metodları, uçotun düzgün aparılmasına məsuliyyət, ölçü vahidi göstəriciləri, hesabatın təqdim edilməsi və s.",
+      "İnformasiya istifadəçilərinə görə, uçotun strukturuna görə fərqlər və s.",
+      "Qaydaya salınması dərəcəsinə görə, informasiyanın düzgünlüyünə görə",
+      "Uçotun düzgün aparılmasına məsuliyyət, ölçü vahidi göstəriciləri, hesabatın təqdim edilməsi və s."
     ],
     "answer": "A"
   },
   {
     "number": "19.",
-    "question": "“Təmiz vərəqədən” (“sıfırdan”) büdcələşdirmə metodunun mahiyyəti nədir?",
+    "question": "Strateji, taktiki və operativ informasiyanın vaxt diapazonu üzrə düzgün uyğunluğu göstərin.",
     "options": [
-      "Xərclərin plan kəmiyyəti onların əvvəlki dövrlərdəki kəmiyyətindən asılı olmayaraq müəyyən edilir",
-      "Büdcə keçən ilin göstəricilərinin üzərinə inflyasiya əlavə edilməklə tərtib olunur",
-      "Büdcə faktiki nəticələrə əsasən dövr ərzində yenidən hesablanır",
-      "Büdcə yalnız təsdiq olunmuş baş büdcənin göstəricilərinin bölmələrə çatdırılması ilə formalaşır",
-      "Büdcə dövrünə hər ay yeni ay əlavə olunur"
+      "Strateji - orta və uzunmüddətli dövr (1-3 il, 3-10 il); taktiki - təxminən bir il; operativ - bir il və daha az dövr",
+      "Strateji - bir il; taktiki - 3-10 il; operativ - 1-3 il",
+      "Strateji - bir ildən az; taktiki - 1-3 il; operativ - 3-10 il",
+      "Strateji - 3-10 il; taktiki - 1-3 il; operativ - 10 ildən çox",
+      "Üçünün də vaxt diapazonu eynidir və yalnız bir ili əhatə edir"
     ],
     "answer": "A"
   },
   {
     "number": "20.",
-    "question": "Sonrakı nəzarət büdcə nəzarəti formalarından biri kimi nə ilə xarakterizə olunur?",
+    "question": "İdarəetmə uçotunda informasiya istifadəçiləri hansılardır?",
     "options": [
-      "Büdcə dövrü bitdikdən sonra aparılır, nəticəyə təsir edə bilmir, lakin gələcək büdcələrin dəqiqliyinə kömək edir",
-      "Büdcə formalaşdırılarkən, fəaliyyət prosesindən əvvəl həyata keçirilir və büdcənin variantları qiymətləndirilir",
-      "Büdcənin icrası prosesində faktiki və büdcə göstəricilərini müqayisə edərək kənarlaşmaları aradan qaldırır",
-      "Yalnız fərdin mənsub olduğu qrup tərəfindən, qeyri-formal qaydada həyata keçirilir",
-      "Yalnız müşahidə yolu ilə, ilkin sənədlərin təhlili olmadan aparılır"
+      "Müxtəlif səviyyələrdə idarəetmə heyəti",
+      "Kreditorlar",
+      "Müəssisə ilə müəyyən münasibətdə olan hüquqi və fiziki şəxslər",
+      "Vergi orqanları",
+      "Bank orqanları"
     ],
     "answer": "A"
   },
   {
     "number": "21.",
-    "question": "Sürüşkən büdcə nədir?",
+    "question": "Aşağıdakılardan hansı idarəetmə uçotunun vəzifələrinə aiddir?",
     "options": [
-      "Cari dövr başa çatdıqca büdcəyə yeni dövr əlavə edilən və büdcə dövrü saxlanılan büdcədir",
-      "Dəqiq müəyyən olunmuş tarixlər üzrə tərtib edilən və dövr ərzində yenilənməyən büdcədir",
-      "Əvvəlcə büdcəyə daxil edilməmiş tədbirlərin maliyyələşdirilməsi üçün nəzərdə tutulan büdcədir",
-      "Yalnız strateji məqsədlərə çatmaq üçün 3 ildən çox müddətə tərtib edilən büdcədir",
-      "Xərclərin əvvəlki dövrlərin kəmiyyətindən asılı olmayaraq müəyyən edildiyi büdcədir"
+      "Müəssisənin gələcək taktikası və strategiyasının planlaşdırılması üçün informasiya formalaşdırmaq",
+      "Dövlət büdcəsinə təqdim olunan vergi bəyannaməsini mütəmadi hazırlamaq",
+      "Kənar auditorun müstəqil rəyini müəssisə adından tərtib etmək",
+      "Maliyyə hesabatlarını məcburi qaydada dövlət orqanlarına göndərmək",
+      "Səhmdarların ümumi yığıncağının protokolunu və qərarlarını rəsmiləşdirmək"
     ],
     "answer": "A"
   },
   {
     "number": "22.",
-    "question": "İstehsal büdcəsinə görə 2 000 ədəd məhsul istehsal olunacaq. Bir məhsul vahidi üçün normativlər: 3 kq material (1 kq-ın qiyməti 4 AZN) və 2 saat müstəqim əmək (1 saatın dəyəri 6 AZN). Müstəqim material və əmək haqqı xərclərinin ümumi büdcəsini hesablayın:",
+    "question": "Professor V.B. İvaşkeviçə görə idarəetmə uçotunun ikinci prinsipi hansıdır?",
     "options": [
-      "48 000 AZN",
-      "24 000 AZN",
-      "100 000 AZN",
-      "30 000 AZN",
-      "96 000 AZN"
+      "Xərclərin və fəaliyyətin nəticələrinin müəssisənin daxili bölmələri üzrə qruplaşdırılması",
+      "Müəyyən olunmuş parametrlərdən kənarlaşmaların hesablanması və səbəblərin aşkar edilməsi",
+      "İdarəetmənin informasiyaya olan tələbatlarının ödənilməsinə istiqamətlənmə",
+      "Müəssisənin fasiləsiz fəaliyyəti",
+      "Büdcə (smeta) metodunun tətbiqi"
     ],
     "answer": "A"
   },
   {
     "number": "23.",
-    "question": "Planlaşdırılan dövrdə satış büdcəsi 12 000 ədəd, dövrün sonuna hazır məhsulun normativ ehtiyatı 1 500 ədəd, dövrün əvvəlinə hazır məhsulun normativ ehtiyatı 800 ədəddir. İstehsal büdcəsini (ədədlə) hesablayın:",
+    "question": "T.P. Karpovaya görə idarəetmə uçotunun prinsiplərinə aşağıdakılardan hansı aiddir?",
     "options": [
-      "12 700 ədəd",
-      "11 300 ədəd",
-      "14 300 ədəd",
-      "9 700 ədəd",
-      "12 000 ədəd"
+      "Planlaşdırma və uçot üçün vahid ölçü vahidlərindən istifadə",
+      "Qərarların yalnız keçmiş dövr əsasında qəbul edilməsi",
+      "İnformasiyanın yalnız kənar istifadəçilərə verilməsi",
+      "Hesabatların dövlət orqanları tərəfindən təsdiqi",
+      "Uçotun hər hesabat dövründə yenidən qurulması"
     ],
     "answer": "A"
   },
   {
     "number": "24.",
-    "question": "Statik büdcə üzrə 1 000 ədəd məhsulun satışı nəzərdə tutulmuşdur: satış qiyməti 20 AZN, bir vahidə dəyişən xərc 12 AZN, daimi xərclər 5 000 AZN. Faktiki satış 1 200 ədəd olmuşdur. Çevik büdcə üzrə mənfəəti hesablayın:",
+    "question": "Mərkəzləşmiş yanaşmada idarəetmə uçotu necə təşkil olunur?",
     "options": [
-      "4 600 AZN",
-      "3 000 AZN",
-      "9 600 AZN",
-      "3 600 AZN",
-      "1 600 AZN"
+      "Müəssisədə yaradılmış xüsusi bölmə tərəfindən tənzimlənir və nəzarət olunur",
+      "Hər struktur bölmə uçotu tamamilə müstəqil, mərkəzi bölmə olmadan aparır",
+      "Yalnız kənar auditor tərəfindən müəssisədən kənarda aparılır",
+      "Dövlət orqanları tərəfindən idarə olunur və nəzarət edilir",
+      "Uçot aparılmır, yalnız statistik məlumat toplanır"
     ],
     "answer": "A"
   },
   {
     "number": "25.",
-    "question": "Xərclər üzrə büdcə göstəricisi 80 000 AZN, faktiki xərclər isə 86 400 AZN olmuşdur. Ümumi kənarlaşmanı mütləq və nisbi (büdcə göstəricisinə görə) ifadədə hesablayın:",
+    "question": "Müəssisə öz idarəetmə uçotu sisteminin modelini necə qura bilər?",
     "options": [
-      "6 400 AZN (8 %)",
-      "6 400 AZN (7,4 %)",
-      "86 400 AZN (108 %)",
-      "6 400 AZN (0,08 %)",
-      "80 000 AZN (92,6 %)"
+      "Özü üçün daha prioritet istiqaməti seçməklə",
+      "Dövlətin təsdiq etdiyi vahid modeli tətbiq etməklə",
+      "Yalnız maliyyə hesabatı formalarına uyğun",
+      "Qonşu müəssisənin modelini eynilə köçürməklə",
+      "Yalnız audit şirkətinin tövsiyəsi ilə"
     ],
     "answer": "A"
   },
   {
     "number": "26.",
+    "question": "Mühazirəyə görə kontrollinq hazırda nə kimi qəbul edilir?",
+    "options": [
+      "Müəssisənin son məqsədinə və nəticəsinə nail olmaq prosesinin idarə olunması sistemi",
+      "Yalnız müəssisənin daxili audit xidməti",
+      "Dövlət vergi nəzarəti orqanı",
+      "Yalnız əmlakın dövri inventarlaşdırılması prosesi",
+      "Yalnız maliyyə hesabatlarının tərtib edilməsi qaydası"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "27.",
+    "question": "İdarəetmə uçotu çərçivəsində qruplaşdırılması məcburi sayılan informasiyaya aşağıdakılardan hansı daxildir?",
+    "options": [
+      "Məhsul qrupları üzrə illik satışın həcmi",
+      "Hər işçinin şəxsi sənədləri",
+      "Müəssisənin təsis sənədlərinin surəti",
+      "Hər qaimənin nömrəsi",
+      "Əməkdaşların məzuniyyət cədvəli"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "28.",
+    "question": "İdarəetmə uçotunun aparılması necə tənzimlənir?",
+    "options": [
+      "təşkilatın özünün istəyi ilə",
+      "beynəlxalq standartlar vasitəsilə",
+      "vergi orqanlarının tələbi ilə",
+      "milli standartlar vasitəsilə",
+      "qanunvericiliyin tələbi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "29.",
+    "question": "Idarəetmə uçotunun elementləri mühasibat uçotuna hansı normativ sənədlərlə daxil edilmişdir?",
+    "options": [
+      "MMUS-ə əsasən",
+      "AR vergi məcəlləsi əsasən",
+      "Mühasibat uçotu” haqqında AR Qanunu, AR-da mühasibat uçotu və mühasibat hesabatlarının aparılma tətbiqi qaydalarına əsasən",
+      "Uçot siyasətinə əsasən",
+      "Daxili siyasətə əsasən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "30.",
+    "question": "Idarəetmə uçotunun əsas funksiyası nədir?",
+    "options": [
+      "Idarəetmə qərarlarının qəbulu prosesinin əsaslandırması",
+      "Təsərrüfat fəaliyyəti faktlarını qeydə almaq",
+      "Planlaşdırma və büdcələşdirmə prosesinin əsaslandırılması",
+      "məhsulun (iş, xidmətin) maya dəyərinin formalaşdırılması",
+      "istehsal fəaliyyətinin qeydə alınması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "31.",
+    "question": "İdarəetmə uçotunun əsas məqsədi informasiyanın ... təqdim edilməsindən ibarətdir:",
+    "options": [
+      "daxili istifadəçilərə",
+      "icra hakimiyyəti orqanlarına",
+      "xarici istifadəçilərə",
+      "daxili istifadəçilərə və icra hakimiyyəti orqanlarına",
+      "ictimaiyyətə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "32.",
+    "question": "Nəzarətin hansı növləri fərqləndirilir?",
+    "options": [
+      "İlkin nəzarət, cari nəzarət və sonrakı nəzarət",
+      "Daxili nəzarət, xarici nəzarət və qarışıq nəzarət",
+      "Operativ nəzarət, taktiki nəzarət və strateji nəzarət",
+      "Planlı nəzarət, plandankənar nəzarət və təsadüfi nəzarət",
+      "Maliyyə nəzarəti, vergi nəzarəti və statistik nəzarət"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "33.",
+    "question": "İdarəetmə uçotunda daxili informasiyanın keyfiyyəti qiymətləndirilərkən məlumatların dürüstlüyü (dəqiqliyi) ilə vaxtında təqdim olunması (operativliyi) arasında nə üçün kompromis edilir və operativlik ön plana çəkilir?",
+    "options": [
+      "Çünki idarəetmə qərarının vaxtında qəbul edilməsi üçün gecikdirilmiş dəqiq məlumat öz faydalılığını və əhəmiyyətini itirir.",
+      "idarəetmə uçotunda maliyyə göstəricilərini dəqiq hesablamaq texniki olaraq mümkün deyildi",
+      "idarəetmə uçotunun hesabatları kənar auditorlar və vergi orqanları üçün nəzərdə tutulur.",
+      "idarəetmə uçotunda yalnız keçmiş dövrün faktiki nəticələri əks etdirilməlidir.",
+      "Çünki idarəetmə uçotunda ikili yazılış və hesablar sistemindən tətbiq edilməsi qadağandır."
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "34.",
+    "question": "İdarəetmə uçotunun metodlarını əks etdirəni göstərin",
+    "options": [
+      "Sənədləşmə, inventarizasiya, qiymət, qruplaşdırma, nəzarətedici hesablar, normalaşdırma, planlaşdırma və limitləşdirmə, təhlil və nəzarət",
+      "Qiymət",
+      "Sənədləşmə, inventarizasiya",
+      "Qiymət, qruplaşdırma, nəzarətedici hesablar, normalaşdırma, planlaşdırma və limitləşdirmə, təhlil və nəzarət",
+      "Kalkulyasiyalaşdırma"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "35.",
+    "question": "Aşağıdakılardan hansı idarəetmə uçotuna məxsusdur, lakin maliyyə hesabatlarının tərkibində yer almır?",
+    "options": [
+      "Məhsul növləri üzrə plan və normativ xərclər barədə informasiya",
+      "Dövrün sonuna tərtib edilən balans hesabatı",
+      "Mənfəət və zərər haqqında standart hesabat forması",
+      "Pul vəsaitlərinin hərəkəti haqqında illik hesabat",
+      "Kapitalda dəyişikliklər haqqında illik hesabat"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "36.",
+    "question": "Mühasibat uçotunun maliyyə və idarəetmə yarımsistemlərinin ümumi cəhəti hansıdır?",
+    "options": [
+      "İnformasiyanın formalaşmasında vahid ümummetodoloji prinsip, qayda və metodlardan istifadə olunması",
+      "Hər ikisinin hesabatlarının dövlət tərəfindən təsdiq olunması",
+      "Hər ikisinin yalnız keçmiş dövrü əks etdirməsi",
+      "Hər ikisinin yalnız kənar istifadəçilər üçün nəzərdə tutulması",
+      "Hər ikisinin eyni dövriliklə məcburi hesabat təqdim etməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "37.",
+    "question": "Aşağıdakılardan hansı idarəetmə uçotuna aid DEYİL?",
+    "options": [
+      "Xarici istifadəçilər üçün dövlətin təsdiq etdiyi formada illik maliyyə hesabatının hazırlanması",
+      "Məsuliyyət mərkəzləri üzrə xərclərin müəyyən edilməsi və qiymətləndirilməsi",
+      "Fəaliyyət növlərinin iqtisadi cəhətdən məqsədəuyğunluğunun qiymətləndirilməsi",
+      "Gələcək strategiyanın planlaşdırılması üçün informasiya hazırlanması",
+      "Konkret məhsul növləri üzrə maya dəyərinin hesablanması və qiymətləndirilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "38.",
+    "question": "Struktur bölmə rəhbərləri üçün hazırlanan hesabatdan fərqli olaraq ali rəhbərlik üçün idarəetmə hesabatında hansı informasiya olmalıdır?",
+    "options": [
+      "Müəssisənin fəaliyyətinə təsir edən kənar və daxili faktorların təhlili",
+      "Kontragentlər və qarışıq bölmələr haqqında zəruri informasiya",
+      "Hər bölmənin gündəlik kassa hərəkəti haqqında ətraflı məlumat",
+      "İşçilərin iş vaxtı cədvəli və məzuniyyət qrafiki",
+      "Əsas vəsaitlərin inventar kartlarının siyahısı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "39.",
+    "question": "İdarəetmə informasiyasını adi informasiyadan fərqləndirən “rentabellik” meyarı nəyi bildirir?",
+    "options": [
+      "Hesabatın formalaşdırılmasından alınan faydanın onun həyata keçirilməsinə çəkilən xərcləri üstələməsini",
+      "Hesabatın hər dövr üçün eyni sayda göstərici ehtiva etməsi və vahid formada hazırlanması",
+      "Müəssisənin mənfəətinin ümumi aktivlərə nisbətinin müəyyən normadan yüksək olması",
+      "İnformasiyanın yalnız pul ifadəsində verilməsi və natural göstəricilərin istisna edilməsi",
+      "Hesabatın yalnız ali rəhbərliyə təqdim olunması və bölmələrə verilməməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "40.",
+    "question": "Mühazirəyə görə informasiyanın dəqiqliyi meyarı necə izah olunur?",
+    "options": [
+      "Məlumatların dürüstlüyü ilə vaxtında təqdim olunması arasında qəbul olunan kompromis kimi",
+      "Hər göstəricinin kopeykə qədər hesablanması kimi",
+      "Yalnız ilkin sənədlərlə üst-üstə düşmə kimi",
+      "Hesabatın yalnız maliyyə nəticələrini əks etdirməsi kimi",
+      "Məlumatın ən çox sayda istifadəçiyə ötürülməsi kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "41.",
+    "question": "Müxtəlif müəssisələrdə idarəetmə uçotu sisteminin spesifikliyi hansı amillərlə müəyyən olunur?",
+    "options": [
+      "Biznesin texnologiyası, normativ bazası, uçot siyasəti və təşkilati quruluşu ilə",
+      "Yalnız müəssisə təsisçilərinin sayı və ixtisası ilə",
+      "Yalnız ölkədə tətbiq olunan vergi dərəcələri ilə",
+      "Yalnız əməkdaşların yaş tərkibi və iş stajı ilə",
+      "Yalnız ofisin yerləşdiyi rayon və binanın sahəsi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "42.",
+    "question": "Nəzarət ilə kontrollinq arasındakı əsas fərq hansıdır?",
+    "options": [
+      "Nəzarət keçmişə yönəlib, səhvləri və kənarlaşmaları aşkarlayır; kontrollinq isə gələcəkdə idarəetməni təmin etməyə və səhvlərin qarşısını almağa yönəlib",
+      "Nəzarət gələcəyə yönəlib və səhvlərin qarşısını alır; kontrollinq isə keçmişdəki kənarlaşmaları aşkarlayır",
+      "Nəzarət yalnız maliyyə hesabatlarına, kontrollinq isə yalnız vergi uçotuna aiddir və onlar bir-birinə təsir etmir",
+      "Nəzarət kənar auditorlar, kontrollinq isə yalnız dövlət orqanları tərəfindən aparılır",
+      "Aralarında fərq yoxdur, hər ikisi yalnız keçmiş dövrün səhvlərini aşkarlamaq üçündür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "43.",
+    "question": "İdarəetmə uçotu sisteminin iki başlıca xüsusiyyəti hansılardır?",
+    "options": [
+      "İnformasiyadan istifadə edənlərə istinad və məlumatların təqdim olunmasının operativliyi",
+      "Bazis bərabərliyinə əsaslanma və hesabatın mütləq dərc edilməsi",
+      "Ümumqəbuledilmiş standartlara uyğunluq və aparılmasının məcburiliyi",
+      "Yalnız keçmiş dövrlərə yönəlmə və informasiyanın sənədlərlə təsdiqi",
+      "Kənar istifadəçilərə yönəlmə və illik dövrülük"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "44.",
+    "question": "İdarəetmə uçotunun mühasibat uçotunun vahid sistemindən ayrılması aşağıdakılarla şərtlənir?",
+    "options": [
+      "idarəetmə uçotunun məqsədi və vəzifələri ilə",
+      "vergi orqanlarının tələbləri ilə",
+      "Maliyyə uçotunun aparılma xüsusiyyəti ilə",
+      "Maliyyə orqanlarının tələbi ilə",
+      "statistik  orqanların tələbi ilə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "45.",
+    "question": "İdarəetmə uçotunun mühüm vəzifəsi nədir?",
+    "options": [
+      "İdarəetmə uçotunun mühüm vəzifəsi optimal idarəetmə qərarlarının qəbul edilməsi üçün informasiya hazırlamaqdan ibarətdir",
+      "İdarəetmə uçotunun mühüm vəzifəsi məhsul istehsalı, fəaliyyəti haqqında məlumatlar əldə etməkdən ibarətdir",
+      "İdarəetmə uçotunun mühüm vəzifəsi müəssisənin istehsal fəaliyyəti haqqında məlumatlar əldə etməkdən ibarətdir",
+      "İdarəetmə uçotunun mühüm vəzifəsi xarici istifadəçilər üçün zəruri məlumatlar hazırlamaqdan ibarətdir",
+      "Əsas məqsədi hesabatların hazırlanmasıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "46.",
+    "question": "İdarəetmə uçotunun obyektləri hansilardır?",
+    "options": [
+      "Bütünlükdə müəssisənin və onun ayrı-ayrı struktur bölmələrinin məsrəfləri, istehsal təsərrüfat fəaliyyətinin nəticələri, daxili qiymətin əmələ gəlməsi, büdcənin planlaşdırılması və daxili hesabat",
+      "Müəssisənin debitor və kreditor borcları",
+      "Fəaliyyətin maliyyə nəticələri",
+      "Müəssisənin gəlirləri və xərcləri",
+      "Müəssisənin malsatanlara borcu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "47.",
+    "question": "İdarəetmə uçotunun predmetini nə təşkil edir?",
+    "options": [
+      "ümumilikdə müəssisənin və onun ayrı-ayrı struktur bölmələrinin (məsuliyyət mərkəzlərinin) istehsal fəaliyyəti",
+      "müəssisənin təsərrüfat fəaliyyəti",
+      "Daşıyıcılər üzrə xərclər və gəlirlərin uçotu",
+      "Müəssisənin struktur bölmələrinin istehsal uçotu",
+      "müəssisənin maliyyə  fəaliyyəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "48.",
+    "question": "İdarəetmə uçotunun prinsiplərini əks etdirəni göstərin.",
+    "options": [
+      "Müəssisə fəaliyyətinin fasiləsizliyi, vahid plan-ölçü vahidindən istifadə, müəssisə bölmələrinin fəaliyyətinin nəticələrinin qiymətləndirilməsi, ardıcıllıq yolu ilə keçən və təkrarən istifadə edilməsi, daxili hesabat göstəricilərinin formalaşması, büdcə metodunun tətbiqi, Hesablama metodu və ikili yazılışdan istifadə, dolğunluq və analitik, dövrilik",
+      "Daxili hesabat göstəricilərinin formalaşması",
+      "Müəssisə fəaliyyətinin fasiləsizliyi",
+      "Bazis bərabərliyi",
+      "Müəssisənin satış planı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "49.",
+    "question": "İdarəetmə uçotu sisteminin təşkili və aparılması ilə məşğul olan şəxsə aşağıdakı vəzifələrdən hansı həvalə olunmalıdır?",
+    "options": [
+      "İdarəetmə uçotu sisteminin funksiyalarının koordinasiyası və onlara düzəlişlərin verilməsi",
+      "Kənar auditorun rəyini müəssisə adından imzalamaq və dövlət orqanına təqdim etmək",
+      "Vergi bəyannaməsini hazırlayıb dövlət orqanına təqdim etmək",
+      "Ümumi yığıncağın qərarlarını təsdiq edib qüvvəyə mindirmək",
+      "Əsas vəsaitlərin amortizasiya dərəcələrini qanunla müəyyən etmək"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "50.",
+    "question": "Müəssisə iki hesabat hazırlayır: A — dövlət orqanlarına təqdim olunan illik hesabat; B — direktor üçün aylıq, bölmələr üzrə xərc və mənfəət hesabatı. Hansı ifadə düzgündür?",
+    "options": [
+      "A standart formada, məcburi və əsasən keçmiş dövr üzrədir; B müəssisənin tələbinə görə, müxtəlif təfərrüatda və gələcəyə yönəlik elementlərlə hazırlanır",
+      "Hər iki hesabatın forması və məzmunu dövlət tərəfindən təsdiq edilmiş vahid qaydalarla müəyyən olunur",
+      "A hesabatı rəhbərliyin istəyindən asılı olaraq dəyişir, B hesabatı isə qanunla tənzimlənir və məcburi təqdim olunur",
+      "B hesabatı kənar istifadəçilər üçün məcburidir və dövlət orqanlarına təqdim edilməlidir",
+      "Hər iki hesabat yalnız gələcək dövr üçün proqnoz xarakteri daşıyır və keçmişi əks etdirmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "51.",
+    "question": "Mühasib bölmə üzrə xərc hesabatını dəqiq hazırlayıb, lakin onu menecerə ay bitəndən iki ay sonra təqdim edir. İdarəetmə uçotu informasiyasının hansı keyfiyyəti pozulub?",
+    "options": [
+      "Operativlik (vaxtında olma)",
+      "Dəqiqlik (dürüstlük)",
+      "Obyektivlik (qərəzsizlik)",
+      "Tamlıq (əhatəlilik)",
+      "Anlaşıqlılıq (aydınlıq)"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "52.",
+    "question": "Bölmə rəhbəri aylıq hesabat alır; hesabatda keçmiş göstəricilər dəqiqdir, lakin plan və proqnoz göstəriciləri yoxdur. Mühazirəyə görə bu hesabat nə baxımdan natamamdır?",
+    "options": [
+      "Struktur bölmə rəhbəri üçün hesabatda plan və proqnoz xarakterli informasiya da olmalıdır",
+      "Keçmiş göstəricilərin dəqiqliyi idarəetmə hesabatında tələb olunmur",
+      "Hesabata mütləq kənar auditorun rəyi əlavə olunmalıdır",
+      "Hesabatda yalnız müəssisə üzrə ümumi nəticələr olmalıdır",
+      "Plan göstəriciləri qanunla qadağandır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "53.",
+    "question": "Direktor ay sonunda büdcədən kənarlaşmaları aşkarlayıb hesabat alır; digər şirkətdə isə ay ərzində riskləri əvvəlcədən proqnozlaşdırıb tədbir görürlər. Mühazirədəki anlayışlara görə hansı doğrudur?",
+    "options": [
+      "Birinci halda nəzarət, ikinci halda kontrollinq üstünlük təşkil edir",
+      "Birinci halda kontrollinq, ikinci halda nəzarət üstünlük təşkil edir",
+      "Hər iki halda yalnız nəzarət tətbiq olunur",
+      "Hər iki halda yalnız kontrollinq tətbiq olunur",
+      "Heç birində idarəetmə uçotu tətbiq olunmur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "54.",
+    "question": "Şirkət xərcləri və nəticələri bölmələr üzrə ayrıca qruplaşdırır, planla faktiki arasındakı fərqlərin səbəblərini araşdırır. İvaşkeviçin hansı prinsipləri tətbiq olunur?",
+    "options": [
+      "İkinci və üçüncü prinsiplər",
+      "Yalnız birinci prinsip",
+      "Birinci və ikinci prinsiplər",
+      "Birinci və üçüncü prinsiplər",
+      "Yalnız ikinci prinsip"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "55.",
+    "question": "Şirkətin üç filialı var; hər filialın mühasibi idarəetmə uçotunu fərqli metodla aparır, mərkəzi bölmə yoxdur. Bu hansı yanaşmadır və hansı problem yarana bilər?",
+    "options": [
+      "Qeyri-mərkəzləşmiş yanaşma; filialların məlumatlarını müqayisə və konsolidasiya etmək çətinləşə bilər",
+      "Mərkəzləşmiş yanaşma; filial hesabatları qanunla qadağan olunur",
+      "Mərkəzləşmiş yanaşma; filiallar arasında koordinasiya artır",
+      "Qeyri-mərkəzləşmiş yanaşma; uçot vahid metodla aparılır",
+      "Qeyri-mərkəzləşmiş yanaşma; idarəetmə uçotu qeyri-mümkündür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "56.",
+    "question": "Hesabatın hazırlanmasına 40 000 AZN xərc çəkilir, onun rəhbərliyə verdiyi fayda isə 25 000 AZN-dir. Mühazirədəki meyara görə bu hesabat hansı tələbi pozur?",
+    "options": [
+      "Rentabellik meyarını",
+      "Dövrülük meyarını",
+      "İnformasiyanın ötürülmə formasını",
+      "İnformasiyanın dəqiqliyi meyarını",
+      "Məsuliyyətin dəqiq müəyyənləşdirilməsi meyarını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "57.",
+    "question": "Mühasibat – idarəetmə uçotunun əsasını nə təşkil edir?",
+    "options": [
+      "istehsalat uçotu",
+      "vergi uçotu",
+      "Statistik uçotu",
+      "Operativ uçot",
+      "Natural uçot"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "58.",
+    "question": "Mühasibat (maliyyə) uçotunu kimlər aparmalıdır?",
+    "options": [
+      "Bütün hüquqi və fiziki şəxslər",
+      "Mülkiyyət formasından asılı olmayaraq ölkə ərazisində bütün hüquqi şəxslər",
+      "Dövlət mülkiyyətində olan hüquqi şəxslər",
+      "Ölkə ərazisində yerləşən xarici hüquqi şəxslər",
+      "Yalnız fiziki şəxslər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "59.",
+    "question": "Mühasibat uçotunda əməliyyat hesabları hansılardır?",
+    "options": [
+      "Aktiv və passiv hesablar",
+      "Fondlar və kapitallar hesabları",
+      "Pul passivləri və hesablaşmalar",
+      "Kalkulyasiyaedici, toplayıcı – bölüşdürücü, maliyyə nəticəli hesablar",
+      "bölüşdürücü, maliyyə nəticəli hesablar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "60.",
+    "question": "Mühasibat uçotunda qeyri-maddi aktivlər dedikdə nə nəzərdə tutulur?",
+    "options": [
+      "Qeyri - maddi aktivlər dedikdə fiziki əsası olmayan, lakin sahibkarın imtiyazı və hüquqi əsasında dəyər yaradan dövriyyədən kənar aktivlər nəzərdə tutulur",
+      "Qeyri - maddi aktivlər dedikdə uzun müddət istifadə edilən və gəlir gətirən dövriyyədən kənar aktivlər nəzərdə tutulur",
+      "Qeyri - maddi aktivlər dedikdə yalnız patentlər, lisenziyalar, ticarət markaları və əmtəə nişanları nəzərdə tutulur",
+      "Qeyri - maddi aktivlər dedikdə torpaq sahəli və təbiətdən istifadə obyektləri nəzərdə tutulur",
+      "Qeyri -maddi aktivlər dedikdə qısamüddətli aktivlər başa düşülür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "61.",
+    "question": "Aşağıda yazılanlardan hansı yanlışdır?",
+    "options": [
+      "Bölüşdürmə metodunun tətbiqi zamanı mal-material ehtiyatları dəyişkən istehsal məsrəflərinə uyğun dəyərləndirilir.",
+      "Bölüşdürmə metodu həm də tam məsrəf hesablanması kimi də tanınır",
+      "Qısa-müddətli dövr nəzərdən keçirilərsə, marjinal metod ilə hesablanmış maya dəyəri sabit qalır",
+      "Marjinal məsrəf ele məsrəfdir ki, məhsul istehsal olunmasaydı həmin məsrəfin yaranmasının qarşısı alına bilərdi",
+      "Uzunmüddətli dövr nəzərdən keçirilərsə, marjinal metod ilə hesablanmış maya dəyəri sabit qalmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "62.",
+    "question": "Balanslaşdırılmış göstəricilər sistemi (BGS) fəaliyyəti hansı dörd tərkib üzrə əks etdirir?",
+    "options": [
+      "Maliyyə, müştəri, daxili biznes-proseslər və heyətin inkişafı",
+      "Maliyyə, vergi, kadr və marketinq",
+      "İstehsal, satış, təchizat və maliyyə",
+      "Xərclər, gəlirlər, nəticələr və risklər",
+      "Strateji, taktiki, operativ və maliyyə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "63.",
+    "question": "Baş (əsas) büdcə dedikdə bunlardan hansı nəzərdə tutulur",
+    "options": [
+      "bütövlükdə müəssisə üçün tərtib olunan planların məcmusu",
+      "Müəssisənin satış planı",
+      "Müəssisənin əsas istehsalat bölmələri üçün tərtib olunan planların məcmusu",
+      "Filialların istehsal planlarının məcmusu",
+      "İnzibati xərclər planı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "64.",
+    "question": "Baş büdcənin hazırlanması prosesində ilkin başlanğıc nöqtə hansı büdcənin tərtibi hesab olunur",
+    "options": [
+      "satış büdcəsi",
+      "satışın maya dəyəri büdcəsi",
+      "kommersiya xərcləri büdcəsi",
+      "istehsal büdcəsi",
+      "pul vəsaitləri hərəkəti üzrə büdcə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "65.",
+    "question": "Daxili idarəetmə hesabatlarının kütləvi informasiya vasitələrində dərc edilməsi həyata keçirilir?",
+    "options": [
+      "heç bir halda dərc olunmur",
+      "hər rüb",
+      "müəssisə rəhbəri dəyişdikdə",
+      "hər il",
+      "hər  gün"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "66.",
+    "question": "Daxili nəzarət sisteminin zəif olması ilk növbədə hansı riskə səbəb olur?",
+    "options": [
+      "Səhvlər və fırıldaqçılıq riskinin artmasına",
+      "Mənfəətin avtomatik artmasına",
+      "Vergi yükünün azalmasına",
+      "Satışların sabit qalmasına",
+      "İstehsal xərclərinin yox olmasına"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "67.",
+    "question": "İdarəetmə qərarların hazırlanma və həyata keçirilməsində idarəetmə uçotu proseslərin bilavasitə neçə mərhələsini əhatə edir?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "5",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "68.",
+    "question": "R şirkəti sabit qaimə məsrəflərini maşın-saatlar əsasında maya dəyərinə bölüşdürür. \nKeçən il ərzində çəkilən cəmi qaimə məsrəfləri 120.000$, sərf edilən maşın-saatlar isə 45.520  olub. Sabit qaimə məsrəfləri normadan 6.200 aşağı səviyyədə bölüşdürülüb. Büdcədə proqnozlaşdırılmış maşın-saatların 42.000 saat olduğunu nəzərə alaraq sabit qaimə məsrəflərinin bölüşdürülmə dərəcəsini hesablayın.",
+    "options": [
+      "2,50$",
+      "3,86$",
+      "2,64$",
+      "2,96$",
+      "2,76$"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "69.",
+    "question": "Şirkət realizə olunacaq məhsulun maya dəyərini 2 000 000 manat məbləğində planlaşdırıb. O cümlədən daimi məsrəflər 400 000 manat dəyişən məsrəflər isə ümumi satışın 75% ni təşkil edir. Şirkət satışın həcmini nə qədər planlaşdırır?",
+    "options": [
+      "2 133 333 manat",
+      "2 666 667 manat",
+      "2 400 000 manat",
+      "4 200 000 manat",
+      "2 766 667 manat"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "70.",
+    "question": "Şirkətin hazırladığı bütün məhsulların istehsalına nəzarət etmək üçün dörd \nsupervayzer (usta) fəaliyyət göstərir. Bu supervayzerlərə ödənilən əmək haqqı aşağıdakılardan hansıdır",
+    "options": [
+      "İstehsal üzrə qaimə məsrəfləri",
+      "İnzibati qaimə məsrəfləri",
+      "Birbaşa əmək məsrəf",
+      "Birbaşa istehsal xərcləri",
+      "Satış məsrəfləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "71.",
+    "question": "Strateji idarəetmə uçotu hansı üç mərhələdən ibarətdir?",
+    "options": [
+      "Qərarlar üçün informasiya təminatının yaradılması; uzunmüddətli planlaşdırma (strategiyanın icrası); strategiyanın reallaşdırılmasına nəzarət və onun təhlili",
+      "Variantların relevant təhlili; büdcələşdirmə; idarəetmə hesabatının tərtibi",
+      "Balanslaşdırılmış göstəricilərin seçilməsi; xərclərin təsnifatı; maya dəyərinin kalkulyasiyası",
+      "Operativ, taktiki və strateji qərarların qəbulu",
+      "Artım; sabit vəziyyət; məhsul “yığımı”"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "72.",
+    "question": "Strateji idarəetmə uçotunda xərclərin təhlilində istehsal olunan məhsulların həcminə münasibət necədir?",
+    "options": [
+      "İstehsal olunan məhsulların həcmi əhəmiyyətli amil sayılmır",
+      "Xərclərin təhlili istehsal olunan məhsulların miqdarından asılı olaraq aparılır",
+      "Xərclər yalnız keçmiş dövr üzrə faktiki göstəricilərlə təhlil olunur",
+      "Xərclərin təhlili ümumiyyətlə həyata keçirilmir",
+      "Yalnız daimi xərclər təhlil olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "73.",
+    "question": "Transfer qiymətləri hansı məqsədlə istifadə olunur?",
+    "options": [
+      "Bölmələrarası əməliyyatları qiymətləndirmək üçün",
+      "Yalnız vergi hesabatı üçün",
+      "Yalnız maliyyə uçotu üçün",
+      "İşçilərin maaşını hesablamaq üçün",
+      "Sabit xərcləri bölüşdürmək üçün"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "74.",
+    "question": "Məhsul \"yığımı” mərhələsi üçün başlıca maliyyə məqsədi nədir?",
+    "options": [
+      "Pul axınlarının maksimum həcmdə qaytarılmasına nail olmaq",
+      "Bütöv seqmentdə gəlirlərin və satışın həcminin faizlə artımına nail olmaq",
+      "İnvestisiya olunan kapitaldan maksimum gəlir alınmasına cəhd göstərmək",
+      "Yeni məhsulların inkişafı üçün xeyli resurslar cəlb etmək və istehsal güclərini genişləndirmək",
+      "İnfrastruktur sisteminə investisiya qoyuluşunu artırmaq"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "75.",
+    "question": "Ənənəvi idarəetmə uçotu əsasən hansı qərarlara xidmət göstərməyə hədəflənmişdi?",
+    "options": [
+      "Operativ və taktiki qərarlara",
+      "Yalnız strateji qərarlara",
+      "Yalnız investisiya qərarlarına",
+      "Yalnız kənar istifadəçilər üçün qərarlara",
+      "Yalnız vergi qərarlarına"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "76.",
+    "question": "Strateji idarəetmə uçotunda qərarlar üçün informasiya təminatı yaradılarkən informasiya hansı məlumatları da əhatə etməlidir?",
+    "options": [
+      "Müəssisənin kənar mühiti və əsas rəqibləri haqqında məlumatları",
+      "Yalnız keçən ayın kassa əməliyyatları və bank çıxarışları haqqında məlumatları",
+      "Yalnız işçilərin əmək haqqı cədvəli və kadr dəyişiklikləri haqqında məlumatları",
+      "Yalnız əsas vəsaitlərin amortizasiya hesablamaları haqqında məlumatları",
+      "Yalnız anbar qalıqları və inventarlaşdırma nəticələri haqqında məlumatları"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "77.",
+    "question": "Strateji idarəetmə uçotunun üçüncü mərhələsi olan strategiyanın reallaşdırılmasına nəzarət və təhlil hansı sistemə istinad edir?",
+    "options": [
+      "Balanslaşdırılmış göstəricilər sisteminə (BGS)",
+      "Sıfır baza büdcələşdirməsi sisteminə",
+      "Direkt-kostinq (marjinal kalkulyasiya) sisteminə",
+      "Standart-kost (normativ) sisteminə",
+      "Transfert qiymətləri sisteminə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "78.",
+    "question": "İdarəetmə qərarlarının hazırlanması prosesi hansı işlərin yerinə yetirilməsini nəzərdə tutur?",
+    "options": [
+      "idarəetmə obyekti haqqında informasiyanın yığılması, işlənməsi va təhlili, məqsədin müəyyən edilməsi və qərarın hazırlanması, idarəedici əmrin verilməsi, onun icraçılara çatdırılması va qərarların həyata keçirilməsi",
+      "idarəedici əmrin verilməsi, onun icraçılara çatdırılması və qərarların hayata keçirilməsi",
+      "idarəetmə obyekti haqqında informasiyanın yığılması, işlənməsi va təhlili",
+      "idarəedici əmrin verilməsi və onun icraçılara çatdırılması",
+      "malsatan və podratçılara verilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "79.",
+    "question": "İdarəetmə qərarlarının qəbul edilməsi üçün xərclər hansı növə bölünür?",
+    "options": [
+      "Dəyişən, daimi xərclər, nəzərə alınan və nəzərə alınmayan xərclər; qaytarılmayan xərclər, xəyali xərclər",
+      "Müstəqim və qeyri müstəqim xərclər",
+      "Sabit və dəyişən xərclər",
+      "Sadə və mürəkkəb xərclər",
+      "Daimi dəyişən xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "80.",
+    "question": "İdarəetmə qərarlarının qəbul edilməsi və həyata keçirilməsi prosesi neçə\n mərhələdən ibarətdir?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "81.",
+    "question": "Mühasibat (maliyyə) uçotunun normativ tənzimlənməsində müəssisənin uçot siyasəti və onun tətbiqi ilə bağlı təşkilati-sərəncamverici sənədlər neçənci pilləni təşkil edir?",
+    "options": [
+      "Dördüncü pilləni",
+      "Birinci pilləni",
+      "İkinci pilləni",
+      "Üçüncü pilləni",
+      "Beşinci pilləni"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "82.",
+    "question": "İdarəetmə uçotundan fərqli olaraq maliyyə uçotu kim tərəfindən tənzimlənir?",
+    "options": [
+      "Dövlət tərəfindən (qanunvericilik və standartlar vasitəsilə)",
+      "Yalnız müəssisənin rəhbəri tərəfindən",
+      "Struktur bölmələrin rəhbərləri tərəfindən",
+      "Müəssisənin kreditorları tərəfindən",
+      "Daxili istifadəçilərin sorğusuna əsasən müəssisənin menecerləri tərəfindən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "83.",
+    "question": "BGS-in dördüncü tərkibi olan “təhsil və inkişaf” hansı məqsəd və göstəriciləri əks etdirir?",
+    "options": [
+      "Şirkətin heyətinin təhsili və inkişafı ilə bağlı məqsəd və göstəriciləri",
+      "Bazar seqmentlərinin əhatəsini",
+      "Dəyər zəncirinin əməliyyat proseslərini",
+      "Mənfəətin investorlar arasında bölüşdürülməsini",
+      "Xərclərin başvermə yerləri üzrə qruplaşdırılmasını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "84.",
+    "question": "Aşağıdakılardan hansı BGS-in təhsil və inkişaf tərkibinin istiqamətlərindən biridir?",
+    "options": [
+      "İnformasiya sisteminin imkanları",
+      "Müştərinin istehlak dəyəri",
+      "Qiymətlərin yenidən nəzərdən keçirilməsi",
+      "Aktivlərin amortizasiya metodu",
+      "Büdcənin təsdiq müddəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "85.",
+    "question": "Daxili dəyər zəncirində innovasiya prosesi nəyi ifadə edir?",
+    "options": [
+      "Müştərilərin meydana çıxan və ya gizli ehtiyaclarının öyrənilməsini",
+      "Məhsulun satışından sonra müştəriyə göstərilən xidməti, yəni satışdan sonrakı xidməti",
+      "Hazır məhsulun anbarda saxlanmasını və uçotunu",
+      "Əmək haqqının hesablanmasını və ödənilməsini",
+      "Xərclərin başvermə yerləri üzrə bölüşdürülməsini və uçotunu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "86.",
+    "question": "Məhsulun satışı ilə əlaqədar xərclər uçot praktikasında necə adlanır?",
+    "options": [
+      "Kommersiya xərcləri",
+      "Ümumistehsalat xərcləri",
+      "Ümumtəsərrüfat xərcləri",
+      "Qeyri-məhsuldar xərclər",
+      "Müstəqim material xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "87.",
+    "question": "Xərclərin elementlər üzrə tərkibi haqqında hansı fikir doğrudur?",
+    "options": [
+      "Bütün uçot subyektləri üçün eynidir, mülkiyyət formasından və ixtisaslaşmadan asılı deyil",
+      "Hər müəssisə üçün ixtisaslaşmasından və mülkiyyət formasından asılı olaraq fərqli müəyyən edilir",
+      "Yalnız dövlət mülkiyyətində olan müəssisələr üçün eyni qəbul edilir",
+      "Yalnız istehsal müəssisələri üçün müəyyən edilir, xidmət müəssisələri üçün yox",
+      "İxtisaslaşmadan asılı olaraq elementlərin sayı və tərkibi dəyişir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "88.",
+    "question": "Alternativ xərclər nədir?",
+    "options": [
+      "İstifadə edilməmiş imkanlar üzrə xərclər (seçilməyən variantdan itirilən fayda)",
+      "Keçmişdə çəkilmiş və heç bir halda geri qaytarıla bilməyən xərclər",
+      "Məhsulun maya dəyərinə birbaşa silinən istehsal xərcləri",
+      "Hesabat dövründə hələ ödənilməmiş, lakin tanınmış xərclər",
+      "Planlaşdırılmış və normativ maya dəyərinə daxil edilən xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "89.",
+    "question": "Material ehtiyatlarının sərfinin qiymətləndirilməsində FİFO metodunun mahiyyəti nədir?",
+    "options": [
+      "Əvvəl daxil olmuş ehtiyatlar əvvəl sərf olunmuş sayılır və birinci satınalmanın qiymətləri ilə qiymətləndirilir",
+      "Sonuncu daxil olmuş ehtiyatlar birinci sərf olunmuş sayılır və sonuncu satınalmanın qiymətləri ilə qiymətləndirilir",
+      "Bütün ehtiyatlar hər dəfə yalnız orta çəki qiyməti ilə qiymətləndirilir",
+      "Ehtiyatlar yalnız dövrün sonundakı bazar qiyməti ilə qiymətləndirilir",
+      "Ehtiyatlar yalnız əvvəlcədən müəyyən edilmiş normativ qiymətlə qiymətləndirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "90.",
+    "question": "İstehsal məsrəfləri iqtisadi məzmununa görə necə qruplaşdırılır?",
+    "options": [
+      "İqtisadi elementlər və maddələr üzrə",
+      "Yalnız birbaşa və dolayı üzrə",
+      "Sabit və dəyişən üzrə",
+      "Plan və faktiki üzrə",
+      "Cari və kapital üzrə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "91.",
+    "question": "İstehsal məsrəflərinin iqtisadi elementlər üzrə təsnifatına aşağıdakılardan hansı daxildir?",
+    "options": [
+      "Material xərcləri, əmək haqqı, amortizasiya",
+      "İstehsalat və qeyri-istehsalat xərcləri",
+      "Birbaşa və dolayı xərclər",
+      "Sabit və dəyişən xərclər",
+      "Kommersiya xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "92.",
+    "question": "Məhsulun istehsalı ilə birbaşa əlaqədar olan və maya dəyərinə birbaşa silinən xərclər necə adlanır?",
+    "options": [
+      "Birbaşa məsrəflər",
+      "Dolayı məsrəflər",
+      "Ümumi təsərrüfat xərcləri",
+      "Sabit məsrəflər",
+      "İdarəetmə xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "93.",
+    "question": "Məsrəflər anlayışı mühasibat uçotunda nəyi ifadə edir?",
+    "options": [
+      "Resursların məqsədli şəkildə sərf olunmasını",
+      "Yalnız pul vəsaitlərinin xaric olmasını",
+      "Gəlirlərin azalmasını",
+      "Vergi öhdəliklərini",
+      "Aktivlərin ləğv edilməsini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "94.",
+    "question": "Rəhbərlik televizor satış bazarını genişləndirmək məqsədilə qiymətin aşağı salınmasının mümkünlüyünü qiymətləndirmək istəyir. İdarəetmə uçotu bu halda hansı informasiyanı verməlidir?",
+    "options": [
+      "Qiymət endirimindən sonra məhsulun marjinal gəlirinin və mənfəətin necə dəyişəcəyi barədə proqnoz",
+      "Keçən ilin illik maliyyə hesabatının müstəqil audit rəyi",
+      "Vergi orqanına təqdim olunmuş bəyannamənin surəti və qəbzi",
+      "Əsas vəsaitlərin ötən ay aparılmış inventarlaşdırma aktı",
+      "Müəssisənin təsis sənədləri və dövlət qeydiyyatı barədə arayış"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "95.",
+    "question": "Ənənəvi idarəetmə uçotunda büdcələşdirmə hansı rolu oynayır?",
+    "options": [
+      "Qəbul olunan qərarların hansı resurslar hesabına icra olunacağı və hansı maliyyə nəticələrinin alınacağı barədə informasiya verir",
+      "Qərarların alternativlərini müqayisə edərək ən sərfəlisini seçmək üçün relevant təhlil aparır",
+      "Müəssisənin real maliyyə vəziyyəti haqqında hesabat tərtib edərək rəhbərliyə təqdim edir",
+      "Yalnız faktiki nəticələrdən kənarlaşmaların səbəblərini aşkarlayır",
+      "Strateji məqsədləri və uzunmüddətli inkişaf istiqamətlərini müəyyən edir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "96.",
+    "question": "Strateji idarəetmə uçotunda uzunmüddətli büdcə nəyi əks etdirir?",
+    "options": [
+      "İnvestisiya qoyuluşunu — müəssisənin cari və gələcək maliyyə imkanlarına uyğun",
+      "Yalnız cari ayın kommunal xərclərini və qısamüddətli ödənişləri",
+      "Yalnız vergi öhdəliklərinin ödəniş cədvəlini və cərimələri",
+      "Yalnız əmək haqqı fondunun aylıq planını",
+      "Yalnız satışın aylıq planını və pul daxilolmalarını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "97.",
+    "question": "Biznes tsiklinin artım mərhələsində ümumi maliyyə məqsədi nədir?",
+    "options": [
+      "Seqmentdə gəlirlərin və satış həcminin faizlə artımı",
+      "Pul axınlarının maksimallaşdırılması",
+      "Əlavə investisiyaların tamamilə dayandırılması",
+      "Qoyuluşların üstün rentabelliyinin nümayişi",
+      "Xərclərin tam ləğvi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "98.",
+    "question": "Sabit vəziyyət mərhələsində biznes vahidi investisiya və reinvestisiya qoyuluşları ilə bağlı nəyi nümayiş etdirməyə çalışır?",
+    "options": [
+      "Qoyuluşların üstün rentabelliyini",
+      "Əlavə qoyuluşların tələb olunmadığını",
+      "Satışın sürətli faizlə artımını",
+      "Məhsulların həyat tsiklinin başlanğıcındakı artım potensialını",
+      "Yalnız pul axınlarının maksimallaşdırılmasını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "99.",
+    "question": "Maliyyə-strateji istiqamətlərdən hansı kapitalın gəlirliliyi və investisiyaların rentabelliyi kimi məqsədlərə nail olunması ilə bağlıdır?",
+    "options": [
+      "Aktivlərdən istifadə və investisiya strategiyası",
+      "Gəlirlərin artımı və fəaliyyət strukturunun genişlənməsi",
+      "Xərclərin ixtisarı və məhsuldarlığın artması",
+      "Müştərilərin ehtiyaclarının öyrənilməsi",
+      "İşçilərin motivasiyası"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "100.",
+    "question": "Təklifin istehlak dəyəri göstəricisində malların və xidmətlərin xarakteristikası hansı üç elementi birləşdirir?",
+    "options": [
+      "Funksionallıq, qiymət və keyfiyyət",
+      "İmic, reklam və reputasiya",
+      "Sifariş, çatdırılma və satışdan sonrakı xidmət",
+      "Gəlir, xərc və mənfəət",
+      "Təchizat, istehsal və anbar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "101.",
+    "question": "Hesablama (tahakkuk) prinsipinə görə xərclər nə vaxt tanınır?",
+    "options": [
+      "Xərclər baş verdikdə, pulun ödənilməsindən asılı olmayaraq",
+      "Yalnız pul vəsaiti faktiki ödəndikdə",
+      "Yalnız ayın sonunda, hesabatlar tərtib edildikdə",
+      "Yalnız mal-material anbara qəbul edildikdə",
+      "Yalnız satış gəliri pul formasında daxil olduqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "102.",
+    "question": "Mebel istehsalında aşağıdakı xərclərdən hansı həm müstəqim, həm də dəyişəndir?",
+    "options": [
+      "Mebelin hazırlanmasında istifadə olunan taxta",
+      "Sex rəisinin aylıq əmək haqqı",
+      "Zavod binasının icarə haqqı",
+      "Zavod binasının sığortası",
+      "İnzibati binanın qızdırılması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "103.",
+    "question": "Menecer anbarı özü istifadə etməyi seçdi, halbuki onu icarəyə verib ildə 8 000 AZN gəlir əldə edə bilərdi. Bu 8 000 AZN xərc anlayışı baxımından nədir?",
+    "options": [
+      "Alternativ (itirilmiş imkan) xərci",
+      "Batmış xərc (geri qaytarılmayan xərc)",
+      "Daimi dolayı xərc (qaimə xərci)",
+      "Dəyişən müstəqim xərc",
+      "Qeyri-məhsuldar xərc (zay itgisi)"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "104.",
+    "question": "Həm sabit, həm də dəyişən xarakterli elementləri özündə birləşdirən məsrəflər necə adlanır?",
+    "options": [
+      "Yarımstasionar (və ya qarışıq) məsrəflər",
+      "Yalnız birbaşa məsrəflər",
+      "İqtisadi elementlər",
+      "Alternativ xərclər",
+      "Diskret xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "105.",
+    "question": "İstehsal həcmindən asılı olmayaraq ümumi məbləği sabit qalan, lakin bir vahidə düşən məbləği istehsal həcmi dəyişdikcə əks istiqamətdə dəyişən məsrəflər hansılardır?",
+    "options": [
+      "Sabit məsrəflər",
+      "Dəyişən məsrəflər",
+      "Birbaşa məsrəflər",
+      "Marjal məsrəflər",
+      "Birbaşa material xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "106.",
+    "question": "İstehsal həcminin dəyişməsindən asılı olaraq ümumi məbləği dəyişən, lakin bir vahidə düşən məbləği sabit qalan məsrəflər hansılardır?",
+    "options": [
+      "Dəyişən məsrəflər",
+      "Sabit məsrəflər",
+      "Qarışıq məsrəflər",
+      "Diskret məsrəflər",
+      "Alternativ məsrəflər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "107.",
+    "question": "Məhsul növləri arasında birbaşa bölüşdürülməsi mümkün olmayan və ya məqsədəmüvafiq sayılmayan xərclər necə adlanır?",
+    "options": [
+      "Dolayı məsrəflər",
+      "Birbaşa məsrəflər",
+      "Əsas xərclər",
+      "Dəyişən xərclər",
+      "Reqlamentləşdirilmiş xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "108.",
+    "question": "Aşağıdakı ifadələrdən hansı doğrudur?",
+    "options": [
+      "Maliyyə uçotu məcburidir və dövlət tərəfindən tənzimlənir, idarəetmə uçotu isə müəssisənin öz tələbatına görə təşkil olunur",
+      "İdarəetmə uçotu hesabatları qanunla müəyyən edilmiş standart formada təqdim olunur",
+      "Maliyyə uçotu yalnız daxili menecerlər üçündür",
+      "İdarəetmə uçotu informasiyası audit olunmadan kənar istifadəçilərə açıqlanmalıdır",
+      "Maliyyə və idarəetmə uçotu informasiyası heç bir halda üst-üstə düşə bilməz"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "109.",
+    "question": "Şirkət idarəetmə uçotunu yalnız maliyyə hesabatlarındakı məlumatlarla məhdudlaşdırır. Bu yanaşmanın əsas çatışmazlığı nədir?",
+    "options": [
+      "Bölmələr, məhsullar və gələcək dövr üzrə ətraflı, qərar üçün yararlı informasiya əldə edilmir",
+      "Dövlətin tələb etdiyi hesabatları tərtib etmək mümkün olmur",
+      "Vergi öhdəliklərinin məbləği düzgün hesablanmır",
+      "Mühasibat balansının aktiv və passivləri tarazlaşmır",
+      "Xərclərin ümumiyyətlə qeydə alınması mümkün olmur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "110.",
+    "question": "Mühasib iki informasiya hazırlayıb: (1) keçən rübdə məhsulun satışından gəlir; (2) gələn il üçün satışın proqnozu. Hansı ifadə doğrudur?",
+    "options": [
+      "(1) maliyyə uçotu üçün də xarakterikdir, (2) isə idarəetmə uçotuna məxsusdur",
+      "Hər ikisi yalnız maliyyə uçotuna məxsusdur",
+      "(1) yalnız idarəetmə uçotuna, (2) yalnız maliyyə uçotuna məxsusdur",
+      "Hər ikisi yalnız idarəetmə uçotuna məxsusdur",
+      "Heç biri mühasibat uçotu informasiyası sayılmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "111.",
+    "question": "Məhsulu həyat tsiklinin “yığım” mərhələsində olan biznes vahidi 6 illik əlavə investisiya layihəsi təklif edir. Mühazirədəki məntiqə görə bu layihə haqqında nə demək olar?",
+    "options": [
+      "Layihə yığım mərhələsinin məqsədinə uyğun deyil, çünki bu mərhələdə investisiya layihələri konkret və qısamüddətli olmalıdır",
+      "Layihə uyğundur, çünki yığım mərhələsində əsas məqsəd satışın faizlə artımıdır",
+      "Layihə uyğundur, çünki bu mərhələdə daim yeni investisiyalar tələb olunur",
+      "Layihə uyğun deyil, çünki yığım mərhələsində heç bir pul axını gözlənilmir",
+      "Layihə uyğundur, çünki bu mərhələdə reinvestisiyanın rentabelliyini nümayiş etdirmək tələb olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "112.",
+    "question": "Aşağıdakı göstəricilərin BGS-in tərkiblərinə uyğunluğu hansı variantda düzgün verilib?",
+    "options": [
+      "Bir əməkdaşa düşən təkliflərin sayı — təhsil və inkişaf tərkibi",
+      "Bazar payı — daxili biznes-proseslər tərkibi",
+      "Kadr axıcılığı faizi — müştəri tərkibi",
+      "Sifarişlərin yerinə yetirilməsi göstəricisi — təhsil və inkişaf tərkibi",
+      "Pul axınlarının maksimallaşdırılması — müştəri tərkibi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "113.",
+    "question": "Şirkət yeni xarici bazara çıxmaq barədə qərar verir: əvvəlcə rəqiblər haqqında informasiya toplanır, sonra uzunmüddətli büdcə hazırlanır, icraya BGS ilə nəzarət olunur. Bu hansı uçotdur və mərhələlər hansı ardıcıllıqdadır?",
+    "options": [
+      "Strateji idarəetmə uçotu: informasiya təminatı → uzunmüddətli planlaşdırma → BGS ilə nəzarət və təhlil",
+      "Ənənəvi idarəetmə uçotu: relevant təhlil → büdcələşdirmə → hesabat → nəzarət",
+      "Strateji idarəetmə uçotu: BGS ilə nəzarət → informasiya təminatı → uzunmüddətli planlaşdırma",
+      "Strateji idarəetmə uçotu: uzunmüddətli planlaşdırma → BGS ilə nəzarət → informasiya təminatı",
+      "Ənənəvi idarəetmə uçotu: yalnız operativ qərarlar, dəyişməz ardıcıllıqla"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "114.",
+    "question": "Sabit vəziyyət mərhələsində olan şirkət əməliyyat xərclərinə qənaət edir. Mühazirəyə görə bunun əsas nəticəsi nədir?",
+    "options": [
+      "Daha yüksək mənfəət götürülməsi və investisiyaların rentabelliyinin yüksəldilməsi",
+      "Pul axınlarının tamamilə dayandırılması və investisiyaların azaldılması",
+      "Satış həcminin bütün hallarda faizlə sürətli artımı",
+      "Yeni bazarlara yeridilmə imkanlarının genişlənməsi və yığcamlığın artması",
+      "Yeni məhsulların elmi tədqiqinin dayandırılması və kadrların ixtisarı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "115.",
+    "question": "Xərclərin ixtisarı üçün proseslərin avtomatlaşdırılması və standartlaşdırılması hansı riski yarada bilər?",
+    "options": [
+      "Yeni malların və xidmətlərin yeni bazarlara yeridilməsi üçün zəruri yığcamlığı (çevikliyi) məhdudlaşdıra bilər",
+      "Müştəri tərkibinin tamamilə ləğv olunmasına və gəlirlərin sıfıra enməsinə gətirə bilər",
+      "Mühasibat balansının tarazlığını pozar və hesabatların tərtibini qeyri-mümkün edər",
+      "Kapitalın artımını qanunla dayandırar və investisiyaları qadağan edər",
+      "Dövlət tərəfindən vergi cərimələrinə və lisenziyanın ləğvinə səbəb olar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "116.",
+    "question": "Ay əvvəlinə material qalığı 200 vahid × 5 AZN; ayın 10-da 300 vahid × 6 AZN, 20-də 500 vahid × 7 AZN-ə alınıb. Ay ərzində 600 vahid material sərf olunub. FİFO metoduna görə sərf olunan materialın dəyəri nə qədərdir?",
+    "options": [
+      "3 500 AZN",
+      "3 780 AZN",
+      "4 100 AZN",
+      "3 600 AZN",
+      "2 800 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "117.",
+    "question": "Ay əvvəlinə material qalığı 100 vahid × 20 AZN; ay ərzində 400 vahid × 22 AZN-ə alınıb. Ay ərzində 350 vahid sərf olunub. Orta çəki dəyər metoduna görə sərf olunan materialın dəyəri nə qədərdir?",
+    "options": [
+      "7 560 AZN",
+      "7 500 AZN",
+      "7 700 AZN",
+      "7 350 AZN",
+      "3 240 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "118.",
+    "question": "Zavodda bir vahid məhsula müstəqim material 6 AZN, müstəqim əmək 4 AZN, dəyişən qaimə 2 AZN düşür; daimi qaimə xərcləri ayda 12 000 AZN təşkil edir. İstehsal həcmi 2 000 vahiddən 2 500 vahidə artarsa, bir vahidin tam istehsal maya dəyəri nə qədər olar?",
+    "options": [
+      "16,80 AZN",
+      "18,00 AZN",
+      "12,00 AZN",
+      "14,40 AZN",
+      "19,20 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "119.",
+    "question": "Müəssisədə ay ərzində birbaşa material xərcləri 12 000 AZN, birbaşa əmək haqqı 8 000 AZN, ümumi istehsalat xərcləri isə 5 000 AZN olmuşdur. İstehsalın ümumi birbaşa məsrəflərini hesablayın:",
+    "options": [
+      "20 000 AZN",
+      "25 000 AZN",
+      "12 000 AZN",
+      "17 000 AZN",
+      "8 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "120.",
+    "question": "Sabit ümumi istehsalat xərcləri 10 000 AZN, istehsal həcmi isə 2 000 ədəd məhsuldursa, bir vahidə düşən sabit məsrəf neçə olar?",
+    "options": [
+      "5 AZN",
+      "2 AZN",
+      "10 AZN",
+      "20 AZN",
+      "4 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "121.",
+    "question": "Köməkçi istehsalatda qarşılıqlı xidmətlərin dəyəri praktikada ən sadə üsulla necə qiymətləndirilir?",
+    "options": [
+      "Plan (normativ) maya dəyəri ilə",
+      "Bazar qiyməti ilə",
+      "Faktiki maya dəyəri ilə sonradan",
+      "Satış qiyməti ilə",
+      "Sıfır dəyərlə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "122.",
+    "question": "Ümumtəsərrüfat xərcləri hansı səviyyədə formalaşır?",
+    "options": [
+      "Müəssisə səviyyəsində, istehsala xidmət və onun idarə edilməsi ilə əlaqədar",
+      "Yalnız sex səviyyəsində, birbaşa texnoloji əməliyyatlarla əlaqədar",
+      "Yalnız satış şöbəsi səviyyəsində, satışın təşkili ilə əlaqədar",
+      "Yalnız kənar podratçı səviyyəsində, icarə münasibətləri ilə əlaqədar",
+      "Yalnız anbar səviyyəsində, ehtiyatların saxlanması ilə əlaqədar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "123.",
+    "question": "Fəsiləsiz və kütləvi xarakter daşıyan istehsalatlarda hansı kalkulyasiya üsulu tətbiq edilir?",
+    "options": [
+      "Mərhələli (və ya faza-faza) kalkulyasiya üsulu",
+      "Sifarişli kalkulyasiya üsulu",
+      "Normativ kalkulyasiya üsulu",
+      "Layihə əsaslı üsul",
+      "Birbaşa xərc üsulu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "124.",
+    "question": "İstehsal məsrəflərinin uçotu və məhsulun maya dəyərinin kalkulyasiyası sistemində əsas məqsəd nədir?",
+    "options": [
+      "Məhsul vahidinin maya dəyərinin dəqiq hesablanması",
+      "Vergilərin optimallaşdırılması",
+      "İşçilərin sayının müəyyənləşdirilməsi",
+      "Bank kreditlərinin alınması",
+      "Dividend siyasətinin qurulması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "125.",
+    "question": "Məhsul istehsalı üzrə faktiki xərclərin normativ (standart) xərclərdən kənaraçıxmalarının uçotunu aparan üsul necə adlanır?",
+    "options": [
+      "Normativ üsul",
+      "Sifarişli üsul",
+      "Prosesli üsul",
+      "Faza üsulu",
+      "Dolayı bölgü üsulu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "126.",
+    "question": "Sifarişli üsulla maya dəyərinin kalkulyasiyası hansı növ istehsalatda daha geniş tətbiq olunur?",
+    "options": [
+      "Fərdi və xırda seriyalı istehsalda",
+      "Kütləvi və fasiləsiz istehsalda",
+      "Xammal emalı sənayesində",
+      "Kənd təsərrüfatı istehsalında",
+      "Energetika sektorunda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "127.",
+    "question": "Xərc mərkəzinin rəhbəri nəyə görə cavabdehlik daşıyır?",
+    "options": [
+      "Yalnız xərclərə görə",
+      "Xərclərə və maliyyə nəticələrinə görə",
+      "Satışdan gəlirə və investisiyalara görə",
+      "İnvestisiya qərarlarına görə",
+      "Yalnız satışdan gəlirə görə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "128.",
+    "question": "İnvestisiya mərkəzinin rəhbəri nəyə görə məsuliyyət daşıyır?",
+    "options": [
+      "İnvestisiyalar üzrə xərclərə və nəticələrə görə; investisiya qərarlarını həyata keçirmək səlahiyyəti də var",
+      "Yalnız xərclərə görə, investisiya qərarı vermək səlahiyyəti yoxdur",
+      "Yalnız satışdan gəlirə görə, xərclərə cavabdeh deyil",
+      "Yalnız kadr seçiminə və əmək haqqının ödənilməsinə görə",
+      "Yalnız transfert qiymətlərinin təsdiqinə görə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "129.",
+    "question": "Aşağıdakılardan hansı transfert qiymətinin müəyyən edilməsi üsulu DEYİL?",
+    "options": [
+      "Ümumi mənfəət normasının dövlət tərəfindən birtərəfli təyin edilməsi",
+      "Bazar qiymətləri əsasında müəyyən edilmiş qiymət",
+      "Tam faktiki maya dəyəri üstəgəl mənfəət əsasında qiymət",
+      "Dəyişən xərclər üstəgəl mənfəət əsasında qiymət",
+      "Müqavilə (razılaşma) əsasında müəyyən edilmiş qiymət"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "130.",
+    "question": "İdarəetmə təhlili məqsədləri üçün xərc mərkəzləri hansı iki növə bölünür?",
+    "options": [
+      "İstehsal və qeyri-istehsal yönümlü xərc mərkəzləri",
+      "Əsas və yardımçı xərc mərkəzləri",
+      "Daimi və dəyişən xərc mərkəzləri",
+      "Gəlir və mənfəət xərc mərkəzləri",
+      "Daxili və xarici xərc mərkəzləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "131.",
     "question": "İdarəetmə uçotunun təşkilinin əsasında aşağıdakılardan hansılar durur?",
     "options": [
       "Müəssisənin təşkilati quruluşu, istehsal quruluşu və daxili iqtisadi mexanizm",
@@ -527,7 +1787,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "27.",
+    "number": "132.",
     "question": "Mənfəət mərkəzinin rəhbəri nəyə görə məsuliyyət daşıyır?",
     "options": [
       "Həm xərclərə, həm də fəaliyyətin maliyyə nəticələrinə",
@@ -539,7 +1799,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "28.",
+    "number": "133.",
     "question": "Məsuliyyət mərkəzi dedikdə nə başa düşülür?",
     "options": [
       "Başında xərclər və nəticələr üçün məsul, qərar qəbul etmək hüququ olan menecerlərin durduğu fəaliyyət sferası",
@@ -551,7 +1811,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "29.",
+    "number": "134.",
     "question": "Transfert qiyməti nədir?",
     "options": [
       "Bir məsuliyyət mərkəzinin digərinə göndərdiyi məhsul və ya göstərdiyi xidmət üçün qoyduğu qiymət",
@@ -563,7 +1823,127 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "30.",
+    "number": "135.",
+    "question": "Düzəldilməyən zay hansı məhsula aiddir?",
+    "options": [
+      "Nöqsanları texniki cəhətdən düzəldilə bilməyən və ya düzəldilməsi iqtisadi cəhətdən sərfəli olmayan məhsula",
+      "Düzəldilməsi texniki cəhətdən mümkün və iqtisadi cəhətdən sərfəli olan məhsula",
+      "Müştəri tərəfindən qaytarılmış və ya rədd edilmiş istənilən məhsula",
+      "Anbarda uzun müddət saxlanılan və satılmayan hazır məhsula",
+      "Norma daxilində yaranan texnoloji tullantı və itkiyə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "136.",
+    "question": "Əsas istehsalat, köməkçi istehsalat və yardımçı istehsalatlar hansı bölmələrdən ibarətdir?",
+    "options": [
+      "Sexlərdən, sahələrdən və xərc mərkəzlərindən",
+      "Yalnız satış şöbələrindən və marketinq qruplarından",
+      "Yalnız inzibati şöbələrdən və idarəetmə aparatından",
+      "Yalnız anbarlardan və nəqliyyat sahələrindən",
+      "Yalnız filiallardan və törəmə müəssisələrdən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "137.",
+    "question": "Kompleks istehsalatda əsas məhsulla yanaşı alınan və satışa yararlı olan məhsul necə adlanır?",
+    "options": [
+      "Əlavə (və ya kənar) məhsul",
+      "Qalıq məhsul",
+      "Yarımfabrikat",
+      "Zay məhsul",
+      "Tullantı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "138.",
+    "question": "Prosesli (mərhələli) uçot üsulunun əsas xüsusiyyəti nədir?",
+    "options": [
+      "Xərclərin istehsal fazaları və mərhələləri üzrə qruplaşdırılması",
+      "Xərclərin yalnız fərdi müqavilələr üzrə izlənməsi",
+      "Xərclərin yalnız ilin sonunda hesablanması",
+      "Birbaşa xərclərin tətbiq olunmaması",
+      "İstehsalatda bitməmiş istehsalın olmaması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "139.",
+    "question": "Sifarişli üsul üzrə uçot obyekti kimi nə götürülür?",
+    "options": [
+      "Ayrılıqda götürülmüş hər bir sifariş və ya müqavilə",
+      "Bütövlükdə müəssisə",
+      "İstehsal olunan məhsul vahidi",
+      "Fəsiləsiz istehsal prosesi",
+      "Hər bir sex və ya bölmə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "140.",
+    "question": "Xammalın bir neçə növ son məhsula çevrildiyi və eyni texnoloji prosesdən alındığı istehsalat növü necə adlanır?",
+    "options": [
+      "Kompleks (və ya birgə) istehsalat",
+      "Sifarişli istehsalat",
+      "Fərdi istehsalat",
+      "Assemblesiya istehsalatı",
+      "Xidmət sektoru"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "141.",
+    "question": "Məsuliyyət mərkəzi xərc mərkəzindən (başvermə yerindən) nə ilə fərqlənir?",
+    "options": [
+      "Başında xərclərə və nəticələrə görə məsul, qərar qəbul etmək hüququ olan menecer durur; xərc mərkəzi isə xərclərin harada baş verdiyini göstərir",
+      "Məsuliyyət mərkəzi yalnız maliyyə uçotunda mövcud olan, idarəetmə uçotunda isə işlənməyən anlayışdır",
+      "Məsuliyyət mərkəzi və xərc mərkəzi tam eyni anlayışlardır və fərqi yoxdur",
+      "Məsuliyyət mərkəzinin rəhbəri yalnız satışdan gəlirə görə cavabdehdir, xərclərə yox",
+      "Xərc mərkəzi yalnız kənar müəssisələrdə, məsuliyyət mərkəzi isə daxildə yaradılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "142.",
+    "question": "Transfert qiymətinin dəyişən xərclər əsasında müəyyən edilməsinin çatışmazlığı nədir?",
+    "options": [
+      "Mərkəzin xalis mənfəətini hesablamaq mümkün olmur, çünki daimi xərclər yalnız müəssisə üzrə marjinal gəlirlə örtülür",
+      "Ötürən mərkəzin daimi xərcləri qiymətə iki dəfə daxil edilir və qiyməti şişirdir",
+      "Qiymət həmişə bazar qiymətindən yüksək olur və qəbul edən mərkəzi zərərə salır",
+      "Dəyişən xərcləri hesablamaq mümkün olmadığı üçün qiymət müəyyən edilmir",
+      "Qəbul edən mərkəz heç vaxt mənfəət əldə edə bilmir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "143.",
+    "question": "Bazar qiymətləri əsasında transfert qiymətqoyma hansı şəraitdə daha məqsədəuyğundur?",
+    "options": [
+      "Aralıq məhsul üçün rəqabətli xarici bazar mövcud olduqda",
+      "Məhsulun bazarı olmadıqda",
+      "Bütün qiymətlər dövlət tərəfindən müəyyən edildikdə",
+      "Yalnız bir məsuliyyət mərkəzi mövcud olduqda",
+      "Məhsul yalnız daxili istifadə üçün istehsal olunduqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "144.",
+    "question": "Xərclərin başvermə yerləri müəyyən edilərkən hansı şərtə əməl edilməlidir?",
+    "options": [
+      "Başvermə yerlərində xərclərə cavabdeh və məsuliyyət daşıyan şəxsləri müəyyən etmək mümkün olmalıdır",
+      "Hər başvermə yerində müxtəlif tipli avadanlıqlar olmalıdır",
+      "Başvermə yerləri yalnız maliyyə şöbəsi tərəfindən müəyyən edilməlidir",
+      "Başvermə yerlərində xərclər kalkulyasiya maddələri üzrə differensiallaşdırılmamalıdır",
+      "Başvermə yerlərinin sərhədləri qeyri-dəqiq saxlanılmalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "145.",
     "question": "Gəlir (satış) mərkəzinin rəhbəri nəyə görə məsuliyyət daşıyır?",
     "options": [
       "Satışdan gəlirə, dəyişən xərclərə və satış xərclərinə",
@@ -575,7 +1955,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "31.",
+    "number": "146.",
     "question": "İdarəetmə uçotu qrupunun plan şöbəsi kimi digər struktur bölmənin tərkibinə daxil edilməsinin əsas çatışmazlığı nədir?",
     "options": [
       "İnformasiyanı formalaşdıranlarla onu istifadə edənlər arasında anlaşma olmur, informasiya qərar üçün qeyri-relevant ola bilir",
@@ -587,7 +1967,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "32.",
+    "number": "147.",
     "question": "Tam faktiki maya dəyəri əsasında transfert qiymətinin müəyyən edilməsinin çatışmazlığı nədir?",
     "options": [
       "Ötürən məsuliyyət mərkəzi faktiki xərclərini azaltmaqda maraqlı olmur, çünki qiymət xərcləri və mənfəəti örtəcək",
@@ -599,7 +1979,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "33.",
+    "number": "148.",
     "question": "Xərclərin başvermə yerləri xərclərin qruplaşdırılması ardıcıllığına görə fərqləndirildikdə “ilkin başvermə yeri” hansıdır?",
     "options": [
       "Xərc mərkəzləri, yəni xərclərin formalaşmasının birinci pilləsi",
@@ -611,7 +1991,103 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "34.",
+    "number": "149.",
+    "question": "Qeyri-məhsuldar xərclər uçotda necə nəzərə alınır?",
+    "options": [
+      "Adətən planlaşdırılmır, lakin uçotu mütləq aparılır",
+      "Planlaşdırılır, lakin uçotu aparılmır",
+      "Nə planlaşdırılır, nə də uçota alınır",
+      "Məhsulun normativ maya dəyərinə daxil edilir",
+      "Yalnız vergi uçotunda əks etdirilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "150.",
+    "question": "Ümumistehsalat və ümumtəsərrüfat xərcləri niyə kompleks xərc sayılır?",
+    "options": [
+      "Onların tərkibində demək olar ki, bütün xərc elementlərinə rast gəlmək olar",
+      "Yalnız bir xərc elementindən, yəni əmək haqqından ibarətdirlər",
+      "Yalnız dəyişən xərclərdən ibarət olduqları üçün",
+      "Yalnız kənar xidmətlərə ödənişlərdən ibarət olduqları üçün",
+      "Məhsula birbaşa silindikləri və bölüşdürülmədikləri üçün"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "151.",
+    "question": "Avadanlıqların saxlanma və istismar xərclərinin bölüşdürülməsində çevrilmə əmsalı necə müəyyən edilir?",
+    "options": [
+      "Bir qrupun avadanlığının bir saatlıq işi üçün normativ xərc vahid götürülür, digər qrupların ona nisbəti hesablanır",
+      "Bütün avadanlıq qrupları üçün eyni əmsal — 1 götürülür və fərq nəzərə alınmır",
+      "Əmsal avadanlığın alış qiymətinə bölünməklə hər qrup üçün ayrıca tapılır",
+      "Əmsal avadanlıqda çalışan işçilərin sayına görə təyin olunur",
+      "Əmsal yalnız faktiki xərclər bölüşdürüldükdən sonra, hesabat dövrünün sonunda tapılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "152.",
+    "question": "Təmir (köməkçi) sexinin ayda xərcləri 60 000 AZN-dir. Sex xidmətini yalnız A və B əsas sexlərinə göstərir: A sexinə 300, B sexinə 200 təmir saatı. Xərclər xidmət saatlarına mütənasib bölüşdürülərsə, A sexinə düşən pay nə qədərdir?",
+    "options": [
+      "36 000 AZN",
+      "30 000 AZN",
+      "24 000 AZN",
+      "40 000 AZN",
+      "60 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "153.",
+    "question": "Ay üçün plan qaimə xərcləri 90 000 AZN, plan əsas əmək haqqı fondu 150 000 AZN-dir. Faktiki əmək haqqı fondu 140 000 AZN, faktiki qaimə xərcləri 88 200 AZN olmuşdur. Plan əmsalına görə (əmək haqqına mütənasib) məhsula bölüşdürülmüş qaimə xərcləri nə qədərdir?",
+    "options": [
+      "84 000 AZN",
+      "88 200 AZN",
+      "90 000 AZN",
+      "4 200 AZN",
+      "92 400 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "154.",
+    "question": "Ay ərzində 50 vahid düzəldilməyən zay məhsul aşkar edilmişdir. Bir vahidin istehsal maya dəyəri 24 AZN-dir; zay məhsul tullantı kimi vahidi 3 AZN-ə satılır. Zay üzrə itgi nə qədərdir?",
+    "options": [
+      "1 050 AZN",
+      "1 200 AZN",
+      "150 AZN",
+      "1 350 AZN",
+      "21 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "155.",
+    "question": "Ay ərzində istehsal olunan 500 ədəd məhsulun ümumi maya dəyəri 75 000 AZN təşkil etmişdir. Dövr ərzində 400 ədəd məhsul satılmışdırsa, hazır məhsul qalıqlarının dəyəri nə qədər olar?",
+    "options": [
+      "15 000 AZN",
+      "75 000 AZN",
+      "60 000 AZN",
+      "30 000 AZN",
+      "45 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "156.",
+    "question": "Müəssisədə ay ərzində başlanmış sifariş üzrə birbaşa materiallar 15 000 AZN, birbaşa əmək haqqı 10 000 AZN təşkil etmişdir. Dolayı xərclər isə birbaşa əmək haqqının 50%-i miqdarında 5000 AZN olaraq sifarişə aid edilmişdir. Sifarişin ümumi istehsalat maya dəyərini hesablayın:",
+    "options": [
+      "30 000 AZN",
+      "25 000 AZN",
+      "20 000 AZN",
+      "35 000 AZN",
+      "15 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "157.",
     "question": "A məsuliyyət mərkəzi yarımfabrikatı B mərkəzinə 48 AZN transfert qiyməti ilə təklif edir. Eyni keyfiyyətli yarımfabrikatın bazar qiyməti 45 AZN-dir. A mərkəzinin qiyməti bazar qiymətindən yüksək olduğu üçün B mərkəzi 2 000 ədəd yarımfabrikatı kənar təşkilatdan alıbsa, B mərkəzinin qənaəti nə qədərdir?",
     "options": [
       "6 000 AZN",
@@ -623,7 +2099,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "35.",
+    "number": "158.",
     "question": "Mənfəət mərkəzi dövr ərzində 4 000 ədəd məmulatı 60 AZN transfert qiyməti ilə digər mərkəzə ötürmüşdür. Bir vahidə dəyişən xərc 35 AZN, mərkəzin ümumi daimi xərcləri 70 000 AZN-dir. Mərkəzin mənfəətini hesablayın:",
     "options": [
       "30 000 AZN",
@@ -635,7 +2111,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "36.",
+    "number": "159.",
     "question": "Məsuliyyət mərkəzində bir məmulat vahidinə müstəqim material xərci 18 AZN, müstəqim əmək xərci 10 AZN, dəyişən qaimə xərci 7 AZN, bölüşdürülmüş daimi qaimə xərci isə 15 AZN-dir. Transfert qiyməti dəyişən xərclər üstəgəl dəyişən xərclər üzrə 10 % mənfəət əsasında müəyyən edilirsə, bir vahidin transfert qiymətini hesablayın:",
     "options": [
       "38,5 AZN",
@@ -647,7 +2123,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "37.",
+    "number": "160.",
     "question": "Məsuliyyət mərkəzində bir vahid yarımfabrikatın tam faktiki maya dəyəri 50 AZN-dir. Transfert qiyməti tam faktiki maya dəyəri üstəgəl 20 % mənfəət üsulu ilə müəyyən edilirsə, bir vahidin transfert qiymətini hesablayın:",
     "options": [
       "60 AZN",
@@ -659,7 +2135,331 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "38.",
+    "number": "161.",
+    "question": "Aşağıdakılardan hansı şərti (çevirmə) vahidlərə nümunədir?",
+    "options": [
+      "100 % tündlüyə malik spirt",
+      "Hər hansı fərdi sifariş üzrə hazırlanmış mebel",
+      "Tikinti layihəsinin smeta dəyəri",
+      "Əməyin saatlıq ödənişi",
+      "Ümumi mənfəət göstəricisi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "162.",
+    "question": "Sadə kalkulyasiya metodunda məhsul vahidinin maya dəyəri necə tapılır?",
+    "options": [
+      "İstehsala sərf olunmuş bütün xərclər istehsal edilmiş məhsulun miqdarına bölünür",
+      "Xərclər məhsulun satış qiymətinə vurulmaqla hesablanır",
+      "Xərclər sifarişlərin sayına bölünərək hər sifarişə aid edilir",
+      "Daimi xərclər dəyişən xərclərə vurulmaqla hesablanır",
+      "Xərclər normativ əmsallarla yalnız bir məhsula aid edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "163.",
+    "question": "Sifarişin fərdi hesabında nə cəmlənir?",
+    "options": [
+      "Həmin sifarişə aid edilən bütün xərclər",
+      "Bütün sifarişlərin ümumi satış gəliri",
+      "Yalnız müstəqim material xərcləri",
+      "Müəssisənin illik mənfəəti",
+      "Yalnız qeyri-istehsal xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "164.",
+    "question": "Dolayı məsrəflərin bölüşdürülməsi zamanı istifadə olunan baza necə adlanır?",
+    "options": [
+      "Bölüşdürmə bazası (və ya xərc sürücüsü - cost driver)",
+      "İqtisadi element",
+      "Sabit əmsal",
+      "Tənzimləyici norma",
+      "Kalkulyasiya vahidi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "165.",
+    "question": "Ənənəvi uçot sistemində dolayı xərclərin bölüşdürülməsi adətən hansı baza əsasında aparılır?",
+    "options": [
+      "Birbaşa əmək haqqı xərcləri və ya işlənilmiş saatlar",
+      "İstehsal olunan məhsulun çəkisi",
+      "Müəssisənin ümumi gəliri",
+      "İdarəetmə işçilərinin sayı",
+      "Reklam xərclərinin həcmi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "166.",
+    "question": "İdarəetmə uçotunda dolayı xərclərin bölüşdürülməsi əmsalı necə hesablanır?",
+    "options": [
+      "Təqsim olunmalı dolayı xərclərin məbləği bölüşdürmə bazasının ümumi həcminə bölünməklə",
+      "Birbaşa xərclərin məbləği ümumi gəlirə vurulmaqla",
+      "Sabit xərclərin məbləği dəyişən xərclərdən çıxılmaqla",
+      "Xalis mənfəətin məbləği işçilərin sayına bölünməklə",
+      "Əsas fondların dəyəri illik normativə vurulmaqla"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "167.",
+    "question": "Məhsulların maya dəyərinə dolayı xərclərin aid edilməsi üçün istifadə olunan 'bölüşdürmə bazası' hansı prinsiplə seçilir?",
+    "options": [
+      "Xərclərin yaranması ilə bilavasitə səbəb-nəticə əlaqəsi olan göstərici üzrə",
+      "Yalnız müəssisə rəhbərliyinin subyektiv qərarı üzrə",
+      "Yalnız istehsal olunan məhsulların ümumi çəkisi üzrə",
+      "İllik mənfəət norma göstəricisi üzrə",
+      "Vergi xidmətinin tələb etdiyi sabit faiz dərəcəsi üzrə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "168.",
+    "question": "Plan kalkulyasiyaları əsasında nə hesablanır?",
+    "options": [
+      "Cəmi əmtəəlik məhsulun plan maya dəyəri",
+      "Hazır məhsulun faktiki maya dəyəri",
+      "Yalnız bitməmiş istehsalın qalığı",
+      "Dövrün satışdan mənfəəti",
+      "Əsas vəsaitlərin köhnəlməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "169.",
+    "question": "Mərhələ metodunda sonrakı mərhələlərdə yaranan xərclər əsasən hansılardır?",
+    "options": [
+      "Müstəqim əmək haqqı və qaimə xərcləri",
+      "Yalnız müstəqim xammal xərcləri",
+      "Yalnız kommersiya xərcləri",
+      "Yalnız amortizasiya olmayan xərclər",
+      "Yalnız sığorta ödənişləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "170.",
+    "question": "Sadə kalkulyasiya metodu hansı istehsal şəraitində tətbiq olunması məqsədəuyğundur?",
+    "options": [
+      "Eyni növ (bircins) məhsul buraxılan və yarımfabrikatı, bitməmiş istehsalı olmayan və ya cüzi olan sadə istehsalda",
+      "Hər sifarişin fərdi xüsusiyyətlərə malik olduğu layihə işlərində",
+      "Çoxsaylı yarımfabrikatların ayrıca satıldığı mürəkkəb çoxmərhələli istehsalda",
+      "Eyni xammaldan bir neçə növ məhsul alınan kompleks istehsalda",
+      "Yalnız ticarət müəssisələrində, maya dəyəri hesablanmadıqda"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "171.",
+    "question": "Köməkçi istehsalat sexlərinin xərclərinin əsas istehsalat sexlərinə bölüşdürülməsi zamanı hansı üsul daha dəqiq nəticə verir?",
+    "options": [
+      "Qarşılıqlı xidmət (və ya addımlı/stasionar) üsulu",
+      "Birbaşa bölüşdürmə üsulu",
+      "Sadə orta qiymət üsulu",
+      "Bərabərləşdirmə üsulu",
+      "Ləğvetmə üsulu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "172.",
+    "question": "Köməkçi istehsalat sexlərinin xidmətlərinin əsas sexlər arasında 'birbaşa bölüşdürülməsi' üsulunun mahiyyəti nədir?",
+    "options": [
+      "Köməkçi sexlərin xərclərinin onların bir-birinə göstərdiyi qarşılıqlı xidmətlər nəzərə alınmadan birbaşa əsas sexlərə aid edilməsi",
+      "Xərclərin yalnız ilin sonunda mənfəət hesabına silinməsi",
+      "Köməkçi sexlərin xərclərinin maya dəyərinə daxil edilməməsi",
+      "Xərclərin yalnız fərdi sifarişlər üzrə bölüşdürülməsi",
+      "Bütün xərclərin bərabər hissələrlə işçilər arasında paylanması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "173.",
+    "question": "Məhsulun maya dəyərinə daxil edilən dolayı istehsalat xərclərinin faktiki göstəricilərdən kənara çıxmasının əsas səbəbi nədir?",
+    "options": [
+      "İstehsal həcminin və ya dolayı xərclərin faktiki məbləğlə xərclər smetasından fərqlənməsi",
+      "Birbaşa material xərclərinin tamamilə sıfıra enməsi",
+      "Müəssisənin vergi dərəcələrinin dəyişməsi",
+      "Əsas vəsaitlərin amortizasiya olunmaması",
+      "Debitor borclarının vaxtında ödənilməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "174.",
+    "question": "Struktur bölmələri üzrə xərclərin qruplaşdırılması uçotda nəyi təmin edir?",
+    "options": [
+      "Məsuliyyət mərkəzləri üzrə xərclərə nəzarətin gücləndirilməsini",
+      "Bütün xərclərin bir ümumi kotyorda cəmlənməsini",
+      "Uçot işçilərinin sayının azaldılmasını",
+      "İstehsal müddətinin uzadılmasını",
+      "Məhsul keyfiyyətinin aşağı düşməsini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "175.",
+    "question": "Mərhələ metodunun yarımfabrikat variantında mərhələlər arasında yarımfabrikatların hərəkəti necə əks olunur?",
+    "options": [
+      "Mühasibat yazılışları ilə rəsmiləşdirilir və hər mərhələdən sonra yarımfabrikatın maya dəyəri hesablanır",
+      "Yalnız son mərhələdə maya dəyəri hesablanır, aralıq mərhələlərdə hesablanmır",
+      "Mühasibat yazılışları aparılmır, yalnız natural uçot saxlanılır",
+      "Yarımfabrikatlar yalnız satış qiymətləri ilə qiymətləndirilir və uçota alınır",
+      "Yalnız birinci mərhələdə xərc yığılır, sonrakı mərhələlərdə yığılmır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "176.",
+    "question": "Ay ərzində istehsal xərcləri 84 000 AZN olmuşdur. Bitməmiş istehsalın əvvəlki qalığı 6 000 AZN, ay sonuna qalığı 9 000 AZN-dir. Ay ərzində 2 000 ədəd hazır məhsul buraxılıb. Sadə metodla bir vahidin maya dəyəri nə qədərdir?",
+    "options": [
+      "40,50 AZN",
+      "42,00 AZN",
+      "45,00 AZN",
+      "37,50 AZN",
+      "39,00 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "177.",
+    "question": "Eyni xammaldan A (əmsal 1,0) və B (əmsal 1,5) məhsulları alınır. Ay ərzində 600 ədəd A, 400 ədəd B buraxılıb; ümumi xərclər 120 000 AZN-dir. Əmsal metodu ilə B məhsulunun bir ədədinin maya dəyəri nə qədərdir?",
+    "options": [
+      "150 AZN",
+      "100 AZN",
+      "120 AZN",
+      "200 AZN",
+      "180 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "178.",
+    "question": "Sifariş üzrə müstəqim material 18 000 AZN, müstəqim əmək 12 000 AZN (3 000 əmək saatı) təşkil edir. Qaimə xərcləri əmək saatına 4 AZN stavka ilə bölüşdürülür. Sifarişlə 500 ədəd məhsul buraxılıb. Bir vahidin maya dəyəri nə qədərdir?",
+    "options": [
+      "84 AZN",
+      "60 AZN",
+      "72 AZN",
+      "24 AZN",
+      "90 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "179.",
+    "question": "Müəssisədə ümumi dolayı xərclər 50 000 AZN-dir. Ümumi bölüşdürmə bazası (birbaşa əmək saatları) 10 000 saat təşkil edir. A məhsuluna sərf olunan əmək saatı 200 saatdırsa, bu məhsula düşən dolayı xərci hesablayın:",
+    "options": [
+      "1 000 AZN",
+      "5 000 AZN",
+      "500 AZN",
+      "2 000 AZN",
+      "10 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "180.",
+    "question": "Müəssisənin ümumi dolayı istehsalat xərcləri 60 000 AZN təşkil etmişdir. Bölüşdürmə bazası kimi seçilmiş birbaşa fəhlələrin əmək haqqı fondı 30 000 AZN-dir. Müəyyən bir məhsul partiyasına 2 000 AZN birbaşa əmək haqqı çəkilibsə, bu məhsula düşən dolayı xərci hesablayın:",
+    "options": [
+      "4 000 AZN",
+      "2 000 AZN",
+      "6 000 AZN",
+      "1 000 AZN",
+      "3 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "181.",
+    "question": "Tam kalkulyasiya sistemində mənfəət və zərər haqqında hesabatda ümumi mənfəət necə müəyyən edilir?",
+    "options": [
+      "Satışdan gəlirdən satılmış məhsulun maya dəyəri çıxılmaqla",
+      "Satışdan gəlirə dəyişən xərclər əlavə edilməklə",
+      "Satışdan gəlirdən yalnız kommersiya xərcləri çıxılmaqla",
+      "Satılmış məhsulun maya dəyərindən satışdan gəlir çıxılmaqla",
+      "Satışdan gəlirin 50 %-i kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "182.",
+    "question": "Mühazirəyə görə “satışdan gəlir” maddəsi nəyi əks etdirir?",
+    "options": [
+      "Əməliyyat fəaliyyətindən xalis gəliri (güzəştlər və geri qaytarmalar çıxılmaqla)",
+      "Ümumi gəliri güzəştlər və geri qaytarmalar çıxılmadan",
+      "Dövrün xalis mənfəətini və yığılmış mənfəəti",
+      "Dövrün sonuna pul vəsaitlərinin qalığını",
+      "Alınmış qısa və uzunmüddətli kreditlərin məbləğini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "183.",
+    "question": "Tam kalkulyasiya zamanı bütün müstəqim dəyişən xərclər hansı hesabda əks etdirilir?",
+    "options": [
+      "Birbaşa “Əsas istehsalat” hesabında",
+      "“Ümumistehsalat xərcləri” hesabında",
+      "“Ümumtəsərrüfat xərcləri” hesabında",
+      "“Satış xərcləri” hesabında",
+      "Birbaşa “Mənfəət və zərər” hesabında"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "184.",
+    "question": "“Xərclər-həcm-mənfəət” nisbətinin təhlili hansı amillər arasındakı asılılığı öyrənir?",
+    "options": [
+      "Məsrəflər, həcm və mənfəət",
+      "Aktivlər, passivlər və kapital",
+      "Vergilər, gəlirlər və xərclər",
+      "Pul vəsaitləri və debitor borcları",
+      "Qiymət və inflyasiya səviyyəsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "185.",
+    "question": "Marja gəliri  necə hesablanır?",
+    "options": [
+      "Satış gəliri ilə dəyişən məsrəflər arasındakı fərq kimi",
+      "Ümumi gəlir ilə sabit məsrəflər arasındakı fərq kimi",
+      "Mənfəət ilə vergilərin cəmi kimi",
+      "Birbaşa xərclərlə dolayı xərclərin cəmi kimi",
+      "Xalis mənfəət ilə dividendin fərqi kimi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "186.",
+    "question": "Məhsulun satışından əldə olunan gəlirdən dəyişən xərclər çıxıldıqdan sonra qalan hissə idarəetmə uçotunda necə adlanır?",
+    "options": [
+      "Marjinal gəli",
+      "Xalis mənfəət",
+      "Balans mənfəəti",
+      "İstehsalat maya dəyəri",
+      "Ümumi daxilolma"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "187.",
+    "question": "Zərərsizlik nöqtəsi (Break-even point) nəyi ifadə edir?",
+    "options": [
+      "Ümumi gəlirin ümumi məsrəflərə bərabər olduğu və mənfəətin sıfır olduğu nöqtəni",
+      "Müəssisənin iflas həddini",
+      "Maksimum mənfəət əldə edilən nöqtəni",
+      "İstehsalın dayandırıldığı mərhələni",
+      "Sabit xərclərin tamamilə yoxa çıxdığı nöqtəni"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "188.",
     "question": "Batmış xərc nədir?",
     "options": [
       "Artıq çəkilmiş və qərardan asılı olmayaraq dəyişməyəcək xərc",
@@ -671,7 +2471,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "39.",
+    "number": "189.",
     "question": "Daxili mənfəət norması (DMN) nədir?",
     "options": [
       "Xalis çevrilmiş dəyəri (XÇD) sıfıra bərabər edən diskontlaşdırma dərəcəsi",
@@ -683,7 +2483,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "40.",
+    "number": "190.",
     "question": "Herbert Saymonun “məhdud rasionallıq” anlayışı nəyi ifadə edir?",
     "options": [
       "İnsanın bilik, vaxt və hesablama imkanlarının məhdud olmasını",
@@ -695,7 +2495,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "41.",
+    "number": "191.",
     "question": "Vergini ödəməkdən başqa çıxış yolu yoxdursa, bu vəziyyət mühazirəyə görə nədir?",
     "options": [
       "Qərar deyil, öhdəlikdir (seçim yoxdursa, qərar da yoxdur)",
@@ -707,7 +2507,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "42.",
+    "number": "192.",
     "question": "Xərcin (faydanın) relevant sayılması üçün hansı üç şərt eyni vaxtda ödənməlidir?",
     "options": [
       "Gələcəyə aid olmalı, pul axını olmalı və alternativlər arasında fərqlənməlidir",
@@ -719,7 +2519,103 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "43.",
+    "number": "193.",
+    "question": "Ehtiyat qalıqları dəyişmədikdə tam kalkulyasiya ilə ümumi mənfəət marjinal mənfəətdən necə fərqlənir?",
+    "options": [
+      "Ümumi mənfəət marjinal mənfəətdən daimi istehsal qaimə xərcləri qədər azdır",
+      "Ümumi mənfəət marjinal mənfəətdən dəyişən xərclər qədər azdır",
+      "Ümumi mənfəət marjinal mənfəətdən kommersiya xərcləri qədər çoxdur",
+      "Onlar həmişə bərabərdir",
+      "Ümumi mənfəət marjinal mənfəətdən administrativ xərclər qədər çoxdur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "194.",
+    "question": "Mühazirədə göstərilən ənənəvi (sovet uçot sisteminə xas) variantda ümumtəsərrüfat xərcləri necə uçota alınır?",
+    "options": [
+      "Məhsulun istehsal maya dəyərinə daxil edilir",
+      "Hər dövrün xərci kimi dərhal mənfəətdən silinir",
+      "Yalnız kommersiya xərclərinə aid edilir",
+      "Uçota alınmır",
+      "Yalnız bitməmiş istehsala aid edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "195.",
+    "question": "Mühazirəyə görə Qərb ölkələrində tətbiq olunan tam kalkulyasiyada satılmış məhsulun maya dəyərinə hansı xərclər daxil edilir?",
+    "options": [
+      "Müstəqim xərclər və yalnız istehsal qaimə (ümumistehsalat) xərcləri",
+      "Müstəqim xərclər, ümumistehsalat və ümumtəsərrüfat xərcləri",
+      "Yalnız müstəqim material xərcləri",
+      "Yalnız kommersiya və administrativ xərclər",
+      "Yalnız daimi istehsal qaimə xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "196.",
+    "question": "Dövrü uçot sistemində satılmış məhsulun maya dəyəri necə hesablanır?",
+    "options": [
+      "Dövrün əvvəlinə ehtiyat qalığı + dövr ərzində daxil olmuş ehtiyatlar − dövrün sonuna ehtiyat qalığı",
+      "Dövrün əvvəlinə qalıq − dövr ərzində daxilolmalar + dövrün sonuna qalıq",
+      "Dövr ərzində daxilolmalar − dövrün əvvəlinə qalıq − dövrün sonuna qalıq",
+      "Dövrün sonuna ehtiyat qalığı + dövr ərzində satışdan gəlir",
+      "Dövrün əvvəlinə qalıq + dövrün sonuna qalıq − dövr ərzində daxilolmalar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "197.",
+    "question": "Çox çeşidli istehsalatda zərərsizlik nöqtəsinin hesablanması zamanı nə nəzərə alınır?",
+    "options": [
+      "Satış çeşidinin (assortimentin) quruluşu və xüsusi çəkisi",
+      "Yalnız ən baha məhsulun qiyməti",
+      "Yalnız sabit xərclərin cəmi",
+      "İstehsalat işçilərinin orta əmək haqqı",
+      "Müəssisənin yerləşdiyi ərazi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "198.",
+    "question": "Direkt-kostinq (Marjinal kalkulyasiya) sistemində məhsulun maya dəyərinə hansı xərclər aid edilir?",
+    "options": [
+      "Yalnız dəyişən xərclər",
+      "Həm sabit, həm də dəyişən xərclər",
+      "Yalnız ümumi təsərrüfat xərcləri",
+      "Yalnız dövr xərcləri",
+      "Bütün dolayı xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "199.",
+    "question": "İstehsal həcmi artdıqda bir vahidə düşən sabit məsrəf necə dəyişir?",
+    "options": [
+      "Azalır",
+      "Artır",
+      "Dəyişməz qalır",
+      "Əvvəl artır, sonra azalır",
+      "Qeyri-müəyyən şəkildə dəyişir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "200.",
+    "question": "Məhsulun satış qiyməti artdıqda zərərsizlik nöqtəsi kəmiyyət olaraq necə dəyişir?",
+    "options": [
+      "Azalır",
+      "Artır",
+      "Dəyişməz qalır",
+      "Sıfıra bərabər olur",
+      "Əvvəl artır, sonra azalır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "201.",
     "question": "Menecer yeni ilin büdcəsini keçən ilin rəqəmlərinin üzərinə az-çox əlavə etməklə qurur. Bu hansı düşüncə yanılmasına nümunədir?",
     "options": [
       "Lövbərləmə",
@@ -731,7 +2627,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "44.",
+    "number": "202.",
     "question": "Qrup düşüncəsi (groupthink) nədir?",
     "options": [
       "Qrup üzvlərinin uyğunluğu pozmamaq üçün şübhələrini gizlətməsi",
@@ -743,7 +2639,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "45.",
+    "number": "203.",
     "question": "Şirkətin boş anbarı var və onu yeni layihə üçün istifadə etmək istəyir. Həmin anbarı başqa şirkətə ildə 12 000 AZN-ə icarəyə vermək mümkündür. Bu məbləğ layihənin qiymətləndirilməsində necə nəzərə alınmalıdır?",
     "options": [
       "Fürsət xərci kimi layihənin relevant xərclərinə daxil edilməlidir",
@@ -755,7 +2651,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "46.",
+    "number": "204.",
     "question": "Uçot hesabatında zərərlə görünən bölmənin bağlanması mühazirəyə görə yalnız hansı halda məqsədəuyğundur?",
     "options": [
       "Bölmənin marjinal gəliri qaçınıla bilən daimi xərclərdən azdırsa və ya resurslardan daha sərfəli istifadə mümkündürsə",
@@ -767,7 +2663,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "47.",
+    "number": "205.",
     "question": "İnvestisiya layihəsi 100 000 AZN tələb edir. Layihədən illər üzrə xalis pul daxilolmaları: 1-ci il 30 000, 2-ci il 40 000, 3-cü il 50 000, 4-cü il 40 000 AZN-dir. Ödənilmə müddətini (yığılma yolu ilə) hesablayın:",
     "options": [
       "2,6 il",
@@ -779,7 +2675,151 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "48.",
+    "number": "206.",
+    "question": "Tam kalkulyasiya sistemində satışdan gəlir 800 000 AZN; satılmış məhsulun müstəqim dəyişən xərcləri 400 000 AZN, dəyişən istehsal qaimə xərcləri 50 000 AZN, daimi istehsal qaimə xərcləri 120 000 AZN-dir. Ümumi mənfəət nə qədərdir?",
+    "options": [
+      "230 000 AZN",
+      "350 000 AZN",
+      "290 000 AZN",
+      "90 000 AZN",
+      "170 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "207.",
+    "question": "Əvvəlki məlumatlara əlavə olaraq kommersiya xərcləri 60 000 AZN, administrativ (daimi) xərclər 80 000 AZN-dir. Əməliyyat (yekun) mənfəəti nə qədərdir?",
+    "options": [
+      "90 000 AZN",
+      "230 000 AZN",
+      "350 000 AZN",
+      "150 000 AZN",
+      "30 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "208.",
+    "question": "Dövrün əvvəlinə hazır məhsul qalığı 30 000 AZN, dövr ərzində istehsal olunan məhsulun maya dəyəri 270 000 AZN, dövrün sonuna qalıq 45 000 AZN-dir. Satışdan gəlir 340 000 AZN olarsa, ümumi mənfəət nə qədər olar?",
+    "options": [
+      "85 000 AZN",
+      "70 000 AZN",
+      "100 000 AZN",
+      "−5 000 AZN",
+      "55 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "209.",
+    "question": "Bir vahid məhsulun satış qiyməti 50 AZN, bir vahidə düşən dəyişən məsrəf 30 AZN, ümumi sabit məsrəflər isə 40 000 AZN-dir. Zərərsizlik nöqtəsini (ədədlə) hesablayın:",
+    "options": [
+      "2 000 ədəd",
+      "1 000 ədəd",
+      "4 000 ədəd",
+      "800 ədəd",
+      "1 333 ədəd"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "210.",
+    "question": "Satış qiyməti 100 AZN, vahidin dəyişən məsrəfi 60 AZN, sabit məsrəflər 80 000 AZN-dir. 5 000 AZN mənfəət əldə etmək üçün neçə ədəd məhsul satılmalıdır?",
+    "options": [
+      "2 125 ədəd",
+      "2 000 ədəd",
+      "2 500 ədəd",
+      "1 800 ədəd",
+      "3 000 ədəd"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "211.",
+    "question": "Mənfəət mərkəzinin satışı 900 min AZN, mərkəzin nəzarət etdiyi xərclər 600 min AZN, baş ofisin ona bölüşdürdüyü ümumi inzibati xərclər 150 min AZN-dir. Məsuliyyət mərkəzlərinin nəticələrinin təhlilinin əsas prinsipinə görə rəhbərin fəaliyyəti hansı mənfəətlə qiymətləndirilməlidir?",
+    "options": [
+      "300 min AZN",
+      "150 min AZN",
+      "750 min AZN",
+      "600 min AZN",
+      "450 min AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "212.",
+    "question": "Ötürən mərkəzin dəyişən xərcləri vahidə 24 AZN-dir. Transfert qiyməti dəyişən xərclər üstəgəl 25 % mənfəət əsasında müəyyən edilir. Qəbul edən mərkəz 500 vahid alarsa, nə qədər ödəyəcək?",
+    "options": [
+      "15 000 AZN",
+      "12 000 AZN",
+      "13 500 AZN",
+      "18 000 AZN",
+      "15 600 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "213.",
+    "question": "Ötürən mərkəzin boş istehsal gücü var, vahidə dəyişən xərci 30 AZN-dir. Aralıq məhsulun bazar qiyməti 40 AZN, daxili transfert qiyməti isə 46 AZN-dir. Qəbul edən mərkəz 1 000 vahidi bazardan almaq qərarına gəlir. Bu qərarın müəssisə (bütövlükdə) üçün nəticəsi nədir?",
+    "options": [
+      "Müəssisə 10 000 AZN əlavə xərc çəkir (daxili istehsal 30 AZN yerinə kənardan 40 AZN)",
+      "Müəssisə 6 000 AZN qazanır, çünki qəbul edən mərkəz 46 AZN əvəzinə 40 AZN ödəyir",
+      "Müəssisə 16 000 AZN itirir, çünki daxili və xarici qiymətlər cəmlənir",
+      "Müəssisə 10 000 AZN qazanır, çünki xarici qiymət daha yüksəkdir",
+      "Müəssisə üçün heç bir nəticə yoxdur, çünki boş güc dəyərsizdir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "214.",
+    "question": "Filialın rəhbəri xərcləri, satışdan gəliri və yeni avadanlıq alışı barədə investisiya qərarlarını müstəqil həll edir. Bu filial hansı məsuliyyət mərkəzidir?",
+    "options": [
+      "İnvestisiya mərkəzi",
+      "Xərc mərkəzi",
+      "Gəlir (satış) mərkəzi",
+      "Yalnız mənfəət mərkəzi, investisiya səlahiyyəti olmadan",
+      "Xidmət mərkəzi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "215.",
+    "question": "İnvestisiya 100 000 AZN-dir; layihədən gələcək pul daxilolmalarının cari (diskontlaşdırılmış) dəyərləri cəmi 118 000 AZN təşkil edir. Rentabellik indeksi və qərar necədir?",
+    "options": [
+      "1,18; layihə qəbul edilir",
+      "0,85; layihə rədd edilir",
+      "1,18; layihə rədd edilir",
+      "0,85; layihə qəbul edilir",
+      "18; layihə qəbul edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "216.",
+    "question": "İnvestisiya 120 000 AZN-dir. Layihə 5 il ərzində hər il 40 000 AZN pul daxilolması verəcək. Diskontlaşdırma dərəcəsi 10 %-dir (5 illik annuitet əmsalı 3,7908). Xalis çevrilmiş dəyər (XÇD) nə qədərdir?",
+    "options": [
+      "31 632 AZN",
+      "80 000 AZN",
+      "151 632 AZN",
+      "−31 632 AZN",
+      "27 632 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "217.",
+    "question": "Layihənin XÇD-si 18 % dərəcə ilə +8 000 AZN, 24 % dərəcə ilə −4 000 AZN-dir. İnterpolyasiya ilə daxili mənfəət norması (DMN) təxminən neçə faizdir?",
+    "options": [
+      "22 %",
+      "21 %",
+      "20 %",
+      "23 %",
+      "18 %"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "218.",
     "question": "Müəssisə ildə 5 000 ədəd məhsul istehsal edir (istehsal gücü kifayətdir). Satış qiyməti 80 AZN, dəyişən xərc 50 AZN, ümumi daimi xərclər ildə 100 000 AZN-dir. Yeni müştəri 1 000 ədəd məhsulu 60 AZN-dən almaq istəyir, sifariş üçün əlavə 2 000 AZN xüsusi qablaşdırma xərci olacaq. Sifarişin qəbulunun əlavə xalis faydasını hesablayın:",
     "options": [
       "8 000 AZN",
@@ -791,7 +2831,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "49.",
+    "number": "219.",
     "question": "Şirkətin kapitalı 500 000 AZN, mənfəəti 100 000 AZN-dir (ROI = 20 %). Şirkətin kapitalının dəyəri 12 %-dir. Yeni layihə 50 000 AZN investisiya tələb edir və ildə 8 500 AZN mənfəət gətirəcək. Layihə həyata keçirildikdə bölmənin qalıq gəliri (mənfəət − kapital haqqı) necə dəyişəcək?",
     "options": [
       "2 500 AZN artacaq",
@@ -803,7 +2843,7 @@ let questions = [
     "answer": "A"
   },
   {
-    "number": "50.",
+    "number": "220.",
     "question": "Yeni məhsula tələb üç ssenari ilə proqnozlaşdırılır: yüksək tələb (ehtimal 0,5) – 160 000 AZN mənfəət; orta tələb (ehtimal 0,3) – 60 000 AZN mənfəət; aşağı tələb (ehtimal 0,2) – 90 000 AZN zərər. Gözlənilən dəyəri hesablayın:",
     "options": [
       "80 000 AZN",
@@ -811,6 +2851,966 @@ let questions = [
       "130 000 AZN",
       "98 000 AZN",
       "160 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "221.",
+    "question": "Direkt-kostinq sistemində mənfəət və zərərlər haqqında hesabatın qurulması necə xarakterizə olunur?",
+    "options": [
+      "Çoxpilləlidir: həm marjinal gəlir, həm də mənfəət göstəriciləri müəyyən olunur",
+      "Birpilləlidir: yalnız ümumi mənfəət göstəricisi müəyyən olunur",
+      "Yalnız daimi xərclərin məbləği göstərilir, mənfəət hesablanmır",
+      "Yalnız satışdan gəlir göstərilir, xərclər əks olunmur",
+      "Hesabat qurulmur, yalnız kalkulyasiya aparılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "222.",
+    "question": "Büdcələşdirmə prosesi idarəetmə uçotunda hansı funksiyanı yerinə yetirir?",
+    "options": [
+      "Planlaşdırma və nəzarət funksiyasını",
+      "Yalnız vergi hesabatlığını",
+      "Debitor borclarının silinməsini",
+      "İşçilərin attestasiyasını",
+      "Əsas fondların inventarizasiyasını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "223.",
+    "question": "Maliyyə büdcələrinə aşağıdakılardan hansı aiddir?",
+    "options": [
+      "Nağd pul büdcəsi və proqnoz maliyyə hesabatları",
+      "İstehsal həcmi büdcəsi",
+      "Əmək haqqı büdcəsi",
+      "İstehsalat overhead xərcləri büdcəsi",
+      "Marketinq xərcləri büdcəsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "224.",
+    "question": "Müəssisədə fəaliyyət həcmi dəyişdikdə xərclərin tərkibinin və məbləğlərinin necə dəyişəcəyini əks etdirən büdcə necə adlanır?",
+    "options": [
+      "Çevik (elastik) büdcə",
+      "Statik (sabit) büdcə",
+      "İllik maliyyə balansı",
+      "Kassa planı",
+      "Investisiya proqramı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "225.",
+    "question": "Operativ büdcələrə aşağıdakılardan hansı daxildir?",
+    "options": [
+      "Satış, istehsal və xammal alışı büdcələri",
+      "Nağd pul vəsaitlərinin hərəkəti büdcəsi",
+      "Balans hesabatı proqnozu",
+      "Kapital qoyuluşu büdcəsi",
+      "Dividendlərin ödənilməsi planı"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "226.",
+    "question": "Statik büdcələr nə ilə xarakterizə olunur?",
+    "options": [
+      "Dəqiq müəyyən olunmuş tarixlər üzrə müəyyən edilir",
+      "Faktiki nəticələrə əsasən yenidən hesablanır",
+      "Hər həftə avtomatik yenilənir",
+      "Yalnız satış həcminə görə dəyişir",
+      "Yalnız strateji hədəfləri əhatə edir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "227.",
+    "question": "Əməliyyatlar üzrə tərtib edilən büdcələr nəyi əhatə edir?",
+    "options": [
+      "Ayrı-ayrı işlərin, xidmətlərin və funksiyaların yerinə yetirilməsi üçün nəzərdə tutulan xərclərin büdcəsini",
+      "Yalnız investisiya layihələrindən gözlənilən gəlirlərin büdcəsini",
+      "Yalnız pul vəsaitlərinin dövrün sonuna qalığının büdcəsini",
+      "Yalnız dövlət büdcəsi ilə hesablaşmaların büdcəsini",
+      "Yalnız uzunmüddətli kredit öhdəliklərinin büdcəsini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "228.",
+    "question": "Pul vəsaitləri büdcəsi nəyi göstərir?",
+    "options": [
+      "Dövr ərzində pul daxilolmalarını və ödənişləri, dövrün sonunda pul qalığını",
+      "Hazır məhsul ehtiyatlarının natural qalığını və anbar yerlərini",
+      "Yalnız satışın natural həcmini və qiymətlərini",
+      "Əsas vəsaitlərin amortizasiya cədvəlini və köhnəlmə dərəcəsini",
+      "Əmək haqqı fondunun normativini və işçilərin sayını"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "229.",
+    "question": "Aşağıdakı büdcələrdən hansı ən qısa müddəti əhatə edir?",
+    "options": [
+      "Əməliyyat (cari) büdcəsi",
+      "Strateji büdcə",
+      "Taktiki büdcə",
+      "Kapital qoyuluşu üzrə uzunmüddətli büdcə",
+      "Baş büdcənin uzunmüddətli proqnozu"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "230.",
+    "question": "İdarəetmə qərarlarını strateji, taktiki və operativ qərarlara bölmə 1965-ci ildə kim tərəfindən təklif olunmuşdur?",
+    "options": [
+      "Robert Anthoni",
+      "Herbert Saymon",
+      "Daniel Kaneman",
+      "İrvinq Canis",
+      "Aleks Osborn"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "231.",
+    "question": "Proqramlaşdırılan qərarlar nə ilə xarakterizə olunur?",
+    "options": [
+      "Qaydalara və normativlərə əsaslanır, rutin və təkrarlanan xarakter daşıyır",
+      "Hər dəfə unikaldır və heç bir qayda və normativə əsaslanmır",
+      "Yalnız ali rəhbərlik tərəfindən və yalnız strateji məsələlərdə qəbul edilir",
+      "Heç bir informasiya və hesablama tələb etmir",
+      "Yalnız kollektiv metodla, komissiya tərəfindən qəbul edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "232.",
+    "question": "Delfi metodunun mahiyyəti nədir?",
+    "options": [
+      "Ekspertlər bir-birini görmədən bir neçə dövrədə məxfi proqnoz verir; hər dövrdən sonra ümumi nəticə onlara göstərilir",
+      "Ekspertlər açıq müzakirədə iştirak edir və ən yüksək vəzifəli şəxsin fikrinə qoşulurlar",
+      "İdeyalar iştirakçılar tərəfindən tənqid olunaraq dərhal rədd edilir və yeni ideyalar toplanmır",
+      "Qərar yalnız rəhbər tərəfindən, ekspertlərə müraciət edilmədən fərdi qəbul edilir",
+      "Qərar qərar ağacı vasitəsilə, ekspertlərin iştirakı olmadan avtomatik hesablanır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "233.",
+    "question": "Aşağıdakılardan hansı kollektiv qərar qəbulunun təhlükələrindən biri kimi göstərilir?",
+    "options": [
+      "Məsuliyyətin dağılması",
+      "Qərarın həmişə fərdi qəbul olunması",
+      "İdeyaların tənqidsiz toplanması",
+      "Ekspertlərin anonim sorğusu",
+      "Proqnozların müstəqil yoxlanması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "234.",
+    "question": "Kəmiyyət metoduna aşağıdakılardan hansı daxildir?",
+    "options": [
+      "Gözlənilən dəyər və qərar ağacı",
+      "Zəka hücumu (brainstorming)",
+      "Delfi metodu (ekspert sorğusu)",
+      "İntuisiyaya əsaslanan seçim",
+      "Qrup müzakirəsi və səsvermə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "235.",
+    "question": "Çoxpilləli direkt-kostinq variantında daimi xərclər necə bölünür?",
+    "options": [
+      "Qaimə xərclərinin formalaşma yerləri, yəni müəssisənin idarəolunma pillələri üzrə",
+      "Bütün daimi xərclər məhsul növləri arasında bərabər bölünür",
+      "Daimi xərclər satış həcminə mütənasib olaraq bütün məhsullara aid edilir",
+      "Daimi xərclər ümumiyyətlə uçota alınmır və mənfəətə təsir göstərmir",
+      "Daimi xərclər yalnız kommersiya xərcləri üzrə bölüşdürülür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "236.",
+    "question": "ABC metodunda uçot obyekti nədir?",
+    "options": [
+      "Əməliyyat — həm kalkulyasiya, həm də xərclərin uçotu obyektidir",
+      "Yalnız məhsul vahidi, əməliyyatlar uçot obyekti deyil",
+      "Yalnız sifariş, hər sifariş ayrıca əməliyyat sayılır",
+      "Yalnız məsuliyyət mərkəzi, xərclər mərkəz üzrə yığılır",
+      "Yalnız satış kanalı və müştəri seqmenti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "237.",
+    "question": "JIT (“Just-In-Time”) sistemi hansı ölkədə və nə vaxt meydana gəlmişdir?",
+    "options": [
+      "Yaponiyada, 1940-cı ildə",
+      "ABŞ-da, 1940-cı ildə",
+      "Almaniyada, 1920-ci ildə",
+      "Böyük Britaniyada, 1960-cı ildə",
+      "Rusiyada, 1930-cu ildə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "238.",
+    "question": "Satılmamış hazır məhsul ehtiyatları direkt-kostinqdə tam kalkulyasiya ilə müqayisədə necə qiymətləndirilir?",
+    "options": [
+      "Yalnız dəyişən istehsal xərcləri ilə — daha aşağı dəyərlə",
+      "Daimi xərclər də daxil edilməklə — daha yüksək dəyərlə",
+      "Satış qiyməti ilə — gözlənilən gəlirə bərabər dəyərlə",
+      "Tam kalkulyasiya ilə eyni dəyərlə, heç bir fərq olmur",
+      "Sıfır dəyərlə — ehtiyatlar balansda əks olunmur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "239.",
+    "question": "Alternativ idarəetmə qərarlarının qəbul edilməsi zamanı hansı xərclər və amillər nəzərə alınmalıdır?",
+    "options": [
+      "Gələcək pul axınlarını əks etdirən relevant xərclər və alternativ imkanlar",
+      "Keçmiş dövrlərdə çəkilmiş və dəyişdirilməsi mümkün olmayan batmış xərclər",
+      "Yalnız müəssisənin ümumi inzibati xərcləri",
+      "İdarə heyətinin şəxsi qərarları",
+      "Cari ilin vergi ödənişləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "240.",
+    "question": "Gələcək dövr üçün büdcə tərtib edilərkən əvvəlki dövrlərin baza göstəricilərinə söykənmədən, hər bir xərc maddəsinin yenidən əsaslandırılması üsulu necə adlanır?",
+    "options": [
+      "Sıfır əsaslı büdcələşdirmə",
+      "Əlavəli büdcələşdirmə",
+      "İndeksasiya üsulu",
+      "Normativ planlaşdırma",
+      "Statik büdcələşdirmə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "241.",
+    "question": "İdarəetmə qərarlarının qəbulu zamanı keçmişdə çəkilmiş və heç bir alternativlə dəyişdirilə bilməyən xərclər necə adlanır?",
+    "options": [
+      "Batmış (bərpa olunmayan) xərclər",
+      "Relevant (əhəmiyyətli) xərclər",
+      "Nəzarət olunan xərclər",
+      "Dəyişən xərclər",
+      "Marjinal xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "242.",
+    "question": "Qərarların qəbul edilməsində \"relevant (əhəmiyyətli/ötürücü) xərclər\" dedikdə nə başa düşülür?",
+    "options": [
+      "Alternativ variantlar arasında fərqlənən və gələcək qərara təsir edən xərclər",
+      "Keçmiş dövrdə çəkilmiş və geri qaytarılmayan xərclər",
+      "Bütün sabit xərclərin cəmi",
+      "Mühasibat amortizasiya məbləği",
+      "Müəssisənin ümumi inzibati xərcləri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "243.",
+    "question": "Ödənilmə müddəti metodunun əsas çatışmazlığı nədir?",
+    "options": [
+      "Pulun vaxt dəyərini və ödənilmə müddətindən sonrakı pul daxilolmalarını nəzərə almır",
+      "Diskont dərəcəsini həddindən artıq yüksək götürərək nəticəni təhrif edir",
+      "Yalnız xarici layihələr üçün tətbiq olunur, yerli layihələrdə yox",
+      "Hesablanması üçün investisiya məbləği tələb olunmur",
+      "Layihənin risk səviyyəsini avtomatik hesablayır və nəzərə alır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "244.",
+    "question": "Tam maya dəyəri əsasında qiymətqoymada satış qiyməti necə müəyyən edilir?",
+    "options": [
+      "Məhsul vahidinin tam maya dəyərinə mənfəət əlavəsi (marj) əlavə etməklə",
+      "Yalnız dəyişən xərclərdən daimi xərcləri çıxmaqla və mənfəət əlavə etmədən",
+      "Rəqibin qiymətindən yarı qədər aşağı götürməklə, maya dəyərinə baxmadan",
+      "Batmış xərclərə mənfəət əlavə etməklə, cari xərcləri nəzərə almadan",
+      "Yalnız satış xərclərinə mənfəət əlavə etməklə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "245.",
+    "question": "“Dəqiqlik illüziyası” nədir?",
+    "options": [
+      "Hesablamanın nəticəsinin (məsələn, 123 000,00) dəqiq görünməsi, halbuki ehtimallar təxminidir",
+      "Hesablamada kopeykin nəzərə alınmaması və yuvarlaqlaşdırma",
+      "Ehtimalların həmişə 100 %-ə bərabər qəbul edilməsi",
+      "Məlumat bolluğunun qərarın keyfiyyətini mütləq yaxşılaşdırması",
+      "Modelə keyfiyyət amillərinin əlavə edilməsi və nəticənin dəqiqləşməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "246.",
+    "question": "“Qərarın ölümü öncədən” (pre-mortem) metodu necə tətbiq olunur?",
+    "options": [
+      "Layihənin bir il sonra uğursuz olduğu təsəvvür edilir və bunun səbəbləri əvvəlcədən yazılır",
+      "Layihə uğursuz olduqdan sonra səbəblər araşdırılır və hesabat tərtib edilir",
+      "Layihənin yalnız uğur ssenarisi hesablanır və riskli hallar nəzərə alınmır",
+      "Qərar yalnız uğur ehtimalı 100 % olduqda təsdiq edilir",
+      "Qərar yazılı hesablama aparılmadan, yalnız intuisiyaya əsasən qəbul edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "247.",
+    "question": "Qərarın keyfiyyəti ilə nəticəsini niyə qarışdırmaq olmaz?",
+    "options": [
+      "Yaxşı təhlil əsasında verilmiş qərar gözlənilməz hadisə üzündən uğursuz ola bilər — bu, qərarın pis olduğunu göstərmir",
+      "Uğursuz nəticə həmişə pis qərarın nəticəsidir və başqa izahı yoxdur",
+      "Qərarın keyfiyyəti yalnız əldə edilən nəticəyə görə ölçülür",
+      "Gözlənilməz hadisələr qərarın nəticəsinə heç bir təsir göstərə bilməz",
+      "Yaxşı qərar yalnız uğur ehtimalı 100 % olduqda sayıla bilər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "248.",
+    "question": "“Eastman Kodak” nümunəsi qərar qəbulunda hansı problemi göstərir?",
+    "options": [
+      "Mövcud gəlirli biznesin zərərə düşməsindən qorxaraq yeni imkanın (rəqəmsal kameranın) inkişaf etdirilməməsini",
+      "Qrup düşüncəsinin tamamilə olmaması səbəbindən düzgün qərarın qəbul edilməsini",
+      "Qeyri-relevant xərclərin qərar zamanı düzgün nəzərə alınmasını",
+      "Pul axınlarının düzgün diskontlaşdırılması nəticəsində uğurlu investisiyanı",
+      "Kəmiyyət metodunun uğurlu tətbiqi nəticəsində bazar liderliyini"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "249.",
+    "question": "İstehsal həcmi satış həcmindən çox olduqda (ehtiyatlar artır) tam kalkulyasiya ilə mənfəət direkt-kostinq mənfəəti ilə müqayisədə necə olur?",
+    "options": [
+      "Daha yüksək olur — daimi istehsal qaimə xərclərinin bir hissəsi ehtiyatlara köçür",
+      "Daha aşağı olur, çünki ehtiyatlara daimi xərclər əlavə edilmir",
+      "Eyni olur, çünki ehtiyatlar hər iki sistemdə eyni qiymətləndirilir",
+      "Sıfıra bərabər olur, çünki istehsal satışdan çoxdur",
+      "Mütləq mənfi olur, çünki ehtiyatlar artıb"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "250.",
+    "question": "ABC metodu nə ilə əlaqədar meydana çıxmışdır?",
+    "options": [
+      "Müasir mürəkkəb istehsal proseslərinin xərclərinin ənənəvi metodlarla düzgün əks etdirilməsinin çətinliyi",
+      "Dövlətin vergi qanunvericiliyinin sərtləşməsi və yeni hesabat tələbləri",
+      "Xərclərin tamamilə ləğv olunması və istehsalın dayandırılması tələbi",
+      "Xarici auditin məcburi tətbiqi və beynəlxalq standartların tələbi",
+      "İstehsal proseslərinin sadələşməsi və xərc strukturunun dəyişməməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "251.",
+    "question": "Ay ərzində 5 000 vahid məhsul istehsal edilib, 4 200 vahid satılıb. Satış qiyməti 30 AZN, vahidə dəyişən istehsal maya dəyəri 18 AZN, daimi istehsal qaimə xərcləri 20 000 AZN, daimi kommersiya xərcləri 10 000 AZN-dir. Direkt-kostinq üzrə mənfəət nə qədərdir?",
+    "options": [
+      "20 400 AZN",
+      "23 600 AZN",
+      "30 000 AZN",
+      "50 400 AZN",
+      "18 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "252.",
+    "question": "Əvvəlki məlumatlarla tam kalkulyasiya üzrə mənfəət direkt-kostinq üzrə mənfəətdən nə qədər çoxdur?",
+    "options": [
+      "3 200 AZN",
+      "800 AZN",
+      "20 000 AZN",
+      "4 000 AZN",
+      "2 400 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "253.",
+    "question": "Çoxpilləli direkt-kostinqdə satış 900 min AZN, dəyişən xərclər 540 min AZN, məhsul qrupuna düşən daimi xərclər 90 min AZN, bölmənin daimi xərcləri 70 min AZN, müəssisənin ümumi daimi xərcləri 50 min AZN-dir. Müəssisənin yekun mənfəəti nə qədərdir?",
+    "options": [
+      "150 min AZN",
+      "270 min AZN",
+      "200 min AZN",
+      "360 min AZN",
+      "250 min AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "254.",
+    "question": "Gəlirliyi aşağı olan məhsul xəttinin ləğv edilməsi qərarı verilərkən hansı amil mütləq nəzərə alınmalıdır?",
+    "options": [
+      "Həmin məhsul xəttinə aid olan sabit xərclərin digər məhsulların üzərinə düşməsi",
+      "Yalnız cari ilin ümumi gəliri",
+      "İşçilərin ümumi yaşı",
+      "Ofisin yerləşdiyi mərtəbə",
+      "Reklam agentliyinin gəliri"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "255.",
+    "question": "Müəssisə xaricdən 12 AZN-ə satın aldığı hissəni özü istehsal etmək qərarına baxa bilər. Vahid üçün dəyişən istehsal məsrəfi 8 AZN, ayrılan sabit məsrəflər isə 3 AZN-dir. Əgər kənardan almaq dayandırılarsa, sabit xərclər dəyişməz qalır. İstehsal etməyin maliyyə baxımından sərfəliliyini müəyyən edin:",
+    "options": [
+      "4 AZN qənaət edir (özü istehsal etməlidir)",
+      "1 AZN zərər edir",
+      "Zərərsizdir",
+      "3 AZN əlavə xərc yaranır",
+      "5 AZN qənaət edir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "256.",
+    "question": "Satış qiyməti 40 AZN, bir vahidə düşən dəyişən xərc 25 AZN, daimi xərclər 90 000 AZN-dir. 30 000 AZN mənfəət əldə etmək üçün neçə vahid məhsul satılmalıdır?",
+    "options": [
+      "8 000 vahid",
+      "6 000 vahid",
+      "3 000 vahid",
+      "4 800 vahid",
+      "12 000 vahid"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "257.",
+    "question": "150 000 AZN investisiya layihəsindən illər üzrə xalis pul daxilolmaları: 1-ci il 40 000, 2-ci il 60 000, 3-cü il 70 000, 4-cü il 80 000 AZN-dir. Sadə ödənilmə müddəti neçə ildir?",
+    "options": [
+      "2,71 il",
+      "2,50 il",
+      "3,00 il",
+      "3,33 il",
+      "2,00 il"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "258.",
+    "question": "Bazar qiyməti 60 AZN-dir. Müəssisə satış qiymətinin 20 %-i qədər mənfəət əldə etmək istəyir. Məqsədli maya dəyəri nə qədər olmalıdır?",
+    "options": [
+      "48 AZN",
+      "12 AZN",
+      "50 AZN",
+      "72 AZN",
+      "40 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "259.",
+    "question": "Satış 5 000 vahid, qiymət 50 AZN, dəyişən xərc vahidə 32 AZN, daimi xərclər 54 000 AZN-dir. Qiymət 45 AZN-ə endirilərsə və satış 6 000 vahidə çatarsa, mənfəət necə dəyişər?",
+    "options": [
+      "12 000 AZN azalaraq 24 000 AZN olar",
+      "6 000 AZN artaraq 42 000 AZN olar",
+      "Dəyişməz qalar (36 000 AZN)",
+      "24 000 AZN artaraq 60 000 AZN olar",
+      "30 000 AZN azalaraq 6 000 AZN olar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "260.",
+    "question": "Zavodun istehsal gücü 1 000 dəzgah-saatı ilə məhduddur. A məhsulu: satış qiyməti 50, dəyişən xərc 30 AZN, 2 dəzgah-saatı; B məhsulu: satış qiyməti 60, dəyişən xərc 45 AZN, 1 dəzgah-saatı. Daimi xərclər dəyişmir. Hansı çeşid seçilməlidir və üstünlüyü nə qədərdir?",
+    "options": [
+      "Yalnız B; marjinal gəlir 15 000 AZN, A-dan 5 000 AZN çoxdur",
+      "Yalnız A; vahid marjinal gəliri daha yüksək olduğu üçün",
+      "Hər ikisi bərabər sərfəlidir",
+      "Yalnız B; A-dan 10 000 AZN çoxdur",
+      "Yalnız A; B-dən 5 000 AZN çoxdur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "261.",
+    "question": "“Xərclər–həcm–mənfəət” təhlilində mənfəət necə müəyyən edilir?",
+    "options": [
+      "Pul gəliri − dəyişən xərclər − daimi xərclər",
+      "Pul gəliri − daimi xərclər + dəyişən xərclər",
+      "Dəyişən xərclər − daimi xərclər",
+      "Pul gəliri + dəyişən xərclər − daimi xərclər",
+      "Pul gəlirinin dəyişən və daimi xərclərin cəminə nisbəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "262.",
+    "question": "Hesabi mənfəət norması (HMN) necə hesablanır?",
+    "options": [
+      "Orta illik mənfəətin investisiya məbləğinə nisbəti (faizlə)",
+      "İnvestisiya məbləğinin orta illik mənfəətə nisbəti",
+      "İllik pul daxilolmalarının diskont dərəcəsinə nisbəti",
+      "Layihənin ömrünün illik pul axınına nisbəti",
+      "Cari dəyərlərin cəmindən investisiyanın çıxılması"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "263.",
+    "question": "İdarəetmə qərarı nədir?",
+    "options": [
+      "Problemin (məqsədin, vəzifənin) reallaşdırılması üçün alternativlərin seçilməsi",
+      "Müəssisənin maliyyə hesabatlarının tərtib olunması və təsdiq edilməsi prosesi",
+      "Keçmiş dövrün faktiki nəticələrinin uçotda sənədləşdirilməsi və qruplaşdırılması",
+      "Yalnız menecerin intuisiyasına əsaslanan və alternativ tələb etməyən fərdi rəy",
+      "Büdcə göstəricilərindən kənarlaşmaların hesablanması və təhlili"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "264.",
+    "question": "İdarəetmə qərarlarının qəbul edilməsi metodları hansı üç böyük qrupa bölünür?",
+    "options": [
+      "Evristik (qeyri-formal), kollektiv və kəmiyyət metodları",
+      "Strateji, taktiki və operativ metodlar (müddətə görə)",
+      "Statik, çevik və sürüşkən metodlar (büdcə dövrünə görə)",
+      "Fərdi, qrup və inzibati metodlar (hazırlanma formasına görə)",
+      "Əməliyyat, maliyyə və investisiya metodları"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "265.",
+    "question": "İnvestisiya layihəsinin ödənilmə müddəti dedikdə nə başa düşülür?",
+    "options": [
+      "Layihə üzrə ilkin investisiya xərcləri məbləğində pul vəsaitlərinin daxil olacağı müddət",
+      "Layihənin tikintisi və ya qurulması üçün lazım olan müddət",
+      "Layihədən gəlir götürülən bütün istismar dövrü",
+      "Diskontlaşdırma əmsalının sıfıra bərabər olduğu və XÇD-nin müsbət olduğu müddət",
+      "Layihənin maliyyələşdirilməsi üçün alınmış kreditin qaytarılma müddəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "266.",
+    "question": "Üç səviyyəli təhlil üsulunda təhlil edilən hər bir göstərici üzrə hansı üç kəmiyyət götürülür?",
+    "options": [
+      "Ən yaxşı (maksimum), ən pis (minimum) və daha ehtimal olunan kəmiyyət",
+      "Plan, faktiki və normativ kəmiyyətlər, onların bir-biri ilə müqayisəsi",
+      "Ən yüksək, orta illik və cari dövrün kəmiyyəti, ayrı-ayrılıqda",
+      "Dəyişən, daimi və qarışıq xərclərin kəmiyyəti, ayrı-ayrılıqda",
+      "Keçmiş dövr, cari dövr və gələcək dövr üzrə kəmiyyət"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "267.",
+    "question": "Zərərsizlik nöqtəsi (BEP) nəyi ifadə edir?",
+    "options": [
+      "Satışdan gəlirin bütün xərclərə bərabər olduğu, nə mənfəət, nə zərər olan satış həcmini",
+      "Müəssisənin maksimum mənfəət əldə etdiyi  satış həcmini",
+      "Dəyişən xərclərin sıfıra bərabər olduğu, yalnız daimi xərclərin qaldığı satış həcmini",
+      "Müəssisənin iflas həddini və fəaliyyətin məcburi dayandırılma nöqtəsini",
+      "İstehsalın tamamilə dayandırıldığı və xərclərin yoxa çıxdığı mərhələni"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "268.",
+    "question": "İdarəetmə qərarları qəbul edilmə şəraitinə görə hansı qruplara bölünür?",
+    "options": [
+      "Müəyyənlik və qeyri-müəyyənlik şəraitində qəbul edilən qərarlara",
+      "Operativ, taktiki və strateji qərarlara",
+      "Daxili və kənar istifadəçilər üçün qəbul edilən qərarlara",
+      "Maliyyə uçotu və vergi uçotu üzrə qərarlara",
+      "Qısamüddətli və uzunmüddətli investisiya qərarlarına"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "269.",
+    "question": "Operativ və taktiki qərarlarla yanaşı idarəetmə qərarlarının üçüncü növü hansıdır?",
+    "options": [
+      "Strateji qərarlar",
+      "Fərdi qərarlar",
+      "Kollektiv qərarlar",
+      "Marjinal qərarlar",
+      "Normativ qərarlar"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "270.",
+    "question": "“Xərclər-həcm-mənfəət” (CVP) təhlilinin əsasında duran şərtlərdən hansı mühazirəyə uyğundur?",
+    "options": [
+      "Satılan məhsulun həcmi ilə xərclər arasında xətti asılılıq var və xərclər yalnız dəyişən və daimi xərclərə bölünür",
+      "Satış qiyməti və vahidə düşən xərclər dövr ərzində daim və qeyri-xətti dəyişir, bu isə təhlildə nəzərə alınır",
+      "Satılan məhsulun nomenklaturasında və strukturunda müntəzəm dəyişikliklər baş verir və hesaba alınır",
+      "Satışın həcmi istehsalın həcmindən həmişə əhəmiyyətli dərəcədə fərqlənir",
+      "Vergi və uçot dərəcələrinin dəyişməsinin xərclərə və nəticələrə təsiri mütləq nəzərə alınır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "271.",
+    "question": "“Zəka hücumu” metodunun mahiyyəti nədir?",
+    "options": [
+      "Kollektiv yeni ideyalar irəli sürür, onlar azad müzakirə olunur, sonra ekspertlər qiymətləndirir",
+      "Ekspertlər əvvəlcə ideyaları tənqid edərək rədd edir, kollektiv isə yalnız seçimi təsdiq edir",
+      "Qərar menecerin təcrübəsi, vərdişi və intuisiyası əsasında tək şəxs tərəfindən operativ qəbul olunur",
+      "Qərar böyük həcmdə informasiyanın işlənməsi, riyazi modellər və hesablamaları ilə verilir",
+      "Qərar rəhbərlik tərəfindən əvvəlcədən qəbul edilir və kollektivə müzakirəsiz çatdırılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "272.",
+    "question": "Marjinal yanaşma əsasında qiymətqoymada minimal və maksimal qiymətlər necə müəyyən edilir?",
+    "options": [
+      "Minimal qiymət dəyişən xərclərdən aşağı olmur, maksimal qiymət bazarda tələb və təklifə görə formalaşır",
+      "Minimal qiymət tam maya dəyərinə bərabərdir, maksimal qiymət isə dəyişən xərclərə bərabər qəbul edilir",
+      "Minimal qiymət daimi xərclər əsasında, maksimal qiymət isə məhsulun tam maya dəyəri əsasında müəyyən edilir",
+      "Hər iki qiymət yalnız inzibati və kommersiya xərclərinin məbləğinə uyğun müəyyən edilir",
+      "Maksimal qiymət həmişə tam maya dəyərinə bərabər olmalı, bazar faktorları nəzərə alınmamalıdır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "273.",
+    "question": "Mühazirəyə görə “qeyri-müəyyənlik” və “risk” anlayışlarının qarşılıqlı əlaqəsi necə izah olunur?",
+    "options": [
+      "Qeyri-müəyyənlik (satış həcminin dəqiq bilinməməsi) səbəb, risk (zərər ehtimalı) isə onun nəticəsi kimi qəbul edilə bilər",
+      "Risk səbəb, qeyri-müəyyənlik isə onun nəticəsidir, çünki zərər həmişə qeyri-müəyyənlikdən əvvəl yaranır",
+      "Hər iki anlayış tam eyni mənadadır və uçotda mütləq eyniləşdirilməlidir, aralarında fərq yoxdur",
+      "Qeyri-müəyyənlik yalnız müsbət nəticə, risk isə yalnız mənfi nəticə verən hadisədir",
+      "Risk yalnız müəyyənlik şəraitində, qeyri-müəyyənlik isə yalnız tam dəqiq planlar şəraitində yaranır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "274.",
+    "question": "Qeyri-relevant informasiya qərar qəbulu prosesinə hansı neqativ təsiri göstərir?",
+    "options": [
+      "Vəziyyəti təhrif edib səhv qərara gətirir, operativliyi aşağı salır, əmək tutumluluğunu artırır",
+      "Qərarın operativliyini artırır və əmək tutumluluğunu azaldır, əlavə vaxt tələb etmir",
+      "Qərarın dəqiqliyini yüksəldir, lakin yalnız xərcləri bir qədər artırır",
+      "Heç bir təsir göstərmir, çünki sonradan qərar verən tərəfindən nəzərə alınmır",
+      "Yalnız keçmiş dövrlərin uçot məlumatlarının dəqiqliyinə və təsnifatına təsir edir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "275.",
+    "question": "Risk şəraitində alternativin gözlənilən dəyəri necə hesablanır?",
+    "options": [
+      "Hər mümkün nəticə onun ehtimalına vurulur və nəticələr cəmlənir",
+      "Nəticələrin sadə orta hesabı götürülür, ehtimallar nəzərə alınmır",
+      "Yalnız ən pis nəticə nəzərə alınır və digərləri atılır",
+      "Yalnız ən yaxşı nəticə nəzərə alınır və digərləri atılır",
+      "Ehtimallar nəticələrdən çıxılır və qalıq götürülür"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "276.",
+    "question": "Planlaşdırılan mənfəəti əldə etmək üçün zəruri satış miqdarı necə tapılır?",
+    "options": [
+      "(Daimi xərclər + nəzərdə tutulan mənfəət) / məhsul vahidinə düşən marjinal mənfəət",
+      "(Dəyişən xərclər + nəzərdə tutulan mənfəət) / satış qiyməti",
+      "Daimi xərclər / bir vahidin satış qiyməti",
+      "(Daimi xərclər − nəzərdə tutulan mənfəət) / vahid marjinal mənfəət",
+      "Satış gəliri / bir vahidə düşən dəyişən xərclər"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "277.",
+    "question": "Diskontlaşdırma dərəcəsi artdıqda gələcəkdə alınacaq eyni pul məbləğinin cari dəyəri necə dəyişir?",
+    "options": [
+      "Azalır",
+      "Artır",
+      "Dəyişmir",
+      "Əvvəl artır, sonra azalır",
+      "Sıfıra bərabər olur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "278.",
+    "question": "300 000 AZN investisiya qoyulması nəzərdə tutulur. 5 il ərzində layihədən əldə olunacaq mənfəətin ümumi məbləği 90 000 AZN-dir. Hesabi mənfəət normasını hesablayın:",
+    "options": [
+      "6 %",
+      "30 %",
+      "18 %",
+      "3,3 %",
+      "1,2 %"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "279.",
+    "question": "Diskontlaşdırma dərəcəsi 10 % olmaqla 3 ildən sonra alınacaq 1 331 AZN-in cari (çevrilmiş) dəyərini hesablayın:",
+    "options": [
+      "1 000 AZN",
+      "1 210 AZN",
+      "1 024 AZN",
+      "932 AZN",
+      "1 772 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "280.",
+    "question": "Satış qiyməti 80 AZN, bir vahidə düşən dəyişən məsrəf 50 AZN, ümumi daimi məsrəflər isə 60 000 AZN-dir. 15 000 AZN mənfəət əldə etmək üçün neçə ədəd məhsul satılmalıdır?",
+    "options": [
+      "2 500 ədəd",
+      "2 000 ədəd",
+      "1 500 ədəd",
+      "938 ədəd",
+      "500 ədəd"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "281.",
+    "question": "Baş büdcə hansı büdcələrdən ibarətdir?",
+    "options": [
+      "Əməliyyat, maliyyə və investisiya büdcələrindən",
+      "Strateji, statik və keçici büdcələrin birləşməsindən",
+      "Yalnız satış və istehsal büdcələrindən",
+      "Çevik, sürüşkən və diskret büdcələrdən",
+      "Əlavə, artımlı və funksional büdcələrdən"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "282.",
+    "question": "Büdcə nədir?",
+    "options": [
+      "Planın kəmiyyətcə ifadə edilməsi",
+      "Faktiki nəticələrin il sonunda ümumiləşdirilməsi",
+      "Keçmiş dövr xərclərinin təsnifatı",
+      "Yalnız pul vəsaitlərinin hərəkəti haqqında hesabat",
+      "Vergi öhdəliklərinin hesablanması cədvəli"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "283.",
+    "question": "İstehsal müəssisəsinin büdcələşdirmə sistemində ilk növbədə hansı büdcə tərtib edilir?",
+    "options": [
+      "Satış büdcəsi",
+      "İstehsal büdcəsi",
+      "Pul vəsaitləri büdcəsi",
+      "Balans büdcəsi",
+      "Tədarük büdcəsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "284.",
+    "question": "Strateji büdcələr adətən hansı müddəti əhatə edir?",
+    "options": [
+      "3 ildən yuxarı müddəti",
+      "1 il və ondan az müddəti",
+      "Yalnız bir rübü",
+      "Bir aydan çox olmayan müddəti",
+      "6 aydan 1 ilə qədər müddəti"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "285.",
+    "question": "Statik büdcənin faktiki nəticələrlə müqayisəsində əsas çətinlik nədir?",
+    "options": [
+      "Faktiki fəaliyyət həcmi planlaşdırılandan fərqləndikdə kənarlaşmaların səbəbini düzgün qiymətləndirmək çətinləşir",
+      "Büdcə heç vaxt tərtib edilə bilməz, çünki faktiki göstəricilər məlum deyil",
+      "Kənarlaşmalar ümumiyyətlə yaranmır, ona görə müqayisə mənasızdır",
+      "Faktiki göstəricilər uçota alınmır və büdcə ilə müqayisə edilmir",
+      "Büdcə hər gün yenidən hesablanmalı olur və bu, icrası mümkün olmayan işdir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "286.",
+    "question": "Material alışı büdcəsi hansı məlumatlara əsasən hazırlanır?",
+    "options": [
+      "İstehsal büdcəsinə (material tələbatı) və ehtiyatların əvvəlki və planlaşdırılan sonuncu qalıqlarına",
+      "Yalnız əmək haqqı büdcəsinə və işçilərin sayına",
+      "Pul vəsaitləri büdcəsinə və kredit büdcəsinə",
+      "İnzibati xərclər büdcəsinə və vergi büdcəsinə",
+      "Kapital qoyuluşu büdcəsinə və dividend siyasətinə"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "287.",
+    "question": "Büdcə nəzarəti prosesində kənarlaşma aşkar olunduqdan sonra növbəti addım nədir?",
+    "options": [
+      "Kənarlaşmanın səbəblərinin təhlili və düzəldici tədbirlərin görülməsi",
+      "Büdcənin ləğv edilməsi və yeni büdcənin tərtib olunması",
+      "Kənarlaşmaların uçotdan silinməsi və arxivə verilməsi",
+      "Məsul şəxslərin avtomatik işdən çıxarılması və cərimə",
+      "Növbəti dövrün büdcəsinin eynən təkrarlanması və dəyişdirilməməsi"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "288.",
+    "question": "“Yuxarıdan aşağı” büdcələşdirmənin çatışmazlığı nədir?",
+    "options": [
+      "Aşağı səviyyəli menecerlərin məlumatı və motivasiyası az nəzərə alınır",
+      "Büdcə heç vaxt strateji məqsədlərlə uzlaşmır",
+      "Büdcənin hazırlanması çox uzun çəkir, çünki bütün icraçılar iştirak edir",
+      "Büdcə yalnız aşağı səviyyələr üçün hazırlanır",
+      "Büdcə uçotdan asılı deyil"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "289.",
+    "question": "“Aşağıdan yuxarı” büdcələşdirmə yanaşmasının əsas üstünlüyü nədir?",
+    "options": [
+      "Büdcə motivasiya xarakteri daşıyır: bütün səviyyələrdən menecerlər və işçilər özlərini icranın iştirakçısı hesab edirlər",
+      "Büdcə yalnız idarə aparatı tərəfindən hazırlanır və təsdiqdən sonra bölmələrə icra üçün çatdırılır",
+      "Planlaşdırma obyekti bölmələr deyil, fəaliyyət prosesində baş verən əməliyyatlar və işlərdir",
+      "Büdcənin tərtibi üçün ən az vaxt və xərc tələb olunur, çünki bölmələrin iştirakı lazım gəlmir",
+      "Büdcə əvvəlki dövrlərin faktları və göstəriciləri nəzərə alınmadan, hər şey sıfırdan tərtib edilir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "290.",
+    "question": "“Təmiz vərəqədən” (“sıfırdan”) büdcələşdirmə metodunun mahiyyəti nədir?",
+    "options": [
+      "Xərclərin plan kəmiyyəti onların əvvəlki dövrlərdəki kəmiyyətindən asılı olmayaraq müəyyən edilir",
+      "Büdcə keçən ilin göstəricilərinin üzərinə inflyasiya əlavə edilməklə tərtib olunur",
+      "Büdcə faktiki nəticələrə əsasən dövr ərzində yenidən hesablanır",
+      "Büdcə yalnız təsdiq olunmuş baş büdcənin göstəricilərinin bölmələrə çatdırılması ilə formalaşır",
+      "Büdcə dövrünə hər ay yeni ay əlavə olunur"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "291.",
+    "question": "Sonrakı nəzarət büdcə nəzarəti formalarından biri kimi nə ilə xarakterizə olunur?",
+    "options": [
+      "Büdcə dövrü bitdikdən sonra aparılır, nəticəyə təsir edə bilmir, lakin gələcək büdcələrin dəqiqliyinə kömək edir",
+      "Büdcə formalaşdırılarkən, fəaliyyət prosesindən əvvəl həyata keçirilir və büdcənin variantları qiymətləndirilir",
+      "Büdcənin icrası prosesində faktiki və büdcə göstəricilərini müqayisə edərək kənarlaşmaları aradan qaldırır",
+      "Yalnız fərdin mənsub olduğu qrup tərəfindən, qeyri-formal qaydada həyata keçirilir",
+      "Yalnız müşahidə yolu ilə, ilkin sənədlərin təhlili olmadan aparılır"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "292.",
+    "question": "Sürüşkən büdcə nədir?",
+    "options": [
+      "Cari dövr başa çatdıqca büdcəyə yeni dövr əlavə edilən və büdcə dövrü saxlanılan büdcədir",
+      "Dəqiq müəyyən olunmuş tarixlər üzrə tərtib edilən və dövr ərzində yenilənməyən büdcədir",
+      "Əvvəlcə büdcəyə daxil edilməmiş tədbirlərin maliyyələşdirilməsi üçün nəzərdə tutulan büdcədir",
+      "Yalnız strateji məqsədlərə çatmaq üçün 3 ildən çox müddətə tərtib edilən büdcədir",
+      "Xərclərin əvvəlki dövrlərin kəmiyyətindən asılı olmayaraq müəyyən edildiyi büdcədir"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "293.",
+    "question": "İstehsal büdcəsinə görə 4 000 vahid məhsul buraxılacaq. Bir vahidə 2,5 əmək saatı, bir saata 6 AZN əmək haqqı düşür; əmək haqqından 22 % sosial sığorta ayırmaları hesablanır. Birbaşa əmək xərclərinin büdcəsi (sosial sığorta daxil) nə qədərdir?",
+    "options": [
+      "73 200 AZN",
+      "60 000 AZN",
+      "13 200 AZN",
+      "66 000 AZN",
+      "80 400 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "294.",
+    "question": "Satış büdcəsi: yanvarda 200 000 AZN, fevralda 220 000 AZN. Satışdan gəlirin 60 %-i satış ayında, 40 %-i növbəti ayda daxil olur. Fevral ayında satışdan pul daxilolması nə qədər olacaq?",
+    "options": [
+      "212 000 AZN",
+      "220 000 AZN",
+      "200 000 AZN",
+      "132 000 AZN",
+      "192 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "295.",
+    "question": "Dövrün əvvəlinə pul qalığı 15 000 AZN; gözlənilən daxilolmalar: satışdan 120 000 AZN, aktivin satışından 10 000 AZN. Ödənişlər: materiallar 85 000, əmək haqqı 35 000, digər xərclər 12 000 AZN. Tələb olunan minimal pul qalığı 20 000 AZN-dir. Hansı məbləğdə qısamüddətli kreditə ehtiyac var?",
+    "options": [
+      "7 000 AZN",
+      "13 000 AZN",
+      "20 000 AZN",
+      "0 AZN",
+      "27 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "296.",
+    "question": "Statik büdcə 1 000 vahid üçün xərcləri 120 000 AZN (70 000 dəyişən, 50 000 daimi) nəzərdə tutur. Faktiki buraxılış 1 100 vahid, faktiki xərclər 131 000 AZN-dir. Çevik büdcəyə görə xərclər üzrə kənarlaşma nə qədərdir?",
+    "options": [
+      "4 000 AZN əlverişsiz",
+      "11 000 AZN əlverişsiz",
+      "4 000 AZN əlverişli",
+      "1 000 AZN əlverişsiz",
+      "7 000 AZN əlverişsiz"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "297.",
+    "question": "İstehsal büdcəsinə görə 2 000 ədəd məhsul istehsal olunacaq. Bir məhsul vahidi üçün normativlər: 3 kq material (1 kq-ın qiyməti 4 AZN) və 2 saat müstəqim əmək (1 saatın dəyəri 6 AZN). Müstəqim material və əmək haqqı xərclərinin ümumi büdcəsini hesablayın:",
+    "options": [
+      "48 000 AZN",
+      "24 000 AZN",
+      "100 000 AZN",
+      "30 000 AZN",
+      "96 000 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "298.",
+    "question": "Planlaşdırılan dövrdə satış büdcəsi 12 000 ədəd, dövrün sonuna hazır məhsulun normativ ehtiyatı 1 500 ədəd, dövrün əvvəlinə hazır məhsulun normativ ehtiyatı 800 ədəddir. İstehsal büdcəsini (ədədlə) hesablayın:",
+    "options": [
+      "12 700 ədəd",
+      "11 300 ədəd",
+      "14 300 ədəd",
+      "9 700 ədəd",
+      "12 000 ədəd"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "299.",
+    "question": "Statik büdcə üzrə 1 000 ədəd məhsulun satışı nəzərdə tutulmuşdur: satış qiyməti 20 AZN, bir vahidə dəyişən xərc 12 AZN, daimi xərclər 5 000 AZN. Faktiki satış 1 200 ədəd olmuşdur. Çevik büdcə üzrə mənfəəti hesablayın:",
+    "options": [
+      "4 600 AZN",
+      "3 000 AZN",
+      "9 600 AZN",
+      "3 600 AZN",
+      "1 600 AZN"
+    ],
+    "answer": "A"
+  },
+  {
+    "number": "300.",
+    "question": "Xərclər üzrə büdcə göstəricisi 80 000 AZN, faktiki xərclər isə 86 400 AZN olmuşdur. Ümumi kənarlaşmanı mütləq və nisbi (büdcə göstəricisinə görə) ifadədə hesablayın:",
+    "options": [
+      "6 400 AZN (8 %)",
+      "6 400 AZN (7,4 %)",
+      "86 400 AZN (108 %)",
+      "6 400 AZN (0,08 %)",
+      "80 000 AZN (92,6 %)"
     ],
     "answer": "A"
   }
